@@ -1,0 +1,33 @@
+'use client';
+
+import { useState } from 'react';
+import Link from 'next/link';
+
+export default function HomePageHeader({ onRequest }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  function closeMenu() {
+    setMenuOpen(false);
+  }
+
+  return (
+    <header className="site-header home-site-header">
+      <button className={`menu-toggle${menuOpen ? ' is-open' : ''}`} type="button" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
+        <span /><span /><span />
+      </button>
+      <Link href="/" className="brand" aria-label="EventNova home" onClick={closeMenu}>
+        <span className="brand-mark">✳</span><span>event<span>nova</span></span>
+      </Link>
+      <nav className={`main-nav${menuOpen ? ' open' : ''}`} aria-label="Main navigation">
+        <Link className="active" href="/" onClick={closeMenu}>Home</Link>
+        <Link href="/invitations" onClick={closeMenu}>Invitation</Link>
+        <Link href="/pricing" onClick={closeMenu}>Pricing</Link>
+        <Link href="/about" onClick={closeMenu}>About Us</Link>
+        <Link href="/contact" onClick={closeMenu}>Contact Us</Link>
+      </nav>
+      <div className="header-actions">
+        <button className="button button-small" type="button" onClick={onRequest}>Request your invitation <span>↗</span></button>
+      </div>
+    </header>
+  );
+}

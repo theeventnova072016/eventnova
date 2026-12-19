@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="70" y1="30" x2="1110" y2="870" gradientUnits="userSpaceOnUse"><stop stop-color="#E9EFFB"/><stop offset="1" stop-color="#BFCFEB"/></linearGradient>
+    <linearGradient id="card" x1="346" y1="120" x2="877" y2="728" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFDF8"/><stop offset="1" stop-color="#F3EBDD"/></linearGradient>
+    <filter id="shadow" x="180" y="65" width="850" height="790" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="24"/></filter>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h1200v900H0z"/><circle cx="1015" cy="154" r="220" fill="#fff" fill-opacity=".22"/><circle cx="138" cy="769" r="250" fill="#fff" fill-opacity=".16"/>
+  <path d="M192 174c111-81 207-93 315-54m568 540c-90 109-169 154-281 184" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
+  <g filter="url(#shadow)" opacity=".25"><rect x="351" y="132" width="508" height="630" rx="12" fill="#172746"/></g>
+  <g transform="rotate(-4 600 430)">
+    <rect x="355" y="121" width="508" height="630" rx="12" fill="url(#card)" stroke="#fff" stroke-width="10"/><rect x="383" y="149" width="452" height="574" rx="5" stroke="#D8C8AD" stroke-width="2"/>
+    <circle cx="609" cy="218" r="31" fill="#1754D5"/><text x="609" y="229" fill="#fff" font-family="Georgia,serif" font-size="31" text-anchor="middle">?</text>
+    <text x="609" y="296" fill="#52627E" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="4" text-anchor="middle">A LITTLE HELP</text>
+    <text x="609" y="354" fill="#192944" font-family="Georgia,serif" font-size="42" font-style="italic" text-anchor="middle">Good to know</text>
+    <path d="M476 385h266" stroke="#D3B98F" stroke-width="2"/>
+    <g font-family="Arial,sans-serif" font-size="18" fill="#53627A"><circle cx="480" cy="444" r="12" fill="#E4ECFA"/><path d="m474 444 4 4 8-9" stroke="#1754D5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="510" y="450">Find a design</text><circle cx="480" cy="501" r="12" fill="#E4ECFA"/><path d="m474 501 4 4 8-9" stroke="#1754D5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="510" y="507">Choose your occasion</text><circle cx="480" cy="558" r="12" fill="#E4ECFA"/><path d="m474 558 4 4 8-9" stroke="#1754D5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="510" y="564">Ask us for a hand</text></g>
+    <path d="M497 624h224" stroke="#D3B98F" stroke-width="2"/><text x="609" y="670" fill="#1754D5" font-family="Georgia,serif" font-size="21" font-style="italic" text-anchor="middle">We’re here to help</text>
+  </g>
+  <g fill="#fff" fill-opacity=".84"><path d="m974 338 6 17 17 6-17 6-6 17-6-17-17-6 17-6 6-17ZM229 351l4 11 11 4-11 4-4 11-4-11-11-4 11-4 4-11Z"/></g>
+  <text x="883" y="795" fill="#344C78" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="3">ANSWERS FOR YOUR NEXT NOTE</text>
+</svg>
