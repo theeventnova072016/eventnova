@@ -1,0 +1,8 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Next.js 16 app (App Router, server-rendered) installed with npm.
+# Netlify's Next.js runtime is applied automatically and turns server routes,
+# route handlers and proxy.ts into Netlify Functions / Edge Functions.
+[build]
+  command = "npm run build"
+  publish = ".next"
