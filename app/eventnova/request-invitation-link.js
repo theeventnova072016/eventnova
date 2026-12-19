@@ -1,19 +1,23 @@
 'use client';
 
-import Link from 'next/link';
+import { useState } from 'react';
+import { InvitationRequestDialog } from './invitation-request-dialog';
 
-export default function RequestInvitationLink({ className = '', children }) {
+export default function RequestInvitationLink({ className = '', children, contactEmail }) {
+  const [open, setOpen] = useState(false);
+  const email = contactEmail || process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'ahmaddeveloper0370@gmail.com';
+
   return (
-    <Link
-      className={className}
-      href="/?request=1"
-      onClick={(event) => {
-        if (window.location.pathname !== '/') return;
-        event.preventDefault();
-        window.dispatchEvent(new Event('eventnova:open-invitation-request'));
-      }}
-    >
-      {children}
-    </Link>
+    <>
+      <button className={className} type="button" onClick={() => setOpen(true)}>
+        {children}
+      </button>
+      <InvitationRequestDialog
+        open={open}
+        onClose={() => setOpen(false)}
+        contactEmail={email}
+        variant="digital"
+      />
+    </>
   );
 }

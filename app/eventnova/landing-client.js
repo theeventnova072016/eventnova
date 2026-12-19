@@ -82,6 +82,7 @@ export function InvitationCatalog({ templates, query = '', variant = 'home' }) {
                 <p>{template.style}</p>
                 <div className="invitation-phone-actions">
                   <a className="invitation-live-preview" href={template.href}>Live preview <span aria-hidden="true">↗</span></a>
+                  <a className="invitation-customize-link" href={`/customize/${template.href.replace(/^\/invitations\//, '')}`}>Personalize preview <span aria-hidden="true">✳</span></a>
                 </div>
               </div>
             </article>

@@ -16,7 +16,7 @@ export default function InfoPageHeader() {
       <button className={`menu-toggle${menuOpen ? ' is-open' : ''}`} type="button" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
         <span /><span /><span />
       </button>
-      <Link href="/" className="brand" aria-label="EventNova home" onClick={closeMenu}><span className="brand-mark">✳</span><span>event<span>nova</span></span></Link>
+      <Link href="/" className="brand" aria-label="EventNova home" onClick={closeMenu}><img className="brand-logo" src="/eventnova-header-logo.png" alt="EventNova" /></Link>
       <nav className={`main-nav${menuOpen ? ' open' : ''}`} aria-label="Main navigation">
         <Link href="/" onClick={closeMenu}>Home</Link><Link href="/invitations" onClick={closeMenu}>Invitation</Link><Link href="/pricing" onClick={closeMenu}>Pricing</Link><Link href="/about" onClick={closeMenu}>About Us</Link><Link href="/faq" onClick={closeMenu}>FAQ</Link><Link href="/contact" onClick={closeMenu}>Contact Us</Link>
       </nav>

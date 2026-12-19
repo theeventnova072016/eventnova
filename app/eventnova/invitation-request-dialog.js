@@ -62,7 +62,7 @@ export function InvitationRequestDialog({ open, onClose, contactEmail, variant =
                 <textarea name="details" rows="3" placeholder="Colors, mood, guest details, or anything you would like us to know" />
               </label>
             </div>
-            <button className="button request-submit" type="submit">Continue with email <span>↗</span></button>
+            <button className="button request-submit" type="submit">Send invitation request <span>↗</span></button>
             <p className="request-form-status" role="status" aria-live="polite">{status}</p>
           </form>
         </div>

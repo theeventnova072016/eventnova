@@ -16,7 +16,7 @@ export default function HomePageHeader({ onRequest }) {
         <span /><span /><span />
       </button>
       <Link href="/" className="brand" aria-label="EventNova home" onClick={closeMenu}>
-        <span className="brand-mark">✳</span><span>event<span>nova</span></span>
+        <img className="brand-logo" src="/eventnova-header-logo.png" alt="EventNova" />
       </Link>
       <nav className={`main-nav${menuOpen ? ' open' : ''}`} aria-label="Main navigation">
         <Link className="active" href="/" onClick={closeMenu}>Home</Link>
