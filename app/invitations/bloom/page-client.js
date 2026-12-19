@@ -102,7 +102,7 @@ function PetalCanvas({ enabled, burstKey }) {
   return <canvas ref={canvasRef} className="petal-canvas" aria-hidden="true" />;
 }
 
-function ScratchCard({ onReveal }) {
+function ScratchCard({ onReveal, couple, date, time, venue }) {
   const canvasRef = useRef(null);
   const drawing = useRef(false);
   const scratchMoveCount = useRef(0);
@@ -143,15 +143,16 @@ function ScratchCard({ onReveal }) {
     if (scratchMoveCount.current % 3 === 0) revealIfCleared();
   };
   return <div className={`scratch ${revealed ? 'revealed' : ''}`}>
-    <span className="k">THE NIKKAH OF ALI &amp; FATIMA</span><strong className="d">16 December 2026</strong><span className="dd">Wednesday</span><span className="t">7:00 PM · DERA DARI</span>
+    <span className="k">THE NIKKAH OF {couple}</span><strong className="d">{date}</strong><span className="dd">Wedding celebration</span><span className="t">{time} · {venue}</span>
     {!revealed && <canvas ref={canvasRef} aria-label="Scratch to reveal the wedding date" onPointerDown={(e) => { drawing.current = true; e.currentTarget.setPointerCapture(e.pointerId); scratch(e); }} onPointerMove={scratch} onPointerUp={() => { drawing.current = false; revealIfCleared(); }} onPointerCancel={() => { drawing.current = false; revealIfCleared(); }} />}
     {!revealed && <button type="button" className="scratch-reveal" onClick={() => { setRevealed(true); onReveal(); }}>Tap to reveal date</button>}
   </div>;
 }
 
-function CalendarButton({ event }) {
+function CalendarButton({ event, couple = 'Ali & Fatima' }) {
   const add = () => {
-    const content = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//EventNova//Bloom Invitation//EN', 'BEGIN:VEVENT', `UID:${event.start.toLowerCase()}-ali-fatima@eventnova`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '')}`, `DTSTART;TZID=Asia/Karachi:${event.start}`, `DTEND;TZID=Asia/Karachi:${event.end}`, `SUMMARY:${event.title} — Ali & Fatima`, `LOCATION:${event.venue}`, `DESCRIPTION:${event.note}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    const safeCouple = couple.replace(/[^a-z0-9]+/gi, '-').toLowerCase();
+    const content = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//EventNova//Bloom Invitation//EN', 'BEGIN:VEVENT', `UID:${event.start.toLowerCase()}-${safeCouple}@eventnova`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '')}`, `DTSTART;TZID=Asia/Karachi:${event.start}`, `DTEND;TZID=Asia/Karachi:${event.end}`, `SUMMARY:${event.title} — ${couple}`, `LOCATION:${event.venue}`, `DESCRIPTION:${event.note}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     const blob = new Blob([content], { type: 'text/calendar;charset=utf-8' }); const url = URL.createObjectURL(blob);
     const a = document.createElement('a'); a.href = url; a.download = `${event.title.toLowerCase()}-ali-fatima.ics`; a.click(); URL.revokeObjectURL(url);
   };
@@ -159,11 +160,11 @@ function CalendarButton({ event }) {
 }
 function CalendarIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>; }
 
-function CelebrationCard({ event, index, onPetal }) {
+function CelebrationCard({ event, index, onPetal, couple }) {
   return <Reveal className="ev" delay={index * .12}>
     <Ornament className={`evsprig ${index % 2 ? 'er' : 'el'}`} src="sprig.webp" />
     <p className="when">{event.date}</p><h3 className="write">{event.title}</h3><p className="time">{event.time}</p><p className="venue">{event.venue}</p><p className="note">{event.note}</p>
-    <div className="btns"><a className="btn" href={event.url} target="_blank" rel="noreferrer">Venue location</a><CalendarButton event={event} /></div>
+    <div className="btns"><a className="btn" href={event.url} target="_blank" rel="noreferrer">Venue location</a><CalendarButton event={event} couple={couple} /></div>
     <img className="sep" src={asset('images/divider.webp')} alt="" onClick={onPetal} />
   </Reveal>;
 }
@@ -180,6 +181,18 @@ export default function BloomInvitation() {
   const [rsvpLocalOnly, setRsvpLocalOnly] = useState(false);
   const [rsvpError, setRsvpError] = useState('');
   const [guestName, setGuestName] = useState('Family & Friends');
+  const [previewDetails, setPreviewDetails] = useState({ groom: 'Ali', bride: 'Fatima', date: '16 December 2026', time: '7:00 PM', venue: 'Dera Dari, Lahore' });
+  const couple = `${previewDetails.groom} & ${previewDetails.bride}`;
+  const previewEvents = events.map((event, index) => index === 1 ? {
+    ...event,
+    date: previewDetails.date,
+    time: previewDetails.time,
+    venue: previewDetails.venue,
+  } : event);
+  const previewFamilies = families.map((family, index) => ({
+    ...family,
+    name: index === 0 ? `${previewDetails.groom} Khan` : `${previewDetails.bride} Khan`,
+  }));
   const [attendanceChoice, setAttendanceChoice] = useState('');
   const musicRef = useRef(null);
   const videoRef = useRef(null);
@@ -208,26 +221,51 @@ export default function BloomInvitation() {
   }, [coverOpening, opened, openInvitation]);
 
   useEffect(() => {
-    const guest = new URLSearchParams(window.location.search).get('guest')?.trim();
-    if (guest) setGuestName(guest.slice(0, 80));
+    const query = new URLSearchParams(window.location.search);
+    const guest = query.get('guest')?.trim();
+    const guestUpdate = guest ? window.requestAnimationFrame(() => setGuestName(guest.slice(0, 80))) : null;
+    const receivePersonalization = (event) => {
+      if (event.origin !== window.location.origin || event.data?.type !== 'eventnova:personalize-preview') return;
+      const next = event.data.details || {};
+      setPreviewDetails((current) => Object.fromEntries(Object.keys(current).map((key) => [key, String(next[key] ?? current[key]).slice(0, key === 'venue' ? 100 : 48)])));
+    };
+    window.addEventListener('message', receivePersonalization);
+    const preventContextMenu = (event) => {
+      if (query.get('customize') === '1') event.preventDefault();
+    };
+    window.addEventListener('contextmenu', preventContextMenu);
+    if (query.get('customize') === '1') {
+      window.parent.postMessage({ type: 'eventnova:preview-ready' }, window.location.origin);
+    }
+    return () => {
+      window.removeEventListener('message', receivePersonalization);
+      window.removeEventListener('contextmenu', preventContextMenu);
+      if (guestUpdate !== null) window.cancelAnimationFrame(guestUpdate);
+    };
   }, []);
 
   useEffect(() => {
     document.documentElement.classList.add('locked');
     const observer = new IntersectionObserver((items) => items.forEach((item) => { if (item.isIntersecting) { item.target.classList.add('in'); observer.unobserve(item.target); } }), { threshold: .15 });
     document.querySelectorAll('[data-r]').forEach((node) => observer.observe(node));
-    const tick = () => {
-      const diff = Math.max(0, new Date('2026-12-16T19:00:00+05:00').getTime() - Date.now());
-      setCountdown([Math.floor(diff / 86400000), Math.floor(diff / 3600000) % 24, Math.floor(diff / 60000) % 60, Math.floor(diff / 1000) % 60]);
-    };
-    tick(); const timer = window.setInterval(tick, 1000);
     const quranObserver = new IntersectionObserver((items) => {
       if (items.some((item) => item.isIntersecting)) { musicRef.current?.pause(); setMusicNotice('Music paused in respect of the Quranic verse'); }
       else setMusicNotice('');
     }, { threshold: .55 });
     document.querySelectorAll('.inv .script, .closing .dua').forEach((node) => quranObserver.observe(node));
-    return () => { observer.disconnect(); quranObserver.disconnect(); window.clearInterval(timer); window.clearTimeout(finishRef.current); document.documentElement.classList.remove('locked'); document.body.classList.remove('go'); };
+    return () => { observer.disconnect(); quranObserver.disconnect(); window.clearTimeout(finishRef.current); document.documentElement.classList.remove('locked'); document.body.classList.remove('go'); };
   }, []);
+
+  useEffect(() => {
+    const targetDate = new Date(`${previewDetails.date} ${previewDetails.time}`);
+    const tick = () => {
+      const parsedTime = targetDate.getTime();
+      const diff = Number.isNaN(parsedTime) ? 0 : Math.max(0, parsedTime - Date.now());
+      setCountdown([Math.floor(diff / 86400000), Math.floor(diff / 3600000) % 24, Math.floor(diff / 60000) % 60, Math.floor(diff / 1000) % 60]);
+    };
+    tick(); const timer = window.setInterval(tick, 1000);
+    return () => window.clearInterval(timer);
+  }, [previewDetails.date, previewDetails.time]);
 
   const toggleMusic = () => {
     const audio = musicRef.current; if (!audio) return;
@@ -257,7 +295,7 @@ export default function BloomInvitation() {
     {coverVisible && <div id="cover" className={`cover ${coverOpening ? 'opening' : ''} ${opened ? 'gone' : ''}`} role="button" tabIndex={0} aria-label="Open the invitation" onClick={beginOpen} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') beginOpen(); }}>
       <div className="cover-stage"><video suppressHydrationWarning ref={videoRef} id="openVideo" className="cover-video" src={asset('video/opener.mp4')} poster={asset('images/opener-poster.jpg')} muted playsInline preload="auto" /></div>
       <span className="bud-halo" aria-hidden="true"><i /><i /></span>
-      <div className="cover-title"><p>A WEDDING INVITATION FOR</p><h2>{guestName}</h2><span className="cover-couple">Ali &amp; Fatima invite you</span></div>
+      <div className="cover-title"><p>A WEDDING INVITATION FOR</p><h2>{guestName}</h2><span className="cover-couple">{previewDetails.groom} &amp; {previewDetails.bride} invite you</span></div>
       <p className="cover-hint"><span>TAP THE BUD TO OPEN</span></p>
       <button type="button" className="skip" onClick={(e) => { e.stopPropagation(); openInvitation(); }}>SKIP ›</button>
     </div>}
@@ -268,8 +306,8 @@ export default function BloomInvitation() {
         <div className="hang hang-r" onClick={petalBurst}><span className="rs"><img src={asset('images/cluster.webp')} alt="" /></span></div>
         <div className="hero-text">
           <p className="eyebrow">TOGETHER WITH THEIR FAMILIES</p><p className="lead">joyfully invite you to celebrate the wedding of</p>
-          <h1 className="names"><span className="n1">Ali</span><span className="amp">&amp;</span><span className="n2">Fatima</span></h1>
-          <Divider /><p className="hero-date">15 – 18 December 2026</p><p className="hero-place">LAHORE · PAKISTAN</p>
+          <h1 className="names"><span className="n1">{previewDetails.groom}</span><span className="amp">&amp;</span><span className="n2">{previewDetails.bride}</span></h1>
+          <Divider /><p className="hero-date">{previewDetails.date}</p><p className="hero-place">{previewDetails.venue}</p>
         </div>
         <div className="garland gl" onClick={petalBurst}><span className="rs"><img src={asset('images/garland-left.webp')} alt="" /></span></div>
         <div className="garland gr" onClick={petalBurst}><span className="rs"><img src={asset('images/garland-left.webp')} alt="" /></span></div>
@@ -280,7 +318,7 @@ export default function BloomInvitation() {
         <Reveal className="band"><img src={asset('images/garland-band.webp')} alt="" /></Reveal>
         <Reveal className="inv-in">
           <p className="script">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p><p className="label">Mr. &amp; Mrs. Tariq Khan</p>
-          <p className="body">request the pleasure of your company<br />at the wedding of their son</p><p className="nm">Ali Khan</p><p className="body">&amp;</p><p className="nm">Fatima Khan</p>
+          <p className="body">request the pleasure of your company<br />at the wedding of their son</p><p className="nm">{previewDetails.groom}</p><p className="body">&amp;</p><p className="nm">{previewDetails.bride}</p>
           <p className="body">daughter of<br />Mr. &amp; Mrs. Ahmed Khan</p><p className="body">Your presence and prayers would make<br />our celebration complete.</p>
         </Reveal>
         <Reveal className="swag"><img src={asset('images/garland-band.webp')} alt="" /></Reveal>
@@ -289,7 +327,7 @@ export default function BloomInvitation() {
       <section className="sec family-sec" id="families" aria-labelledby="families-title">
         <Reveal><p className="eyebrow">WITH THE BLESSINGS OF</p><h2 className="h2" id="families-title">Our Families</h2><Divider /><p className="family-intro">Two families, one joyful celebration</p></Reveal>
         <div className="family-grid">
-          {families.map((family, index) => <Reveal className="family-card" delay={index * .12} key={family.side}>
+          {previewFamilies.map((family, index) => <Reveal className="family-card" delay={index * .12} key={family.side}>
             <Ornament className="family-flower" src="flower.webp" />
             <p className="family-side">{family.side}</p><h3>{family.name}</h3><Divider /><p className="family-parents">{family.parents}</p>
           </Reveal>)}
@@ -299,8 +337,8 @@ export default function BloomInvitation() {
 
       <section className="sec frame" id="save-date">
         <Reveal><p className="eyebrow">THE MOST SPECIAL DAY</p><h2 className="h2">Save the Date</h2><Divider /><p className="p">Scratch the card to reveal the date</p></Reveal>
-        <Reveal className="scard-wrap"><ScratchCard onReveal={petalBurst} /></Reveal>
-        <Reveal className="btns"><CalendarButton event={events[1]} /></Reveal>
+        <Reveal className="scard-wrap"><ScratchCard onReveal={petalBurst} couple={couple} date={previewDetails.date} time={previewDetails.time} venue={previewDetails.venue} /></Reveal>
+        <Reveal className="btns"><CalendarButton event={previewEvents[1]} couple={couple} /></Reveal>
         <Ornament className="corner tr" src="flower.webp" /><Ornament className="corner bl lean" src="sprig.webp" />
       </section>
 
@@ -313,7 +351,7 @@ export default function BloomInvitation() {
       <section className="sec evsec" id="celebrations">
         <Reveal className="evband"></Reveal>
         <div className="arch-wrap"><Reveal className="awning" /><Reveal className="arch"><p className="eyebrow">JOIN US FOR</p><h2 className="h2">The Celebrations</h2><Divider /></Reveal><Ornament className="crown" src="flower.webp" /></div>
-        {events.map((event, index) => <CelebrationCard key={event.title} event={event} index={index} onPetal={petalBurst} />)}
+        {previewEvents.map((event, index) => <CelebrationCard key={event.title} event={event} index={index} onPetal={petalBurst} couple={couple} />)}
         <Ornament className="evsprig el" src="sprig.webp" />
       </section>
 
@@ -334,7 +372,7 @@ export default function BloomInvitation() {
 
       <section className="sec closing">
         <Reveal className="swag2"><img src={asset('images/garland-band.webp')} alt="" /></Reveal>
-        <Reveal><p className="dua">بَارَكَ اللَّهُ لَكَ، وَبَارَكَ عَلَيْكَ، وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p><p className="line">We look forward to celebrating with you</p><p className="cn">Ali &amp; Fatima</p></Reveal>
+        <Reveal><p className="dua">بَارَكَ اللَّهُ لَكَ، وَبَارَكَ عَلَيْكَ، وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p><p className="line">We look forward to celebrating with you</p><p className="cn">{previewDetails.groom} &amp; {previewDetails.bride}</p></Reveal>
       </section>
     </main>
 
