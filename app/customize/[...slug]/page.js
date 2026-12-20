@@ -30,7 +30,6 @@ export default async function CustomizeInvitationPage({ params }) {
         name: template.name,
         category: template.category || 'Events',
         href: template.href,
-        requiresPurchase: template.href !== templates[0].href,
       }} />
     </div>
   );

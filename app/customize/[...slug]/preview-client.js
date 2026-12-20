@@ -38,12 +38,30 @@ export default function InvitationCustomizer({ template }) {
   const [details, setDetails] = useState(defaults);
   const [appliedDetails, setAppliedDetails] = useState(defaults);
   const [previewApplied, setPreviewApplied] = useState(false);
+  const [accessState, setAccessState] = useState('checking');
   const previewRef = useRef(null);
   const [previewReady, setPreviewReady] = useState(false);
+  const visitTracked = useRef(false);
+  const purchaseLocked = accessState === 'locked';
+  const canCustomize = accessState === 'allowed';
   const update = (field) => (event) => {
     setDetails((current) => ({ ...current, [field]: event.target.value.slice(0, field === 'venue' ? 100 : 64) }));
     setPreviewApplied(false);
   };
+
+  useEffect(() => {
+    if (visitTracked.current) return;
+    visitTracked.current = true;
+    try {
+      const visitKey = 'eventnova-customizer-visits';
+      const previous = Number.parseInt(window.localStorage.getItem(visitKey) || '0', 10);
+      const visits = (Number.isFinite(previous) && previous > 0 ? previous : 0) + 1;
+      window.localStorage.setItem(visitKey, String(visits));
+      setAccessState(visits <= 2 ? 'allowed' : 'locked');
+    } catch {
+      setAccessState('allowed');
+    }
+  }, []);
 
   useEffect(() => {
     const receivePreviewReady = (event) => {
@@ -70,24 +88,26 @@ export default function InvitationCustomizer({ template }) {
       <header className="customizer-header">
         <Link href="/invitations" className="customizer-back">← Invitation collection</Link>
         <Link href="/" className="customizer-brand" aria-label="EventNova home"><img src="/eventnova-header-logo.png" alt="EventNova" className="customizer-brand-logo" /></Link>
-        <span className="customizer-status">{template.requiresPurchase ? 'PURCHASE REQUIRED' : 'LIVE PREVIEW'}</span>
+        <span className="customizer-status">{purchaseLocked ? 'PURCHASE REQUIRED' : accessState === 'checking' ? 'CHECKING ACCESS' : 'LIVE PREVIEW'}</span>
       </header>
       <div className="customizer-content">
         <section className="customizer-intro">
           <span>MAKE IT YOURS · {category.toUpperCase()}</span>
           <h1>Personalize <em>{template.name}</em></h1>
-          <p>{template.requiresPurchase ? 'Purchase this design first to unlock its category-specific customization fields.' : 'Enter your event details, then apply them to the complete invitation preview. Ordering and downloads are not available here yet.'}</p>
+          <p>{purchaseLocked ? 'You have used the two free customization visits. Purchase this design to continue customizing.' : accessState === 'checking' ? 'Checking your free preview visits…' : 'Enter your event details, then apply them to the complete invitation preview. Ordering and downloads are not available here yet.'}</p>
         </section>
         <div className="customizer-workspace">
-          <form className="customizer-fields" onSubmit={(event) => { event.preventDefault(); if (template.requiresPurchase) return; setAppliedDetails(details); setPreviewApplied(true); }}>
-            <div className="customizer-form-title"><span>{category.toUpperCase()} DETAILS</span><button type="button" disabled={template.requiresPurchase} onClick={() => { setDetails(defaults); setPreviewApplied(false); }}>Reset changes</button></div>
-            <fieldset className="customizer-inputs" disabled={template.requiresPurchase}>
+          <form className="customizer-fields" onSubmit={(event) => { event.preventDefault(); if (!canCustomize) return; setAppliedDetails(details); setPreviewApplied(true); }}>
+            <div className="customizer-form-title"><span>{category.toUpperCase()} DETAILS</span><button type="button" disabled={!canCustomize} onClick={() => { setDetails(defaults); setPreviewApplied(false); }}>Reset changes</button></div>
+            <fieldset className="customizer-inputs" disabled={!canCustomize}>
               {fields.map((field) => <label key={field.key}>{field.label}<input value={details[field.key]} onChange={update(field.key)} autoComplete={field.autoComplete} /></label>)}
               <button className="customizer-apply-button" type="submit">Update template preview <span aria-hidden="true">↗</span></button>
               <p className="customizer-apply-status" aria-live="polite">{previewApplied ? 'Your details are now shown in the template preview.' : 'Your changes appear in the preview after you apply them.'}</p>
             </fieldset>
-            {template.requiresPurchase ? (
-              <div className="customizer-unavailable"><span aria-hidden="true">🔒</span><p>Customization for this design is locked. Purchase this invitation to unlock its editor.</p></div>
+            {purchaseLocked ? (
+              <div className="customizer-unavailable"><span aria-hidden="true">🔒</span><p>Purchase this invitation to unlock more customization visits.</p></div>
+            ) : accessState === 'checking' ? (
+              <div className="customizer-unavailable"><span aria-hidden="true">✳</span><p>Checking your browser’s preview visit count.</p></div>
             ) : (
               <div className="customizer-unavailable"><span aria-hidden="true">✳</span><p>Purchase and download unlocks will be enabled after secure payment verification is connected.</p></div>
             )}
@@ -101,17 +121,17 @@ export default function InvitationCustomizer({ template }) {
                 src={`${template.href}?customize=1`}
               />
               <div className="customizer-watermark" aria-hidden="true"><span>EVENTNOVA · PREVIEW</span></div>
-              {template.requiresPurchase && <div className="customizer-purchase-alert" role="alert" aria-live="assertive">
+              {purchaseLocked && <div className="customizer-purchase-alert" role="alert" aria-live="assertive">
                 <div className="customizer-purchase-alert-card">
                   <span aria-hidden="true">✳</span>
                   <p>DESIGN ACCESS REQUIRED</p>
                   <h2>Please purchase first</h2>
-                  <p className="customizer-purchase-alert-copy">Purchase this invitation before customizing its template preview. Contact us to ask about this design.</p>
+                  <p className="customizer-purchase-alert-copy">You have used both free customization visits. Please purchase this invitation before customizing the template preview again.</p>
                   <div className="customizer-purchase-alert-actions"><Link href="/contact">Ask about this design</Link><Link href="/invitations">Back to invitations</Link></div>
                 </div>
               </div>}
             </div>
-            <p className="customizer-preview-note">The complete invitation page is shown here. {template.requiresPurchase ? 'Purchase is required to customize this design.' : 'Apply your details to update the Bloom template.'}</p>
+            <p className="customizer-preview-note">The complete invitation page is shown here. {purchaseLocked ? 'Purchase is required to continue customizing.' : 'Apply your details to update the template preview.'}</p>
           </section>
         </div>
       </div>
