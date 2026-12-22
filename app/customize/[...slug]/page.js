@@ -28,8 +28,10 @@ export default async function CustomizeInvitationPage({ params }) {
     <div id="eventnova" className="invitation-customizer-page">
       <InvitationCustomizer template={{
         name: template.name,
+        slug: templateSlug(template),
         category: template.category || 'Events',
         href: template.href,
+        image: typeof template.image === 'string' ? template.image : template.image.src,
       }} />
     </div>
   );

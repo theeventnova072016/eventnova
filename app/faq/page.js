@@ -23,7 +23,6 @@ export default function FaqPage() {
           <span>HERE TO HELP</span>
           <h1 id="faq-page-banner-title">Questions, <em>answered.</em></h1>
           <p>Clear guidance for choosing, personalising, and sharing your invitation.</p>
-          <i aria-hidden="true">✳</i>
         </section>
         <DigitalFaq standalone />
         <div className="nova-info-request-card nova-faq-contact">

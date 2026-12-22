@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import RequestInvitationLink from './request-invitation-link';
 
-export default function InfoPageHeader() {
+export default function InfoPageHeader({ actionLabel, actionHref }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   function closeMenu() {
@@ -20,7 +20,7 @@ export default function InfoPageHeader() {
       <nav className={`main-nav${menuOpen ? ' open' : ''}`} aria-label="Main navigation">
         <Link href="/" onClick={closeMenu}>Home</Link><Link href="/invitations" onClick={closeMenu}>Invitation</Link><Link href="/pricing" onClick={closeMenu}>Pricing</Link><Link href="/about" onClick={closeMenu}>About Us</Link><Link href="/faq" onClick={closeMenu}>FAQ</Link><Link href="/contact" onClick={closeMenu}>Contact Us</Link>
       </nav>
-      <div className="header-actions"><RequestInvitationLink className="button button-small">Request your invitation <span>↗</span></RequestInvitationLink></div>
+      <div className="header-actions"><Link className="button button-small" href="/personalize" onClick={closeMenu}>Personalize <span>↗</span></Link>{actionHref ? <Link className="button button-small" href={actionHref}>{actionLabel || 'Explore'} <span>↗</span></Link> : <RequestInvitationLink className="button button-small">{actionLabel || 'Request your invitation'} <span>↗</span></RequestInvitationLink>}</div>
     </header>
   );
 }

@@ -5,7 +5,8 @@ import InfoPageHeader from '../eventnova/info-page-header';
 import AnnouncementBar from '../eventnova/announcement-bar';
 import WhatsAppButton from '../eventnova/whatsapp-button';
 import { PageBreadcrumb } from '@/components/PageBreadcrumb';
-import { PricingQuestions, PricingSection } from '../eventnova/pricing-content';
+import { PricingQuestions } from '../eventnova/pricing-content';
+import { DigitalPackagesSection } from '../eventnova/digital-invitation-components';
 import SiteFooter from '../eventnova/site-footer';
 import '../eventnova/eventnova.css';
 
@@ -23,7 +24,7 @@ export default function PricingPage() {
         <PageBreadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Pricing' }]} />
         <section className="nova-info-hero nova-pricing-hero" aria-labelledby="pricing-hero-title">
           <div className="nova-info-hero-copy">
-            <div className="nova-info-hero-kicker"><span aria-hidden="true">✳</span> THOUGHTFUL OPTIONS FOR YOUR OCCASION</div>
+            <div className="nova-info-hero-kicker">THOUGHTFUL OPTIONS FOR YOUR OCCASION</div>
             <h1 id="pricing-hero-title">A beautiful invitation, your way.</h1>
             <p className="nova-info-intro">Browse designs freely, then choose how you’d like to make your invitation yours. We’ll talk through the details and pricing before any personalised work begins.</p>
             <div className="nova-info-hero-signoff"><span>✉</span><em>Clear options for a meaningful first impression.</em></div>
@@ -32,11 +33,10 @@ export default function PricingPage() {
             <Image src={aboutInvitationArt} alt="A blue and ivory invitation card with a matching envelope." fill priority sizes="(max-width: 900px) 90vw, 50vw" />
             <span className="nova-info-hero-photo-label">EVENTNOVA · PRICING</span>
             <figcaption className="nova-info-hero-caption"><span>THE RIGHT INVITATION FOR YOUR MOMENT</span><strong>Start with a design. Make it your own.</strong></figcaption>
-            <div className="nova-info-envelope" aria-hidden="true"><span>MADE FOR YOUR DAY</span><strong>Simple options</strong><i>✳</i></div>
+            <div className="nova-info-envelope" aria-hidden="true"><span>MADE FOR YOUR DAY</span><strong>Simple options</strong></div>
           </figure>
-          <span className="nova-info-hero-orbit" aria-hidden="true">✳</span>
         </section>
-        <PricingSection />
+        <DigitalPackagesSection contactEmail={process.env.NEXT_PUBLIC_CONTACT_EMAIL || ''} />
         <PricingQuestions />
         <div className="nova-info-request-card nova-pricing-contact">
           <div><span>HAVE A SPECIAL REQUEST?</span><h2>Let’s talk about your invitation.</h2></div>

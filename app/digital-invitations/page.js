@@ -4,7 +4,7 @@ import { templates } from '../template-data';
 import InfoPageHeader from '../eventnova/info-page-header';
 import AnnouncementBar from '../eventnova/announcement-bar';
 import WhatsAppButton from '../eventnova/whatsapp-button';
-import { DigitalInvitationCarousel, DigitalOccasionGrid, PackageOrderButton } from '../eventnova/digital-invitation-components';
+import { DigitalInvitationCarousel, DigitalOccasionGrid, DigitalPackagesSection } from '../eventnova/digital-invitation-components';
 import { packageOrderUrl } from '../eventnova/invitation-order';
 import { InvitationRequestButton, InvitationRequestQueryHandler } from '../eventnova/invitation-request-dialog';
 import '../eventnova/eventnova.css';
@@ -46,11 +46,11 @@ export default function DigitalInvitationsPage() {
             <div className="art-frame">
               <Image src={heroImage} alt="A wedding invitation moment from the EventNova collection" fill priority sizes="(max-width: 900px) 92vw, 48vw" className="digital-home-hero-image" />
               <div className="art-overlay" />
-              <div className="hero-invitation" aria-hidden="true"><div className="hero-invitation-card"><small>YOU ARE INVITED</small><strong>Celebrate<br />with us</strong><i>✳</i></div><div className="hero-envelope-body" /><span className="hero-envelope-seal">✳</span></div>
+              <div className="hero-invitation" aria-hidden="true"><div className="hero-invitation-card"><small>YOU ARE INVITED</small><strong>Celebrate<br />with us</strong></div><div className="hero-envelope-body" /></div>
               <div className="art-label"><span className="live-dot" /> A NOTE FOR YOUR GUESTS</div>
               <div className="art-caption"><div><small>MAKE IT PERSONAL</small><strong>Made for your moment.</strong></div><span className="arrow-round" aria-hidden="true">↗</span></div>
             </div>
-            <div className="floating-ticket"><div className="ticket-mini-icon">✳</div><div><small>A LITTLE SOMETHING TO KEEP</small><strong>Your day begins here</strong></div><span aria-hidden="true">↗</span></div>
+            <div className="floating-ticket"><div className="ticket-mini-icon" aria-hidden="true" /><div><small>A LITTLE SOMETHING TO KEEP</small><strong>Your day begins here</strong></div><span aria-hidden="true">↗</span></div>
             <div className="hero-index">01 <span /> 04</div>
           </div>
           <div className="hero-bottom"><span>EVERY CELEBRATION STARTS WITH A NOTE</span><span className="scroll-line" /><span>WEDDINGS · BIRTHDAYS · EVERY DAY</span></div>
@@ -71,7 +71,6 @@ export default function DigitalInvitationsPage() {
             <div className="digital-story-envelope-card" aria-label="Floral invitation card layered over an envelope">
               <Image src={storyAccentImage} alt="Floral invitation artwork" fill sizes="(max-width: 800px) 45vw, 20vw" />
               <span>A NOTE FOR YOU</span>
-              <i aria-hidden="true">✳</i>
             </div>
             <span className="digital-story-stamp" aria-hidden="true">MADE<br />WITH CARE</span>
           </div>
@@ -117,7 +116,7 @@ export default function DigitalInvitationsPage() {
               <article key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{description}</p></article>
             ))}
           </div>
-          <div className="digital-benefits-footer"><span>Hosting and revisions are included in both packages.</span><Link href="#packages">Start your invitation <span aria-hidden="true">↗</span></Link></div>
+          <div className="digital-benefits-footer"><span>Hosting and revisions are included in both packages.</span><Link href="/order">Start your invitation <span aria-hidden="true">↗</span></Link></div>
         </section>
 
         <section className="digital-calendar" aria-labelledby="digital-calendar-title">
@@ -141,7 +140,7 @@ export default function DigitalInvitationsPage() {
               <div className="digital-calendar-bottom">THREE MOMENTS · ONE INVITATION</div>
             </div>
             </div>
-            <div className="digital-calendar-fold" aria-hidden="true"><span>✳</span></div>
+            <div className="digital-calendar-fold" aria-hidden="true" />
           </div>
         </section>
 
@@ -160,39 +159,7 @@ export default function DigitalInvitationsPage() {
           <Link className="digital-button digital-button-blue" href="/invitations">Browse the collection <span>↗</span></Link>
         </section>
 
-        <section className="digital-pricing" id="packages" aria-labelledby="digital-pricing-title">
-          <div className="digital-section-heading">
-            <div className="digital-eyebrow">SIMPLE, ONE-TIME PRICING</div>
-            <h2 id="digital-pricing-title">Choose your <em>invitation.</em></h2>
-            <p>Pick a template or begin with a design made just for you. Hosting and revisions are included in both packages.</p>
-          </div>
-          <div className="digital-package-grid">
-            <article className="digital-package-card">
-              <div className="digital-package-kicker">THE COLLECTION</div>
-              <h3>Signature</h3>
-              <div className="digital-package-price"><span>Rs.</span> 5,000 <small>ONE TIME</small></div>
-              <p className="digital-package-lede">Any template from the collection, made complete with your details.</p>
-              <p className="digital-package-highlight">A finished design, personalised with your details and ready in 3 days.</p>
-              <ul>
-                {['Any template from the collection', 'Names, family details and event functions', 'Dates, times, venues and map links', 'Countdown, music, RSVP and calendar reminder', 'Personalised invitation link', 'Mobile optimised and fast', 'Hosting and revisions included'].map((item) => <li key={item}><span aria-hidden="true">✓</span>{item}</li>)}
-              </ul>
-              <PackageOrderButton contactEmail={contactEmail} packageName="Signature" price="Rs. 5,000" />
-            </article>
-            <article className="digital-package-card is-bespoke">
-              <span className="digital-package-badge">ONE OF A KIND</span>
-              <div className="digital-package-kicker">CREATED FOR YOUR OCCASION</div>
-              <h3>Bespoke</h3>
-              <div className="digital-package-price"><span>Rs.</span> 15,000 <small>ONE TIME</small></div>
-              <p className="digital-package-lede">A one-of-a-kind invitation, created from a fresh brief.</p>
-              <p className="digital-package-highlight">Not a template: original artwork and a visual style shaped around your event.</p>
-              <ul>
-                {['Everything in Signature', 'Fully custom design from scratch', 'Your own colours, motifs and artwork', 'Custom sections for your celebration', 'English, Urdu, or both', 'A dedicated designer from start to finish', 'Hosting and revisions included'].map((item) => <li key={item}><span aria-hidden="true">✓</span>{item}</li>)}
-              </ul>
-              <PackageOrderButton contactEmail={contactEmail} packageName="Bespoke" price="Rs. 15,000" featured />
-            </article>
-          </div>
-          <p className="digital-payment-note">One-time prices in PKR. Payment details are shared when you order; payment can be made by JazzCash, Easypaisa, or bank transfer.</p>
-        </section>
+        <DigitalPackagesSection contactEmail={contactEmail} />
 
         <section className="digital-compare" aria-labelledby="digital-compare-title">
           <div className="digital-section-heading">
@@ -229,7 +196,7 @@ export default function DigitalInvitationsPage() {
           <div className="digital-eyebrow">READY WHEN YOU ARE</div>
           <h2 id="digital-final-title">Let’s make a first impression<br /><em>they’ll never forget.</em></h2>
           <p>Tell us about your occasion and we’ll help you choose the right design or package.</p>
-          <InvitationRequestButton className="digital-button digital-button-gold" contactEmail={contactEmail}>Start your invitation <span aria-hidden="true">↗</span></InvitationRequestButton>
+          <Link className="digital-button digital-button-gold" href="/order">Start your invitation <span aria-hidden="true">↗</span></Link>
         </section>
       </main>
 

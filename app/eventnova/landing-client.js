@@ -8,7 +8,7 @@ import { InvitationRequestDialog } from './invitation-request-dialog';
 
 const collectionFilters = [
   { value: 'all', label: 'All' },
-  { value: 'wedding', label: 'Full wedding' },
+  { value: 'wedding', label: 'Wedding' },
   { value: 'birthday', label: 'Birthdays' },
   { value: 'events', label: 'Events' },
 ];
@@ -39,7 +39,6 @@ export function InvitationCatalog({ templates, query = '', variant = 'home' }) {
           <div className="invitation-collection-eyebrow">THE COLLECTION</div>
           <h1 id="invitation-title">Our invitation templates<br /><em>for every celebration</em></h1>
           <p>Every design is a complete invitation, ready to explore. Open a preview to see how it looks and feels on your guests’ phones.</p>
-          <span className="invitation-collection-flourish" aria-hidden="true">✳</span>
         </header>
       ) : (
         <div className="section-heading">
@@ -68,12 +67,11 @@ export function InvitationCatalog({ templates, query = '', variant = 'home' }) {
       <div className={`event-grid invitation-grid${isCollectionPage ? ' invitation-phone-grid' : ''}`}>
         {filteredTemplates.map((template, index) => (
           isCollectionPage ? (
-            <article className="invitation-phone-card" key={template.href}>
-              <a className="invitation-phone-stage" href={template.href} aria-label={`Live preview of ${template.name}`}>
-                <span className="invitation-category-tag">{template.category === 'Wedding' ? 'FULL WEDDING' : template.category.toUpperCase()}</span>
+            <article className={`invitation-phone-card${index === 0 ? ' is-editorial-featured' : ''}`} key={template.href}>
+              <a className="invitation-phone-stage" href={template.href} target="_blank" rel="noreferrer" aria-label={`Live preview of ${template.name}`}>
+                <span className="invitation-category-tag">{template.category.toUpperCase()}</span>
                 <span className="invitation-phone">
                   <span className="invitation-phone-screen"><img src={template.image} alt={`${template.name} invitation preview`} loading={index < 3 ? 'eager' : 'lazy'} /></span>
-                  <span className="invitation-phone-island" aria-hidden="true" />
                 </span>
                 <span className="invitation-preview-hint">TAP TO PREVIEW <span aria-hidden="true">↗</span></span>
               </a>
@@ -81,8 +79,8 @@ export function InvitationCatalog({ templates, query = '', variant = 'home' }) {
                 <h2><a href={template.href}>{template.name}</a></h2>
                 <p>{template.style}</p>
                 <div className="invitation-phone-actions">
-                  <a className="invitation-live-preview" href={template.href}>Live preview <span aria-hidden="true">↗</span></a>
-                  <a className="invitation-customize-link" href={`/customize/${template.href.replace(/^\/invitations\//, '')}`}>Personalize preview <span aria-hidden="true">✳</span></a>
+                  <a className="invitation-live-preview" href={template.href} target="_blank" rel="noreferrer">Live preview <span aria-hidden="true">↗</span></a>
+                  <a className="invitation-order-link" href={`/order?design=${encodeURIComponent(template.name)}`}>Order now <span aria-hidden="true">↗</span></a>
                 </div>
               </div>
             </article>
@@ -97,6 +95,7 @@ export function InvitationCatalog({ templates, query = '', variant = 'home' }) {
                 <div className="event-type">{template.category.toUpperCase()} INVITATION</div>
                 <h3><a href={template.href}>{template.name}</a></h3>
                 <div className="event-meta"><span>{template.style}</span><span>Preview design ↗</span></div>
+                <a className="invitation-order-link" href={`/order?design=${encodeURIComponent(template.name)}`}>Order now <span aria-hidden="true">↗</span></a>
               </div>
             </article>
           )

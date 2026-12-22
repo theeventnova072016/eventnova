@@ -191,7 +191,7 @@ export default function BloomInvitation() {
   } : event);
   const previewFamilies = families.map((family, index) => ({
     ...family,
-    name: index === 0 ? `${previewDetails.groom} Khan` : `${previewDetails.bride} Khan`,
+    name: index === 0 ? (previewDetails.groomFamily || `${previewDetails.groom} Khan`) : (previewDetails.brideFamily || `${previewDetails.bride} Khan`),
   }));
   const [attendanceChoice, setAttendanceChoice] = useState('');
   const musicRef = useRef(null);

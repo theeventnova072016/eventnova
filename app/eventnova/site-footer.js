@@ -14,7 +14,7 @@ export default function SiteFooter() {
         <div className="digital-footer-column"><span>OCCASIONS</span><Link href="/invitations">Weddings</Link><Link href="/invitations">Birthdays</Link><Link href="/invitations">Events</Link></div>
         <div className="digital-footer-column digital-footer-connect"><span>CONNECT</span><a href={`mailto:${contactEmail}`}>{contactEmail}</a><Link href="/contact">Contact EventNova <span aria-hidden="true">↗</span></Link><Link href="/about">About us</Link></div>
       </div>
-      <div className="digital-footer-bottom"><span>✦</span><p>© 2026 EventNova. All rights reserved.</p><div><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div></div>
+      <div className="digital-footer-bottom"><p>© 2026 EventNova. All rights reserved.</p><div><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div></div>
     </footer>
   );
 }

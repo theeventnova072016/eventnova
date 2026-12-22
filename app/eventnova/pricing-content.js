@@ -51,7 +51,7 @@ export function PricingSection({ compact = false }) {
             <p className="nova-pricing-note">{plan.note}</p>
             <div className="nova-pricing-price">{plan.price}</div>
             <p className="nova-pricing-description">{plan.description}</p>
-            <ul>{plan.features.map((feature) => <li key={feature}><span aria-hidden="true">✳</span>{feature}</li>)}</ul>
+            <ul>{plan.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
             {plan.href ? (
               <Link className={`nova-pricing-action${plan.action === 'Browse invitations' ? ' nova-pricing-action-browse' : ''}`} href={plan.href}>{plan.action}<span aria-hidden="true">↗</span></Link>
             ) : (
@@ -77,7 +77,7 @@ export function PricingQuestions() {
         <span className="nova-pricing-eyebrow">A FEW DETAILS, SEALED WITH CARE</span>
         <h2 id="pricing-questions-title">Before you <em>choose.</em></h2>
         <p>Good things begin with clarity. Here are a few quick notes to help you find the right invitation.</p>
-        <div className="nova-pricing-envelope" aria-hidden="true"><span>✳</span><i /></div>
+        <div className="nova-pricing-envelope" aria-hidden="true"><i /></div>
         <span className="nova-pricing-questions-caption">A little note from EventNova</span>
       </div>
       <div className="nova-pricing-question-list">
@@ -85,7 +85,6 @@ export function PricingQuestions() {
           <article key={question}>
             <span className="nova-pricing-question-number">0{index + 1}</span>
             <div><h3>{question}</h3><p>{answer}</p></div>
-            <span className="nova-pricing-question-spark" aria-hidden="true">✳</span>
           </article>
         ))}
       </div>

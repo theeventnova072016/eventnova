@@ -3,6 +3,8 @@
 import { createClient } from '@/lib/supabase/server';
 import { revalidatePath } from 'next/cache';
 import { isAdminEmail } from '@/lib/supabase/admin';
+import { writeFile } from 'node:fs/promises';
+import path from 'node:path';
 
 async function requireAdmin(
   supabase: Awaited<ReturnType<typeof createClient>>
@@ -12,6 +14,23 @@ async function requireAdmin(
     throw new Error('You must be signed in as an administrator.');
   }
   return data.user;
+}
+
+export async function savePaymentMethodsAction(formData: FormData) {
+  const supabase = await createClient();
+  await requireAdmin(supabase);
+  const methods = ['JazzCash', 'Easypaisa', 'Bank transfer'] as const;
+  const settings = Object.fromEntries(methods.map((method) => {
+    const accountTitle = String(formData.get(`${method}-title`) || '').trim();
+    const number = String(formData.get(`${method}-number`) || '').trim();
+    if (!accountTitle || !number || accountTitle.length > 100 || number.length > 50) {
+      throw new Error(`Enter a valid account title and number for ${method}.`);
+    }
+    return [method, { accountTitle, number }];
+  }));
+  await writeFile(path.join(process.cwd(), 'data/payment-methods.json'), `${JSON.stringify(settings, null, 2)}\n`, 'utf8');
+  revalidatePath('/admin');
+  revalidatePath('/order');
 }
 
 // Helper function to handle image uploads to Supabase Storage

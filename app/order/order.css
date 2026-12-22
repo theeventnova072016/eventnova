@@ -1,0 +1,86 @@
+#eventnova.nova-order-page{min-height:100vh;background:#f8faff;color:#142139;--order-gold:#1454f5;--order-border:#e5eaf3;--order-muted:#748095}
+#eventnova .order-hero{min-height:390px;padding:78px 24px 70px;background:linear-gradient(145deg,#eef3ff,#fff 68%);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#eventnova .order-hero>span{color:#1454f5;font-size:10px;font-weight:800;letter-spacing:.32em}
+#eventnova .order-hero h1{margin:23px 0 17px;color:#142139;font-family:Georgia,'Times New Roman',serif;font-size:clamp(48px,5.4vw,68px);font-weight:400;letter-spacing:-.045em;line-height:1.04}
+#eventnova .order-hero h1 em{color:#1454f5;font-weight:400}
+#eventnova .order-hero p{max-width:560px;margin:0;color:#91887c;font-size:15px;line-height:1.8}
+#eventnova .order-layout{width:min(1145px,calc(100% - 48px));margin:0 auto;padding:78px 0 100px;display:grid;grid-template-columns:minmax(0,705px) 355px;align-items:start;gap:54px}
+#eventnova .order-form{min-width:0}
+#eventnova .order-block{margin:0 0 49px}
+#eventnova .order-block h2,#eventnova .order-summary>h2{margin:0;color:#142139;font-family:Georgia,'Times New Roman',serif;font-size:28px;font-weight:400;line-height:1.2}
+#eventnova .order-help{margin:9px 0 23px;color:#958d82;font-size:13px;line-height:1.65}
+#eventnova .order-plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#eventnova .order-plan-option{min-height:100px;padding:20px 17px;display:flex;align-items:flex-start;gap:12px;border:1px solid #e5eaf3;border-radius:14px;background:#fff;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+#eventnova .order-plan-option:hover{transform:translateY(-2px)}
+#eventnova .order-plan-option.is-selected{border-color:#1454f5;background:#eef3ff;box-shadow:inset 0 0 0 1px #1454f5}
+#eventnova .order-plan-option input{accent-color:var(--order-gold);margin:4px 0 0}
+#eventnova .order-plan-copy{display:grid;gap:7px;min-width:0;flex:1}
+#eventnova .order-plan-copy strong{font-size:14px;color:#142139}
+#eventnova .order-plan-copy small{color:#91887c;font-size:12px;line-height:1.5}
+#eventnova .order-plan-option>b{white-space:nowrap;color:#1454f5;font-family:Georgia,'Times New Roman',serif;font-size:17px;font-weight:400}
+#eventnova .order-field{display:grid;min-width:0;gap:8px;margin:0 0 19px}
+#eventnova .order-field>span,.order-choice legend{color:#243550;font-size:10px;font-weight:800;letter-spacing:.17em}
+#eventnova .order-field>span i{color:var(--order-gold);font-style:normal}
+#eventnova .order-field>span small{color:#968e84;font-size:9px;font-weight:600}
+#eventnova .order-field input,#eventnova .order-field select,#eventnova .order-field textarea{width:100%;min-height:56px;padding:14px 16px;border:1px solid #dce4f0;border-radius:12px;background:#fff;color:#172744;font-size:14px;outline:none;transition:border-color .18s,box-shadow .18s}
+#eventnova .order-field textarea{min-height:124px;resize:vertical}
+#eventnova .order-field input:focus,#eventnova .order-field select:focus,#eventnova .order-field textarea:focus{border-color:#1454f5;box-shadow:0 0 0 3px #1454f518}
+#eventnova .order-fields-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+#eventnova .order-template-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:17px}
+#eventnova .order-template-row .order-field{margin-bottom:0}
+#eventnova .order-text-link,#eventnova .order-summary-link{display:inline-flex;align-items:center;gap:8px;color:#1454f5;font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;text-underline-offset:7px;text-decoration:underline!important;text-decoration-color:#1454f5!important}
+#eventnova .order-choice{min-width:0;margin:0 0 23px;padding:0;border:0}
+#eventnova .order-choice legend{margin-bottom:11px}
+#eventnova .order-choice-pills{display:flex;flex-wrap:wrap;gap:8px}
+#eventnova .order-choice-pills button{min-height:44px;padding:0 18px;border:1px solid #dce4f0;border-radius:999px;background:#fff;color:#243550;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;transition:transform .2s,background .2s,color .2s}
+#eventnova .order-choice-pills button:hover{transform:translateY(-2px)}
+#eventnova .order-choice-pills button.is-active{border-color:#1454f5;background:#1454f5;color:#fff}
+#eventnova .order-events{display:grid;gap:14px}
+#eventnova .order-event-card{padding:23px 22px 10px;border:1px solid #e5eaf3;border-radius:16px;background:#fff}
+#eventnova .order-event-card h3{margin:0 0 18px;color:#142139;font-family:Georgia,'Times New Roman',serif;font-size:20px;font-weight:400}
+#eventnova .order-add-event{width:100%;min-height:54px;margin-top:13px;border:1px dashed #1454f5;border-radius:13px;background:transparent;color:#1454f5;font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+#eventnova .order-remove-event{margin:0 0 15px;border:0;background:none;color:#8c5e50;font-size:11px;text-decoration:underline}
+#eventnova .order-link-input{display:flex;overflow:hidden;border:1px solid #dce4f0;border-radius:12px}
+#eventnova .order-link-input input{min-width:0;border:0;border-radius:0}
+#eventnova .order-link-input span{display:grid;place-items:center;padding:0 13px;background:#eef3ff;color:#64738a;font-size:12px;white-space:nowrap}
+#eventnova .order-payment-note{display:flex;align-items:flex-start;gap:16px;margin:3px 0 24px;padding:20px;border:1px solid #cbd9fb;border-radius:13px;background:#eef3ff}
+#eventnova .order-payment-symbol{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:50%;background:#1454f5;color:#fff}
+#eventnova .order-payment-note h2{margin:0 0 6px;color:#142139;font-size:15px}
+#eventnova .order-payment-note h3{margin:0 0 6px;color:#142139;font-size:14px;font-weight:700}
+#eventnova .order-payment-note p{margin:0;color:#64738a;font-size:12px;line-height:1.7}
+#eventnova .order-payment-details{display:grid;gap:7px;margin:10px 0;color:#142139;font-size:12px}
+#eventnova .order-payment-details>div{display:flex;gap:14px;align-items:baseline}
+#eventnova .order-payment-details dt{min-width:105px;color:#64738a}
+#eventnova .order-payment-details dd{margin:0;font-weight:700;letter-spacing:.02em}
+#eventnova .order-payment-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 17px}
+#eventnova .order-payment-option{min-height:86px;padding:17px;display:flex;align-items:flex-start;gap:12px;border:1px solid #dce4f0;border-radius:13px;background:#fff;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+#eventnova .order-payment-option:hover{transform:translateY(-2px)}
+#eventnova .order-payment-option.is-selected{border-color:#1454f5;background:#eef3ff;box-shadow:inset 0 0 0 1px #1454f5}
+#eventnova .order-payment-option input{margin:3px 0 0;accent-color:#1454f5}
+#eventnova .order-payment-option>span{display:grid;gap:7px}
+#eventnova .order-payment-option strong{color:#142139;font-size:13px}
+#eventnova .order-payment-option small{color:#748095;font-size:12px}
+#eventnova .order-consent{display:flex;align-items:flex-start;gap:10px;margin:28px 0 18px;color:#8b8378;font-size:12px;line-height:1.6}
+#eventnova .order-consent input{width:17px;height:17px;flex:0 0 17px;margin:1px 0 0;accent-color:#1454f5}
+#eventnova .order-submit{min-height:56px;min-width:270px;display:inline-flex;align-items:center;justify-content:center;gap:20px;padding:0 28px;border:0;border-radius:999px;background:linear-gradient(100deg,#142139,#173c91 56%,#1454f5);color:#fff;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 10px 24px #102f6328;transition:transform .2s,box-shadow .2s}
+#eventnova .order-submit:hover{transform:translateY(-2px);box-shadow:0 14px 28px #102f6340}
+#eventnova .order-sent-message{max-width:520px;color:#65543a;font-size:13px;line-height:1.6}
+#eventnova .order-summary{position:sticky;top:26px;padding:27px;border:1px solid #d8e2f6;border-radius:20px;background:#eef3ff}
+#eventnova .order-summary>h2{margin-bottom:18px;font-size:25px}
+#eventnova .order-summary-art{height:415px;position:relative;overflow:hidden;border:1px solid #d8e2f6;border-radius:15px;background:#e5edff}
+#eventnova .order-summary-art>img{width:100%;height:100%;object-fit:cover}
+#eventnova .order-bespoke-art{position:absolute;inset:0;padding:30px;display:flex;flex-direction:column;justify-content:center;gap:20px;background:linear-gradient(135deg,#eaf0fcdd,#d5e1f6c9);backdrop-filter:blur(3px)}
+#eventnova .order-bespoke-art span{color:#1454f5;font-size:9px;font-weight:800;letter-spacing:.18em}
+#eventnova .order-bespoke-art strong{color:#142139;font-family:Georgia,'Times New Roman',serif;font-size:38px;font-weight:400;line-height:1.15}
+#eventnova .order-bespoke-art i{color:#1454f5;font-size:27px;font-style:normal}
+#eventnova .order-summary dl{margin:8px 0 14px}
+#eventnova .order-summary dl>div{display:flex;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid #d7e1f3}
+#eventnova .order-summary dt{flex:0 0 72px;color:#91877a;font-size:12px}
+#eventnova .order-summary dd{margin:0;color:#28241f;text-align:right;font-size:12px;font-weight:700;line-height:1.55}
+#eventnova .order-summary-link{margin-top:4px}
+#eventnova .order-summary-note{margin:17px 0 0;color:#91877a;font-size:12px;line-height:1.75}
+#eventnova .invitation-phone-actions .invitation-order-link,#eventnova .invitation-template-card .invitation-order-link{min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;padding:0 18px;border-radius:999px;background:#1454f5;color:#fff;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;transition:transform .2s,box-shadow .2s}
+#eventnova .invitation-phone-actions .invitation-order-link:hover,#eventnova .invitation-template-card .invitation-order-link:hover{transform:translateY(-2px);box-shadow:0 9px 20px #1454f52b}
+#eventnova .invitation-template-card .invitation-order-link{margin-left:0}
+@media(max-width:1000px){#eventnova .order-layout{grid-template-columns:minmax(0,1fr) 310px;gap:28px}#eventnova .order-summary{padding:20px}#eventnova .order-summary-art{height:350px}}
+@media(max-width:760px){#eventnova .order-hero{min-height:355px;padding:64px 20px}#eventnova .order-hero h1{font-size:clamp(43px,12vw,58px)}#eventnova .order-hero p{font-size:13px}#eventnova .order-layout{width:min(100% - 32px,560px);padding:44px 0 65px;grid-template-columns:1fr;gap:30px}#eventnova .order-summary{position:static;grid-row:1;padding:19px}#eventnova .order-summary-art{height:min(92vw,390px)}#eventnova .order-form{grid-row:2}#eventnova .order-block{margin-bottom:38px}#eventnova .order-block h2{font-size:25px}#eventnova .order-plan-grid{grid-template-columns:1fr}#eventnova .order-plan-option{min-height:84px}#eventnova .order-fields-grid{grid-template-columns:1fr;gap:0}#eventnova .order-template-row{grid-template-columns:minmax(0,1fr) auto;gap:12px}#eventnova .order-payment-options{grid-template-columns:1fr}#eventnova .order-choice-pills button{min-height:42px;padding-inline:14px;font-size:9px}#eventnova .order-event-card{padding:20px 16px 7px}#eventnova .order-submit{width:100%}}

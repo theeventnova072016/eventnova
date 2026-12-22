@@ -27,7 +27,6 @@ export function DigitalInvitationTeaser({ templates = [] }) {
             <span className="digital-home-phone-name">{template.name}</span>
           </Link>
         ))}
-        <span className="digital-home-seal" aria-hidden="true">✳</span>
       </div>
     </section>
   );
@@ -109,16 +108,14 @@ export function DigitalOccasionGrid({ templates = [] }) {
         ))}
       </div>
       <div className="digital-occasion-grid" aria-live="polite">
-        {visibleCards.map((template, index) => (
+        {visibleCards.map((template) => (
           <Link className="digital-occasion-card" href={template.href} key={`${activeOccasion}-${template.href}`}>
             <div className="digital-occasion-image">
               {/* These occasion images use the same image sources as the invitation catalog. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={template.image} alt={`${template.cardTitle} invitation design`} loading="lazy" />
               <span className="digital-occasion-image-wash" />
-              <span className="digital-occasion-count">0{index + 1}</span>
               <span className="digital-occasion-image-title">{template.cardTitle}</span>
-              <span className="digital-occasion-seal" aria-hidden="true">✳</span>
             </div>
             <div className="digital-occasion-card-copy">
               <span>{template.category === 'Wedding' ? 'WEDDINGS' : (template.category || 'INVITATION').toUpperCase()} · EVENTNOVA</span>
@@ -138,5 +135,36 @@ export function PackageOrderButton({ contactEmail, packageName, price, featured 
     <a className={`digital-package-button${featured ? ' is-featured' : ''}`} href={packageOrderUrl(contactEmail, packageName, price)}>
       Order {packageName} <span aria-hidden="true">↗</span>
     </a>
+  );
+}
+
+export function DigitalPackagesSection({ contactEmail = '' }) {
+  return (
+    <section className="digital-pricing" id="packages" aria-labelledby="digital-pricing-title">
+      <div className="digital-section-heading">
+        <div className="digital-eyebrow">SIMPLE, ONE-TIME PRICING</div>
+        <h2 id="digital-pricing-title">Choose your <em>invitation.</em></h2>
+        <p>Pick a template or begin with a design made just for you. Hosting and revisions are included in both packages.</p>
+      </div>
+      <div className="digital-package-grid">
+        <article className="digital-package-card">
+          <div className="digital-package-kicker">THE COLLECTION</div><h3>Signature</h3>
+          <div className="digital-package-price"><span>Rs.</span> 5,000 <small>ONE TIME</small></div>
+          <p className="digital-package-lede">Any template from the collection, made complete with your details.</p>
+          <p className="digital-package-highlight">A finished design, personalised with your details and ready in 3 days.</p>
+          <ul>{['Any template from the collection', 'Names, family details and event functions', 'Dates, times, venues and map links', 'Countdown, music, RSVP and calendar reminder', 'Personalised invitation link', 'Mobile optimised and fast', 'Hosting and revisions included'].map((item) => <li key={item}><span aria-hidden="true">✓</span>{item}</li>)}</ul>
+          <PackageOrderButton contactEmail={contactEmail} packageName="Signature" price="Rs. 5,000" />
+        </article>
+        <article className="digital-package-card is-bespoke">
+          <span className="digital-package-badge">ONE OF A KIND</span><div className="digital-package-kicker">CREATED FOR YOUR OCCASION</div><h3>Bespoke</h3>
+          <div className="digital-package-price"><span>Rs.</span> 15,000 <small>ONE TIME</small></div>
+          <p className="digital-package-lede">A one-of-a-kind invitation, created from a fresh brief.</p>
+          <p className="digital-package-highlight">Not a template: original artwork and a visual style shaped around your event.</p>
+          <ul>{['Everything in Signature', 'Fully custom design from scratch', 'Your own colours, motifs and artwork', 'Custom sections for your celebration', 'English, Urdu, or both', 'A dedicated designer from start to finish', 'Hosting and revisions included'].map((item) => <li key={item}><span aria-hidden="true">✓</span>{item}</li>)}</ul>
+          <PackageOrderButton contactEmail={contactEmail} packageName="Bespoke" price="Rs. 15,000" featured />
+        </article>
+      </div>
+      <p className="digital-payment-note">One-time prices in PKR. Payment details are shared when you order; payment can be made by JazzCash, Easypaisa, or bank transfer.</p>
+    </section>
   );
 }

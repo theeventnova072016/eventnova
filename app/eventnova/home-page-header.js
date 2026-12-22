@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 
-export default function HomePageHeader({ onRequest }) {
+export default function HomePageHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   function closeMenu() {
@@ -26,7 +26,8 @@ export default function HomePageHeader({ onRequest }) {
         <Link href="/contact" onClick={closeMenu}>Contact Us</Link>
       </nav>
       <div className="header-actions">
-        <button className="button button-small" type="button" onClick={onRequest}>Request your invitation <span>↗</span></button>
+        <Link className="button button-small" href="/personalize" onClick={closeMenu}>Personalize <span>↗</span></Link>
+        <Link className="button button-small" href="/order">Request your invitation <span>↗</span></Link>
       </div>
     </header>
   );

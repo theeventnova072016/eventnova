@@ -1,7 +1,8 @@
 
 import { createClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
-import { toggleUserApprovalAction } from './actions';
+import { savePaymentMethodsAction, toggleUserApprovalAction } from './actions';
+import { getPaymentMethodSettings } from '@/lib/payment-methods';
 import { isAdminEmail } from '@/lib/supabase/admin';
 import { isSupabaseConfigured } from '@/lib/supabase/config';
 import Link from 'next/link';
@@ -44,6 +45,7 @@ export default async function AdminPage() {
   if (error) {
     console.error('Error loading users:', error);
   }
+  const paymentMethods = await getPaymentMethodSettings();
 
   return (
     <main className="min-h-screen bg-neutral-100 p-6 font-sans">
@@ -63,6 +65,21 @@ export default async function AdminPage() {
             Back to Dashboard
           </a>
         </div>
+
+        <section className="rounded-2xl border-2 border-black bg-white p-6 shadow">
+          <h2 className="text-xl font-black uppercase">Order payment details</h2>
+          <p className="mt-2 text-sm text-neutral-600">These account titles and numbers appear when a customer selects a payment method on the order page.</p>
+          <form action={savePaymentMethodsAction} className="mt-5 grid gap-4">
+            {(['JazzCash', 'Easypaisa', 'Bank transfer'] as const).map((method) => (
+              <fieldset key={method} className="grid gap-3 rounded-xl border border-neutral-300 p-4 sm:grid-cols-[140px_1fr_1fr] sm:items-end">
+                <legend className="px-1 text-sm font-bold">{method}</legend>
+                <label className="grid gap-1 text-xs font-bold">Account title<input required maxLength={100} name={`${method}-title`} defaultValue={paymentMethods[method].accountTitle} className="rounded-lg border border-neutral-300 px-3 py-2 text-sm font-normal" /></label>
+                <label className="grid gap-1 text-xs font-bold">Number / IBAN<input required maxLength={50} name={`${method}-number`} defaultValue={paymentMethods[method].number} className="rounded-lg border border-neutral-300 px-3 py-2 text-sm font-normal" /></label>
+              </fieldset>
+            ))}
+            <button type="submit" className="w-fit rounded-lg border-2 border-black bg-black px-4 py-2 text-xs font-black uppercase text-white hover:bg-neutral-800">Save payment details</button>
+          </form>
+        </section>
 
         <div className="overflow-hidden rounded-2xl border-2 border-black bg-white shadow">
           <table className="w-full text-left text-sm">

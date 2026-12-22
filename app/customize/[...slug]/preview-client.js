@@ -8,21 +8,16 @@ const fieldsByCategory = {
     { key: 'groom', label: 'Groom’s name', initial: 'Ali', autoComplete: 'given-name' },
     { key: 'bride', label: 'Bride’s name', initial: 'Fatima', autoComplete: 'given-name' },
     { key: 'date', label: 'Wedding date', initial: '16 December 2026' },
-    { key: 'time', label: 'Wedding time', initial: '7:00 PM' },
     { key: 'venue', label: 'Venue / location', initial: 'Dera Dari, Lahore' },
   ],
   Birthday: [
     { key: 'celebrant', label: 'Birthday person’s name', initial: 'Aarav', autoComplete: 'given-name' },
-    { key: 'age', label: 'Age to celebrate', initial: '18' },
     { key: 'date', label: 'Birthday date', initial: '21 March 2027' },
-    { key: 'time', label: 'Party time', initial: '6:30 PM' },
     { key: 'venue', label: 'Party venue', initial: 'The Garden Hall' },
   ],
   Events: [
     { key: 'eventName', label: 'Event title', initial: '' },
-    { key: 'host', label: 'Host / organization', initial: 'Your organization' },
     { key: 'date', label: 'Event date', initial: '21 March 2027' },
-    { key: 'time', label: 'Start time', initial: '6:30 PM' },
     { key: 'venue', label: 'Event location', initial: 'Your event venue' },
   ],
 };
@@ -31,23 +26,29 @@ function initialValues(fields, templateName) {
   return Object.fromEntries(fields.map(({ key, initial }) => [key, key === 'eventName' ? templateName || initial : initial]));
 }
 
+const weddingFieldDefinitions = [
+  { key: 'bride', label: 'Bride’s name', initial: 'Fatima' },
+  { key: 'groom', label: 'Groom’s name', initial: 'Ali' },
+  { key: 'date', label: 'Wedding date', initial: '16 December 2026' },
+  { key: 'venue', label: 'Venue / location', initial: 'Dera Dari, Lahore' },
+];
+
 export default function InvitationCustomizer({ template }) {
   const category = fieldsByCategory[template.category] ? template.category : 'Events';
-  const fields = fieldsByCategory[category];
+  const fields = template.category === 'Wedding' ? weddingFieldDefinitions : fieldsByCategory[category];
   const defaults = initialValues(fields, template.name);
   const [details, setDetails] = useState(defaults);
-  const [appliedDetails, setAppliedDetails] = useState(defaults);
-  const [previewApplied, setPreviewApplied] = useState(false);
   const [accessState, setAccessState] = useState('checking');
   const previewRef = useRef(null);
-  const [previewReady, setPreviewReady] = useState(false);
   const visitTracked = useRef(false);
   const purchaseLocked = accessState === 'locked';
   const canCustomize = accessState === 'allowed';
   const update = (field) => (event) => {
     setDetails((current) => ({ ...current, [field]: event.target.value.slice(0, field === 'venue' ? 100 : 64) }));
-    setPreviewApplied(false);
   };
+  useEffect(() => {
+    previewRef.current?.contentWindow?.postMessage({ type: 'eventnova:personalize-preview', details }, window.location.origin);
+  }, [details]);
 
   useEffect(() => {
     if (visitTracked.current) return;
@@ -63,30 +64,14 @@ export default function InvitationCustomizer({ template }) {
     }
   }, []);
 
-  useEffect(() => {
-    const receivePreviewReady = (event) => {
-      if (event.origin !== window.location.origin || event.source !== previewRef.current?.contentWindow) return;
-      if (event.data?.type === 'eventnova:preview-ready') setPreviewReady(true);
-    };
-    window.addEventListener('message', receivePreviewReady);
-    if (previewReady) {
-      previewRef.current?.contentWindow?.postMessage({
-        type: 'eventnova:personalize-preview',
-        details: appliedDetails,
-      }, window.location.origin);
-    }
-    const preventContextMenu = (event) => event.preventDefault();
-    document.addEventListener('contextmenu', preventContextMenu);
-    return () => {
-      window.removeEventListener('message', receivePreviewReady);
-      document.removeEventListener('contextmenu', preventContextMenu);
-    };
-  }, [appliedDetails, previewReady]);
+  const previewName = category === 'Wedding'
+    ? [details.groom, details.bride].filter(Boolean).join(' & ')
+    : details.celebrant || details.eventName || template.name;
 
   return (
     <main className="customizer-shell">
       <header className="customizer-header">
-        <Link href="/invitations" className="customizer-back">← Invitation collection</Link>
+        <Link href="/personalize" className="customizer-back">← Personalize</Link>
         <Link href="/" className="customizer-brand" aria-label="EventNova home"><img src="/eventnova-header-logo.png" alt="EventNova" className="customizer-brand-logo" /></Link>
         <span className="customizer-status">{purchaseLocked ? 'PURCHASE REQUIRED' : accessState === 'checking' ? 'CHECKING ACCESS' : 'LIVE PREVIEW'}</span>
       </header>
@@ -97,12 +82,11 @@ export default function InvitationCustomizer({ template }) {
           <p>{purchaseLocked ? 'You have used the two free customization visits. Purchase this design to continue customizing.' : accessState === 'checking' ? 'Checking your free preview visits…' : 'Enter your event details, then apply them to the complete invitation preview. Ordering and downloads are not available here yet.'}</p>
         </section>
         <div className="customizer-workspace">
-          <form className="customizer-fields" onSubmit={(event) => { event.preventDefault(); if (!canCustomize) return; setAppliedDetails(details); setPreviewApplied(true); }}>
-            <div className="customizer-form-title"><span>{category.toUpperCase()} DETAILS</span><button type="button" disabled={!canCustomize} onClick={() => { setDetails(defaults); setPreviewApplied(false); }}>Reset changes</button></div>
+          <form className="customizer-fields" onSubmit={(event) => event.preventDefault()}>
+            <div className="customizer-form-title"><span>{category.toUpperCase()} DETAILS</span><button type="button" disabled={!canCustomize} onClick={() => setDetails(defaults)}>Reset changes</button></div>
             <fieldset className="customizer-inputs" disabled={!canCustomize}>
               {fields.map((field) => <label key={field.key}>{field.label}<input value={details[field.key]} onChange={update(field.key)} autoComplete={field.autoComplete} /></label>)}
-              <button className="customizer-apply-button" type="submit">Update template preview <span aria-hidden="true">↗</span></button>
-              <p className="customizer-apply-status" aria-live="polite">{previewApplied ? 'Your details are now shown in the template preview.' : 'Your changes appear in the preview after you apply them.'}</p>
+              <p className="customizer-apply-status" aria-live="polite">Your changes appear in the preview as you type.</p>
             </fieldset>
             {purchaseLocked ? (
               <div className="customizer-unavailable"><span aria-hidden="true">🔒</span><p>Purchase this invitation to unlock more customization visits.</p></div>
@@ -114,12 +98,9 @@ export default function InvitationCustomizer({ template }) {
           </form>
           <section className="customizer-preview" aria-label={`${template.name} complete invitation preview`}>
             <div className="customizer-preview-meta"><span>{template.name}</span><span>FULL TEMPLATE PREVIEW</span></div>
-            <div className="customizer-template-frame">
-              <iframe
-                ref={previewRef}
-                title={`${template.name} complete invitation`}
-                src={`${template.href}?customize=1`}
-              />
+            <div className="customizer-template-frame customizer-live-preview">
+              <iframe ref={previewRef} title={`${template.name} live invitation preview`} src={`${template.href}?customize=1`} />
+              <div className="customizer-watermark" aria-hidden="true"><span>EVENTNOVA · PREVIEW</span></div>
               <div className="customizer-watermark" aria-hidden="true"><span>EVENTNOVA · PREVIEW</span></div>
               {purchaseLocked && <div className="customizer-purchase-alert" role="alert" aria-live="assertive">
                 <div className="customizer-purchase-alert-card">
@@ -131,7 +112,7 @@ export default function InvitationCustomizer({ template }) {
                 </div>
               </div>}
             </div>
-            <p className="customizer-preview-note">The complete invitation page is shown here. {purchaseLocked ? 'Purchase is required to continue customizing.' : 'Apply your details to update the template preview.'}</p>
+            <p className="customizer-preview-note">Your invitation artwork and event details update here as you type. {purchaseLocked ? 'Purchase is required to continue customizing.' : 'This is a live design preview.'}</p>
           </section>
         </div>
       </div>

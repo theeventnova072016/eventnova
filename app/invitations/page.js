@@ -3,7 +3,6 @@ import InfoPageHeader from '../eventnova/info-page-header';
 import AnnouncementBar from '../eventnova/announcement-bar';
 import WhatsAppButton from '../eventnova/whatsapp-button';
 import { InvitationCatalog } from '../eventnova/landing-client';
-import { PageBreadcrumb } from '@/components/PageBreadcrumb';
 import SiteFooter from '../eventnova/site-footer';
 import '../eventnova/eventnova.css';
 
@@ -26,7 +25,6 @@ export default function InvitationsPage() {
       <AnnouncementBar />
       <InfoPageHeader />
       <main className="invitation-page-main">
-        <PageBreadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Invitation' }]} />
         <InvitationCatalog templates={invitationTemplates} variant="collection" />
       </main>
       <SiteFooter />

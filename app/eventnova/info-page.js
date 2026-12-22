@@ -93,7 +93,7 @@ export default function EventNovaInfoPage({ page }) {
         <PageBreadcrumb items={[{ label: 'Home', href: '/' }, { label: content.pageLabel }]} />
         <section className={`nova-info-hero nova-info-hero-${page}`}>
           <div className="nova-info-hero-copy">
-            <div className="nova-info-hero-kicker"><span aria-hidden="true">✳</span>{banner.kicker}</div>
+            <div className="nova-info-hero-kicker">{banner.kicker}</div>
             <h1>{content.title}</h1>
             <p className="nova-info-intro">{content.intro}</p>
             <div className="nova-info-hero-signoff"><span>✉</span><em>Every gathering starts with a note.</em></div>
@@ -114,10 +114,8 @@ export default function EventNovaInfoPage({ page }) {
             <div className="nova-info-envelope" aria-hidden="true">
               <span>A NOTE FOR YOU</span>
               <strong>{banner.template}</strong>
-              <i>✳</i>
             </div>
           </figure>
-          <span className="nova-info-hero-orbit" aria-hidden="true">✳</span>
         </section>
 
         <section className={`nova-info-details${page === 'about' ? ' nova-info-details-about' : ''}${page === 'contact' ? ' nova-info-details-contact' : ''}`} aria-labelledby="nova-info-details-title">
