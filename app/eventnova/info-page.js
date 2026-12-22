@@ -128,7 +128,7 @@ export default function EventNovaInfoPage({ page }) {
               <article key={heading}>
                 <span className="nova-info-section-number">{String(index + 1).padStart(2, '0')}</span>
                 <h2>{heading}</h2>
-                <p>{body}{['Need a hand?', 'How can I contact EventNova?', 'Your choices', 'Get in touch'].includes(heading) && <> <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.</>}</p>
+              <p>{body}{heading !== 'Get in touch' && ['Need a hand?', 'How can I contact EventNova?', 'Your choices', 'How can I contact EventNova?'].includes(heading) && <> <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.</>}</p>
               </article>
             ))}
           </div>
