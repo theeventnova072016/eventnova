@@ -1,67 +1,40 @@
-# EventNova with invitation templates
+# EventNova
 
-The home page is the EventNova events experience. Its invitation catalog is embedded in the same category section, with filters for Wedding, Birthday, and Events. Selecting a card opens that design’s full preview. The backend’s admin dashboard, login, and token invitation flows remain available.
+EventNova is split into a standalone Next.js frontend in `frontend/` and a Laravel 13 application in `backend/`. The storefront keeps its existing invitation pages. Checkout order creation, plan prices, payment instructions, brand contact settings, and the new admin workspace use Laravel with a local SQLite database.
 
 ## Run locally
 
-Requirements: Node.js 20.9 or newer and npm.
+Run Laravel from the backend folder:
 
 ```bash
-npm ci
-npm run dev
+cd backend
+php8.4 artisan serve --host=127.0.0.1 --port=8000
 ```
 
-Open `http://localhost:3000`. The invitation designs are in the home page under “Find your invitation.” The preview routes are under `/invitations/…`.
-
-## Build for production
+Run the frontend from another terminal:
 
 ```bash
-npm run build
-npm run start
+cd frontend
+npm install
+npm run dev -- --hostname 127.0.0.1 --port 3000
 ```
 
-The development and build scripts use Next.js Webpack so local audio and video assets in the templates are emitted as static files.
+The frontend reads `LARAVEL_API_URL` from `frontend/.env.local` (already set for local development) and defaults to `http://127.0.0.1:8000/api`.
 
-## Supabase setup
+- Storefront: `http://127.0.0.1:3000`
+- Checkout: `http://127.0.0.1:3000/order`
+- Checkout confirmation: `http://127.0.0.1:3000/order/success`
+- Laravel admin: `http://127.0.0.1:8000/admin`
+- Laravel health check: `http://127.0.0.1:8000/up`
 
-The public EventNova page and local invitation previews work without Supabase configuration. Login, the dashboard, admin actions, guest-specific `/invite/[token]` pages, and RSVP persistence require the backend’s Supabase project and schema.
+If port 3000 is occupied by another Next.js process, Next.js may start on port 3001; use the URL printed in its terminal.
 
-Create `.env.local` with values from your Supabase project:
+## Admin workspace
 
-```dotenv
-NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your-publishable-key
-SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
-NEXT_PUBLIC_BASE_URL=http://localhost:3000
-NEXT_PUBLIC_APP_URL=http://localhost:3000
-NEXT_PUBLIC_CONTACT_EMAIL=hello@example.com
-NEXT_PUBLIC_WHATSAPP_NUMBER=
-NEXT_PUBLIC_BLOOM_OPENER_VIDEO_URL=
-NEXT_PUBLIC_RSVP_ENDPOINT=
-```
+The Laravel admin sign-in is at `/admin/login`. It provides a commerce dashboard, order creation and review, payment and fulfilment status updates, invitation catalogue records, plan pricing, editable public contact/logo/payment settings, and new-order notifications. An order detail page can create or edit a form-prefilled invitation; saving snapshots the selected template and invitation data, then creates a customer URL under `/i/{token}` on the frontend. A seeded local administrator is configured in the ignored `backend/.env` file. Change its password before exposing this development application to the internet.
 
-Keep `SUPABASE_SERVICE_ROLE_KEY` server-only. The database must have the tables and fields used by the app (`profiles`, `weddings`, `guests`, `family_members`, and `wedding_images`) plus the storage buckets used for uploads. The supplied backend archive does not include schema migrations, so create those in Supabase before using the account, guest, upload, and RSVP features.
+Order submissions from the frontend are validated and stored by Laravel in `backend/database/database.sqlite`. The checkout redirects to an order confirmation page and Laravel attempts a confirmation email to the customer and a new-order email to `ADMIN_EMAIL`. Email delivery requires a configured Laravel transport. The starter `.env` uses `MAIL_MAILER=log` for local development, which writes messages to the Laravel log instead of delivering them. Configure `MAIL_MAILER=smtp`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_ENCRYPTION`, and `MAIL_FROM_ADDRESS` in `backend/.env` for real delivery. The demo payment account details can be replaced under **Site settings**.
 
-### Create an administrator login
+## Backend boundary
 
-1. In Supabase, open **Authentication → Users → Add user → Create new user**. Enter the admin email and a strong password you choose, then confirm the account (or send an invitation and set its password from the email).
-2. Add that exact email to `.env.local` as `ADMIN_EMAILS`. Multiple administrator emails can be comma-separated.
-3. Restart the app and sign in at `http://localhost:3000/login` with that email and the password you set in Supabase. The user management page is at `http://localhost:3000/admin`; wedding, guest, family, and RSVP management is at `http://localhost:3000/dashboard`.
-
-Example:
-
-```dotenv
-ADMIN_EMAILS=admin@example.com
-```
-
-The existing administrator email remains allowed when `ADMIN_EMAILS` is unset, but it must still be created as a Supabase Auth user. This repository does not contain a default username/password. Do not put passwords or the Supabase service role key in source code. Never commit `.env.local`.
-
-### What the admin can manage
-
-The dashboard reads and writes wedding details, event venues and times, family members, guests, and RSVP statuses through Supabase. `/admin` currently manages user approval. The marketing pages and invitation catalog are stored in code under `app/eventnova` and `app/invitations`; they do not currently have a content management editor. The database schema and Row Level Security policies are not included in this repository, so the app cannot verify or create those in your Supabase project. Configure policies so signed-in users can only read and change their own wedding and its related records.
-
-Set `NEXT_PUBLIC_WHATSAPP_NUMBER` to the business number with country code and digits only (for example, `923001234567`) to direct the floating WhatsApp button to EventNova.
-
-## Backend framework
-
-The supplied `backend.zip` is a Next.js 16 + Supabase application. It does not contain Laravel source or migrations; this integration preserves that backend and adds the Next.js EventNova frontend and all available invitation designs to it.
+Laravel owns the commerce features listed above. Some existing account, guest dashboard, RSVP, and invitation-token flows in the frontend still use their previous Supabase integration; they have not yet been migrated to Laravel. Those flows require their existing Supabase configuration until their Laravel endpoints and data migration are completed.

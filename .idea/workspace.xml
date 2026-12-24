@@ -1,0 +1,577 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="c9604e85-e501-4b8d-8b21-3baba116dd9b" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.env.example" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/easycode.ignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/php.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/AGENTS.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/CLAUDE.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/about/page.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/admin/actions.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/admin/page.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/contact/page.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/customize/[...slug]/page.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/customize/[...slug]/preview-client.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/dashboard/actions.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/dashboard/page.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/date/page.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/digital-invitations/page.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/download/page.jsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/eventnova/announcement-bar.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/eventnova/assets/about-invitation.svg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/eventnova/assets/contact-invitation.svg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/eventnova/assets/faq-invitation.svg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/eventnova/contact-form.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/eventnova/content.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/eventnova/digital-invitation-components.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/eventnova/eventnova.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/eventnova/faq-data.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/eventnova/home-page-header.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/eventnova/info-page-header.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/eventnova/info-page.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/eventnova/invitation-order.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/eventnova/invitation-request-dialog.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/eventnova/landing-client.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/eventnova/landing.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/eventnova/pricing-content.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/eventnova/request-invitation-link.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/eventnova/site-footer.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/eventnova/whatsapp-button.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/faq/page.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/favicon.ico" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/globals.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/help/page.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/home-backup/page.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/aangan/page-client.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/aangan/page.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/aangan/style.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/aarav-birthday/assets/birthday-boy.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/aarav-birthday/birthday-ui-fixes.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/aarav-birthday/birthday.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/aarav-birthday/layout.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/aarav-birthday/page-client.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/aarav-birthday/page.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/amara-afterglow/flow.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/amara-afterglow/page-client.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/amara-afterglow/page.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/amara-afterglow/style.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bahaar/assets/audio/music.mp3" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bahaar/assets/fonts/alex-brush.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bahaar/assets/fonts/cormorant-400-italic.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bahaar/assets/fonts/cormorant-400-normal.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bahaar/assets/fonts/cormorant-600-normal.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bahaar/assets/gallery/gallery-01.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bahaar/assets/gallery/gallery-02.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bahaar/assets/gallery/gallery-03.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bahaar/assets/gallery/gallery-04.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bahaar/assets/gallery/gallery-05.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bahaar/assets/images/divider.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bahaar/assets/images/flower.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bahaar/assets/images/sprig.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bahaar/assets/video/intro-poster.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bahaar/assets/video/intro.mp4" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bahaar/page-client.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bahaar/page.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bahaar/section-components.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bahaar/sections.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bahaar/src/styles.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/birthday-celebration/birthday.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/birthday-celebration/layout.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/birthday-celebration/page-client.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/birthday-celebration/page.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/black-velvet-mehndi/asset-map.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/black-velvet-mehndi/assets/css/styles.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/black-velvet-mehndi/assets/css/wed-play.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/black-velvet-mehndi/assets/images/floral-divider.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/black-velvet-mehndi/assets/images/henna.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/black-velvet-mehndi/assets/images/scratch-frame.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/black-velvet-mehndi/assets/images/scratch-window.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/black-velvet-mehndi/desktop-frame.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/black-velvet-mehndi/media/gallery/mehfil.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/black-velvet-mehndi/media/gallery/mehndi.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/black-velvet-mehndi/media/gallery/tabla.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/black-velvet-mehndi/media/intro-poster.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/black-velvet-mehndi/media/intro.mp4" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/black-velvet-mehndi/media/music.mp3" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/black-velvet-mehndi/page-client.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/black-velvet-mehndi/page.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/black-velvet-mehndi/scratch-redesign.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bloom/assets/audio/music.mp3" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bloom/assets/fonts/alex-brush.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bloom/assets/fonts/amiri.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bloom/assets/fonts/cormorant-400-italic.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bloom/assets/fonts/cormorant-400-normal.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bloom/assets/fonts/cormorant-500-italic.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bloom/assets/fonts/cormorant-500-normal.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bloom/assets/fonts/cormorant-600-normal.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bloom/assets/images/cluster.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bloom/assets/images/divider.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bloom/assets/images/extra2.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bloom/assets/images/extra3.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bloom/assets/images/extra4.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bloom/assets/images/flower.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bloom/assets/images/garland-band.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bloom/assets/images/garland-left.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bloom/assets/images/opener-poster.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bloom/assets/images/paper.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bloom/assets/images/petal0.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bloom/assets/images/petal1.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bloom/assets/images/petal2.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bloom/assets/images/petal3.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bloom/assets/images/petal4.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bloom/assets/images/petal5.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bloom/assets/images/petal6.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bloom/assets/images/sprig.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bloom/assets/video/opener.mp4" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bloom/assets/video/video.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bloom/bloom.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bloom/layout.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bloom/opener.mp4" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bloom/page-client.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/bloom/page.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/doors-of-mehr/asset-map.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/doors-of-mehr/assets/css/styles.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/doors-of-mehr/assets/images/floral-divider.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/doors-of-mehr/assets/images/icon-barat.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/doors-of-mehr/assets/images/icon-mayun.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/doors-of-mehr/assets/images/icon-mehndi.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/doors-of-mehr/assets/images/icon-nikkah.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/doors-of-mehr/assets/images/icon-walima.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/doors-of-mehr/assets/images/scratch-frame.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/doors-of-mehr/assets/images/scratch-window.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/doors-of-mehr/assets/images/venue-garden.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/doors-of-mehr/assets/images/venue-marquee.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/doors-of-mehr/desktop-frame.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/doors-of-mehr/media/intro-poster.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/doors-of-mehr/media/intro.mp4" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/doors-of-mehr/media/music.mp3" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/doors-of-mehr/page-client.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/doors-of-mehr/page.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/events/[slug]/page.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/events/academic.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/events/corporate.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/events/data.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/events/events.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/events/page-client.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/first-bloom/assets/cover.svg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/first-bloom/page-client.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/first-bloom/page.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/first-bloom/style.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/first-orbit/assets/cover.svg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/first-orbit/page-client.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/first-orbit/page.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/first-orbit/style.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/jhoomar/page-client.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/jhoomar/page.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/jhoomar/style.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/layout.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mithril/assets/audio/music.mp3" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mithril/assets/css/fonts.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mithril/assets/css/motion.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mithril/assets/css/tailwind.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mithril/assets/fonts/alex-brush.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mithril/assets/fonts/cormorant-400-italic.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mithril/assets/fonts/cormorant-400-normal.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mithril/assets/fonts/cormorant-600-normal.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mithril/assets/images/crystals.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mithril/assets/images/divider.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mithril/assets/images/dresscode.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mithril/assets/images/flower.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mithril/assets/images/footer-cover.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mithril/assets/images/interlude.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mithril/assets/images/key.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mithril/assets/images/portrait.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mithril/assets/images/poster.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mithril/assets/images/sprig.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mithril/assets/images/venue.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mithril/assets/media/05d29f0ed5b0e698-s.p.1mou8v493x-u7.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mithril/assets/media/1062333f2bd32cfe-s.p.1u_72eqgml40c.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mithril/assets/media/291696193ea1e96b-s.p.1zf0xf1cyi65q.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mithril/assets/media/648474ecaeaf4c9a-s.p.3bws0utn4kpyc.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mithril/assets/media/966a9c3087fc8ac2-s.17y8b371423uo.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mithril/assets/media/Cinzel_VariableFont_wght-s.p.1drlrlre3t1ew.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mithril/assets/media/CormorantGaramond_Regular-s.p.363csnitlu50n.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mithril/assets/media/NewIconScript_Regular-s.p.3n3j0pb-4iyck.otf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mithril/assets/media/PinyonScript_Regular-s.p.0bp3qb6u4sz8x.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mithril/assets/media/d48a75a69535be63-s.2otm1xqa4lz8q.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mithril/assets/video/hero.mp4" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mithril/assets/video/lock-cover.mp4" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mithril/mithril-polish.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mithril/page-client.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mithril/page.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mithril/section-components.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mithril/sections.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mughal-mehndi-barat/asset-map.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mughal-mehndi-barat/assets/css/styles.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mughal-mehndi-barat/assets/css/wed-play.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mughal-mehndi-barat/assets/images/floral-divider.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mughal-mehndi-barat/assets/images/scratch-frame.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mughal-mehndi-barat/assets/images/scratch-window.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mughal-mehndi-barat/celebration-redesign.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mughal-mehndi-barat/desktop-frame.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mughal-mehndi-barat/media/gallery/ruby-barat.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mughal-mehndi-barat/media/gallery/ruby-couple.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mughal-mehndi-barat/media/gallery/ruby-mehndi.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mughal-mehndi-barat/media/intro.mp4" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mughal-mehndi-barat/media/music.mp3" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mughal-mehndi-barat/page-client.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/mughal-mehndi-barat/page.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/nadia-after-dark/flow.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/nadia-after-dark/page-client.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/nadia-after-dark/page.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/nadia-after-dark/style.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/neelam/page-client.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/neelam/page.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/neelam/style.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/page.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/roshni/page-client.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/roshni/page.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/roshni/style.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/ruby/assets/css/styles.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/ruby/assets/fonts/alex-brush.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/ruby/assets/fonts/cormorant-400-italic.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/ruby/assets/fonts/cormorant-400-normal.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/ruby/assets/fonts/cormorant-600-normal.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/ruby/assets/images/divider.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/ruby/assets/images/floral-divider.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/ruby/assets/images/flower.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/ruby/assets/images/scratch-frame.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/ruby/assets/images/scratch-window.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/ruby/assets/images/sprig.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/ruby/media/gallery/03.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/ruby/media/intro.mp4" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/ruby/media/music.mp3" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/ruby/page-client.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/ruby/page.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/ruby/section-components.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/ruby/sections.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/sehar/assets/audio/music.mp3" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/sehar/assets/css/fonts.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/sehar/assets/css/motion.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/sehar/assets/css/t050.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/sehar/assets/css/tailwind.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/sehar/assets/fonts/alex-brush.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/sehar/assets/fonts/cormorant-400-italic.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/sehar/assets/fonts/cormorant-400-normal.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/sehar/assets/fonts/cormorant-600-normal.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/sehar/assets/images/banner.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/sehar/assets/images/divider.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/sehar/assets/images/flower.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/sehar/assets/images/gallery-1.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/sehar/assets/images/gallery-2.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/sehar/assets/images/gallery-3.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/sehar/assets/images/prologue.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/sehar/assets/images/sprig.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/sehar/assets/media/05d29f0ed5b0e698-s.p.1mou8v493x-u7.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/sehar/assets/media/1062333f2bd32cfe-s.p.1u_72eqgml40c.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/sehar/assets/media/291696193ea1e96b-s.p.1zf0xf1cyi65q.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/sehar/assets/media/53b9e256198e5412-s.390ncx5urfkfu.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/sehar/assets/media/648474ecaeaf4c9a-s.p.3bws0utn4kpyc.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/sehar/assets/media/7178b3e590c64307-s.21jp631_3pja2.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/sehar/assets/media/8a480f0b521d4e75-s.1qq4vpdcun5oj.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/sehar/assets/media/966a9c3087fc8ac2-s.17y8b371423uo.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/sehar/assets/media/Cinzel_VariableFont_wght-s.p.1drlrlre3t1ew.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/sehar/assets/media/CormorantGaramond_Regular-s.p.363csnitlu50n.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/sehar/assets/media/ImperialScript_Regular-s.p.18ld95-gvc-k3.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/sehar/assets/media/caa3a2e1cccd8315-s.p.0wgildi0cnwt9.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/sehar/assets/media/d48a75a69535be63-s.2otm1xqa4lz8q.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/sehar/assets/media/fef07dbb0973bf53-s.3p2_lha1f2xer.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/sehar/layout.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/sehar/page-client.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/sehar/page.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/sehar/section-components.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/sehar/sections.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/sunehri/page-client.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/sunehri/page.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/sunehri/style.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/swan/assets/audio/swan-lake.mp3" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/swan/assets/css/fonts.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/swan/assets/css/swan.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/swan/assets/css/tailwind.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/swan/assets/fonts/alex-brush.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/swan/assets/fonts/cormorant-400-italic.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/swan/assets/fonts/cormorant-400-normal.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/swan/assets/fonts/cormorant-600-normal.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/swan/assets/images/bride.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/swan/assets/images/closing-large.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/swan/assets/images/closing.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/swan/assets/images/divider.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/swan/assets/images/dress-barat.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/swan/assets/images/dress-mehndi.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/swan/assets/images/dress-nikkah.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/swan/assets/images/dress-valima.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/swan/assets/images/feather-water.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/swan/assets/images/feather.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/swan/assets/images/flower.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/swan/assets/images/hero.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/swan/assets/images/location-bg.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/swan/assets/images/mehndi.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/swan/assets/images/ornament.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/swan/assets/images/pearl.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/swan/assets/images/poster.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/swan/assets/images/ring.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/swan/assets/images/sprig.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/swan/assets/images/swan.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/swan/assets/media/CitadelScript-s.p.3fp34rv5a1ae2.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/swan/assets/media/CormorantGaramond_Regular-s.p.363csnitlu50n.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/swan/assets/media/FreeSerif_Latin-s.p.3u6e97oy0yxjp.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/swan/assets/media/PlayfairDisplay_Variable-s.p.3dohbala2vih2.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/swan/assets/video/cover.webm" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/swan/assets/video/hero.webm" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/swan/page-client.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/swan/page.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/swan/section-components.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/swan/sections.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/wisteria-engagement/asset-map.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/wisteria-engagement/assets/audio/music.mp3" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/wisteria-engagement/assets/css/banafsha.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/wisteria-engagement/assets/img/alcove.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/wisteria-engagement/assets/img/balcony.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/wisteria-engagement/assets/img/bangles.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/wisteria-engagement/assets/img/corner.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/wisteria-engagement/assets/img/hand-bare.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/wisteria-engagement/assets/img/hand-ring.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/wisteria-engagement/assets/img/hero.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/wisteria-engagement/assets/img/lantern.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/wisteria-engagement/assets/img/moon.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/wisteria-engagement/assets/img/night-back.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/wisteria-engagement/assets/img/night-front.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/wisteria-engagement/assets/img/night-mid.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/wisteria-engagement/assets/img/paper.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/wisteria-engagement/assets/img/petal-1.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/wisteria-engagement/assets/img/petal-3.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/wisteria-engagement/assets/img/ring-alone.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/wisteria-engagement/assets/img/ring.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/wisteria-engagement/assets/img/veil.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/wisteria-engagement/assets/img/venue.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/wisteria-engagement/assets/img/wash.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/wisteria-engagement/assets/video/opener-sm.mp4" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/wisteria-engagement/assets/video/opener.mp4" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/wisteria-engagement/page-client.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/wisteria-engagement/page.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/wisteria-engagement/wisteria-redesign.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/zareen/assets/audio/music-piano.mp3" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/zareen/assets/css/fonts.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/zareen/assets/css/lago.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/zareen/assets/css/motion.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/zareen/assets/css/tailwind.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/zareen/assets/fonts/alex-brush.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/zareen/assets/fonts/cormorant-400-italic.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/zareen/assets/fonts/cormorant-400-normal.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/zareen/assets/fonts/cormorant-600-normal.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/zareen/assets/images/bloom-divider.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/zareen/assets/images/bouquet.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/zareen/assets/images/countdown.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/zareen/assets/images/cover-poster.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/zareen/assets/images/cover.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/zareen/assets/images/dinner-walima.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/zareen/assets/images/doves.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/zareen/assets/images/dress-code-desi.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/zareen/assets/images/floral-ornament.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/zareen/assets/images/flower.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/zareen/assets/images/hero-poster.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/zareen/assets/images/logo-cover.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/zareen/assets/images/ornament-closing.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/zareen/assets/images/ornaments.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/zareen/assets/images/rings.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/zareen/assets/images/sprig.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/zareen/assets/images/venue.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/zareen/assets/media/05d29f0ed5b0e698-s.p.1mou8v493x-u7.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/zareen/assets/media/1062333f2bd32cfe-s.p.1u_72eqgml40c.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/zareen/assets/media/291696193ea1e96b-s.p.1zf0xf1cyi65q.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/zareen/assets/media/648474ecaeaf4c9a-s.p.3bws0utn4kpyc.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/zareen/assets/media/966a9c3087fc8ac2-s.17y8b371423uo.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/zareen/assets/media/BodoniModa_Variable-s.p.1pue59d5fkmu7.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/zareen/assets/media/CormorantGaramond_Regular-s.p.363csnitlu50n.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/zareen/assets/media/PinyonScript_Regular-s.p.0bp3qb6u4sz8x.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/zareen/assets/media/d48a75a69535be63-s.2otm1xqa4lz8q.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/zareen/assets/video/cover-video.mp4" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/zareen/assets/video/hero-video.mp4" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/zareen/page-client.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/zareen/page.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/zareen/section-components.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invitations/zareen/sections.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invite/BloomInvitation.jsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invite/[token]/WeddingLandingPage.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invite/[token]/page.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invite/_lib/invitation.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invite/actions.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invite/assets/fonts/alex-brush.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invite/assets/fonts/amiri.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invite/assets/fonts/cormorant-400-italic.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invite/assets/fonts/cormorant-400-normal.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invite/assets/fonts/cormorant-500-italic.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invite/assets/fonts/cormorant-500-normal.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invite/assets/fonts/cormorant-600-normal.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invite/assets/images/cluster.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invite/assets/images/divider.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invite/assets/images/extra2.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invite/assets/images/extra3.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invite/assets/images/extra4.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invite/assets/images/flower.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invite/assets/images/garland-band.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invite/assets/images/garland-left.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invite/assets/images/opener-poster.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invite/assets/images/paper.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invite/assets/images/petal0.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invite/assets/images/petal1.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invite/assets/images/petal2.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invite/assets/images/petal3.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invite/assets/images/petal4.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invite/assets/images/petal5.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invite/assets/images/petal6.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invite/assets/images/sprig.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invite/audio/music.mp3" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invite/bloom.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invite/layout.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invite/page-client.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/invite/page.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/layout.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/login.zip" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/login/page.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/order/order-checkout.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/order/order.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/order/page.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/page.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/personalize/page.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/pricing/page.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/privacy/page.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/site.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/template-data.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/templates/assets/bloom-cover.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/templates/assets/sehar-cover.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/terms/page.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backup/Frontend.zip" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backup/Frontend/index.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backup/Frontend/script.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backup/Frontend/styles.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backup/backend-integrated.zip" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backup/backend.zip" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backup/backend/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backup/wedding-invite-main.zip" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/components/PageBreadcrumb.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/components/dashboard/GuestManagement.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/components/dashboard/page.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/payment-methods.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/eslint.config.mjs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/eventnova/README.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/payment-methods.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/supabase/admin.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/supabase/client.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/supabase/config.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/supabase/server.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/next-env.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/next.config.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/postcss.config.mjs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/proxy.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/AbsaApp.apk" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/eventnova-footer-logo.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/eventnova-header-logo.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/eventnova-logo-footer.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/eventnova-logo.jpeg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/eventnova/script.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/file.svg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/globe.svg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/icon-192.png.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/icon-512.png.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/invite/audio/music.mp3" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/manifest.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/mm.mp4" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/next.svg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/nn.mp4" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/sw.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/v.mp4" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/vd.mp4" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/vercel.svg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/window.svg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/ww.mp4" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tsconfig.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tsconfig.tsbuildinfo" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ComposerSettings">
+    <execution />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="PhpWorkspaceProjectConfiguration" interpreter_name="/bin/php" />
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 5
+}</component>
+  <component name="ProjectId" id="3NpNINPpZRiSqwf5mUjg64Oic26" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;js.debugger.nextJs.config.created.client&quot;: &quot;true&quot;,
+    &quot;js.debugger.nextJs.config.created.server&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/var/www/html/theeventnova&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RunManager" selected="npm.Next.js: server-side">
+    <configuration name="Next.js: debug client-side" type="JavascriptDebugType" uri="http://localhost:3000/">
+      <method v="2" />
+    </configuration>
+    <configuration name="Next.js: server-side" type="js.build_tools.npm">
+      <package-json value="$PROJECT_DIR$/package.json" />
+      <command value="run" />
+      <scripts>
+        <script value="dev" />
+      </scripts>
+      <node-interpreter value="project" />
+      <envs />
+      <method v="2" />
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-a71380e98a7c-JavaScript-PS-252.28539.57" />
+        <option value="bundled-php-predefined-a98d8de5180a-58f58c5035b3-com.jetbrains.php.sharedIndexes-PS-252.28539.57" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="c9604e85-e501-4b8d-8b21-3baba116dd9b" name="Changes" comment="" />
+      <created>1797939967974</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1797939967974</updated>
+      <workItem from="1797939969327" duration="1380000" />
+      <workItem from="1798020013801" duration="1910000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>

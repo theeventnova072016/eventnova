@@ -1,0 +1,192 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Invitation;
+use App\Models\InvitationDraft;
+use App\Models\AdminNotification;
+use App\Models\Order;
+use App\Models\Plan;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+class AdminController extends Controller
+{
+    public function dashboard()
+    {
+        return view('admin.dashboard', [
+            'orders' => Order::latest()->take(8)->get(),
+            'stats' => [
+                'orders' => Order::count(), 'pending' => Order::where('status', 'pending')->count(),
+                'paid' => Order::where('payment_status', 'paid')->count(), 'revenue' => Order::where('payment_status', 'paid')->sum('amount'),
+            ],
+        ]);
+    }
+
+    public function orders()
+    {
+        return view('admin.orders', ['orders' => Order::latest()->paginate(20)]);
+    }
+
+    public function newOrder()
+    {
+        return view('admin.order-create', [
+            'templates' => Invitation::where('active', true)->orderBy('name')->get(),
+            'plans' => Plan::where('active', true)->orderBy('price')->get(),
+            'occasions' => ['Full wedding', 'Birthday', 'Engagement', 'Corporate event', 'Dinner party', 'Other celebration'],
+        ]);
+    }
+
+    public function showOrder(Order $order)
+    {
+        AdminNotification::where('order_id', $order->id)->whereNull('read_at')->update(['read_at' => now()]);
+        return view('admin.order-detail', ['order' => $order, 'invitationDraft' => InvitationDraft::where('order_id', $order->id)->first()]);
+    }
+
+    public function editOrderInvitation(Order $order)
+    {
+        $draft = InvitationDraft::where('order_id', $order->id)->first();
+        $template = Invitation::where('slug', $order->template_slug)->first();
+        $content = $draft?->content ?? ['details' => $order->invitation_details ?? [], 'events' => $order->events ?? []];
+        if (is_array($content['details']['sections'] ?? null)) {
+            $content['details']['sections'] = implode(', ', array_filter($content['details']['sections'], 'is_string'));
+        }
+        return view('admin.invitation-editor', compact('order', 'template', 'content', 'draft'));
+    }
+
+    public function saveOrderInvitation(Request $request, Order $order): RedirectResponse
+    {
+        $details = $request->input('details', []);
+        if (is_array($details['sections'] ?? null)) {
+            $details['sections'] = implode(', ', array_filter($details['sections'], 'is_string'));
+            $request->merge(['details' => $details]);
+        }
+        $data = $request->validate([
+            'occasion' => ['required', 'string', 'max:120'],
+            'details' => ['required', 'array'],
+            'details.*' => ['nullable', 'string', 'max:2000'],
+            'events' => ['nullable', 'array', 'max:20'],
+            'events.*.type' => ['nullable', 'string', 'max:100'],
+            'events.*.date' => ['nullable', 'string', 'max:30'],
+            'events.*.time' => ['nullable', 'string', 'max:30'],
+            'events.*.city' => ['nullable', 'string', 'max:100'],
+            'events.*.venue' => ['nullable', 'string', 'max:180'],
+            'events.*.map' => ['nullable', 'url', 'max:500'],
+            'events.*.dress' => ['nullable', 'string', 'max:180'],
+        ]);
+        $events = array_values(array_filter($data['events'] ?? [], fn ($event) => collect($event)->filter()->isNotEmpty()));
+        $template = Invitation::where('slug', $order->template_slug)->first();
+        $draft = InvitationDraft::firstOrNew(['order_id' => $order->id]);
+        $draft->fill([
+            'content' => ['details' => $data['details'], 'events' => $events],
+            'public_token' => $draft->public_token ?: bin2hex(random_bytes(32)),
+            'template_slug' => $order->template_slug,
+            'template_snapshot' => $template ? $template->only(['slug', 'name', 'category', 'image_path']) : ['slug' => null, 'name' => 'Bespoke custom design', 'category' => 'custom'],
+            'published_at' => now(),
+        ])->save();
+        $order->update(['occasion' => $data['occasion']]);
+        return redirect()->route('admin.orders.show', $order)->with('success', 'Invitation saved and customer link generated.');
+    }
+
+    public function createOrder(Request $request): RedirectResponse
+    {
+        $data = $request->validate([
+            'customer_name' => ['required', 'string', 'max:120'], 'customer_email' => ['required', 'email', 'max:254'],
+            'customer_phone' => ['nullable', 'string', 'max:50'], 'plan_code' => ['required', 'in:signature,bespoke'],
+            'contact_preference' => ['required', 'in:WhatsApp,Email,Phone call'],
+            'template_slug' => ['nullable', 'required_if:plan_code,signature', 'exists:invitations,slug'], 'occasion' => ['required', 'string', 'max:120'],
+        ]);
+        $plan = Plan::where('code', $data['plan_code'])->first();
+        Order::create([
+            ...$data, 'order_number' => 'EN-'.now()->format('ymd').'-'.strtoupper(bin2hex(random_bytes(3))),
+            'request_key' => 'admin-'.bin2hex(random_bytes(16)), 'payment_method' => 'jazzcash',
+            'contact_preference' => $data['contact_preference'], 'status' => 'pending', 'payment_status' => 'pending',
+            'amount' => $plan?->price ?? ($data['plan_code'] === 'bespoke' ? 15000 : 5000), 'events' => [], 'invitation_details' => [],
+        ]);
+        return redirect()->route('admin.orders')->with('success', 'Order created.');
+    }
+
+    public function updateOrder(Request $request, Order $order): RedirectResponse
+    {
+        $order->update($request->validate([
+            'status' => ['required', 'in:pending,confirmed,in_progress,completed,cancelled'],
+            'payment_status' => ['required', 'in:pending,paid,refunded'],
+        ]));
+        return back()->with('success', 'Order updated.');
+    }
+
+    public function invitations()
+    {
+        return view('admin.invitations', [
+            'invitations' => Invitation::orderBy('name')->get(),
+            'publishedInvitations' => InvitationDraft::with('order')
+                ->whereNotNull('published_at')->whereNotNull('public_token')
+                ->latest('published_at')->paginate(15, ['*'], 'published_page'),
+        ]);
+    }
+
+    public function newInvitation()
+    {
+        return view('admin.invitation-create');
+    }
+
+    public function saveInvitation(Request $request): RedirectResponse
+    {
+        $data = $request->validate(['slug' => ['required', 'regex:/^[a-z0-9-]+(?:\/[a-z0-9-]+)*$/i', 'max:120'], 'name' => ['required', 'string', 'max:120'], 'category' => ['required', 'string', 'max:80'], 'image_path' => ['nullable', 'string', 'max:255']]);
+        Invitation::updateOrCreate(['slug' => $data['slug']], [...$data, 'active' => $request->boolean('active')]);
+        return redirect()->route('admin.invitations')->with('success', 'Invitation saved.');
+    }
+
+    public function deleteInvitation(Invitation $invitation): RedirectResponse
+    {
+        $invitation->delete();
+        return back()->with('success', 'Invitation removed.');
+    }
+
+    public function plans()
+    {
+        return view('admin.plans', ['plans' => Plan::orderBy('price')->get()]);
+    }
+
+    public function savePlan(Request $request, Plan $plan): RedirectResponse
+    {
+        $plan->update($request->validate(['name' => ['required', 'string', 'max:100'], 'price' => ['required', 'integer', 'min:0'], 'description' => ['nullable', 'string', 'max:500']]));
+        $plan->update(['active' => $request->boolean('active')]);
+        return back()->with('success', 'Plan saved.');
+    }
+
+    public function settings()
+    {
+        $settings = DB::table('site_settings')->pluck('value', 'key');
+        $payment = json_decode($settings['payment_methods'] ?? '{}', true) ?: [];
+        $website = json_decode($settings['website'] ?? '{}', true) ?: [];
+        return view('admin.settings', compact('payment', 'website'));
+    }
+
+    public function saveSettings(Request $request): RedirectResponse
+    {
+        $data = $request->validate([
+            'contact_email' => ['required', 'email', 'max:254'], 'whatsapp_number' => ['nullable', 'string', 'max:40'],
+            'header_logo_url' => ['nullable', 'string', 'max:255'], 'footer_logo_url' => ['nullable', 'string', 'max:255'],
+            'jazzcash_title' => ['required', 'string', 'max:120'], 'jazzcash_number' => ['required', 'string', 'max:80'],
+            'easypaisa_title' => ['required', 'string', 'max:120'], 'easypaisa_number' => ['required', 'string', 'max:80'],
+            'bank_title' => ['required', 'string', 'max:120'], 'bank_number' => ['required', 'string', 'max:80'],
+        ]);
+        $website = [
+            'siteName' => 'EventNova', 'contactEmail' => $data['contact_email'], 'contactRecipientEmail' => $data['contact_email'],
+            'whatsappNumber' => $data['whatsapp_number'] ?? '',
+            'headerLogoUrl' => $data['header_logo_url'] ?: '/eventnova-header-logo.png',
+            'footerLogoUrl' => $data['footer_logo_url'] ?: '/eventnova-footer-logo.png',
+        ];
+        $payment = [
+            'JazzCash' => ['accountTitle' => $data['jazzcash_title'], 'number' => $data['jazzcash_number']],
+            'Easypaisa' => ['accountTitle' => $data['easypaisa_title'], 'number' => $data['easypaisa_number']],
+            'Bank transfer' => ['accountTitle' => $data['bank_title'], 'number' => $data['bank_number']],
+        ];
+        foreach (['website' => $website, 'payment_methods' => $payment] as $key => $value) {
+            DB::table('site_settings')->updateOrInsert(['key' => $key], ['value' => json_encode($value), 'updated_at' => now(), 'created_at' => now()]);
+        }
+        return back()->with('success', 'Website and payment settings saved.');
+    }
+}

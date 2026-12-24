@@ -1,0 +1,25 @@
+.eventnova-login{display:grid;min-height:100vh;place-items:center;padding:36px;background:#f4f7fd;color:#142139;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+.login-card{display:grid;width:min(100%,1000px);min-height:590px;grid-template-columns:1fr 1fr;overflow:hidden;border:1px solid #e2e8f3;border-radius:20px;background:#fff;box-shadow:0 24px 80px #14213917}
+.login-welcome{position:relative;display:flex;min-height:590px;flex-direction:column;justify-content:space-between;overflow:hidden;padding:32px 36px;background:linear-gradient(150deg,#10234a 0%,#163d83 55%,#1454f5 100%);color:#fff}
+.login-welcome:after{position:absolute;right:-120px;bottom:50px;width:440px;height:440px;border:1px solid #ffffff26;border-radius:50%;box-shadow:0 0 0 32px #ffffff0b,0 0 0 76px #ffffff08;content:''}
+.login-brand{position:relative;z-index:1;display:flex;align-items:center;gap:10px;color:#fff;font-size:17px;font-weight:800;letter-spacing:-.045em;text-decoration:none}
+.login-brand span{display:grid;width:36px;height:36px;place-items:center;border:1px solid #ffffff38;border-radius:11px;background:#ffffff15;font-family:Georgia,serif;font-size:22px;font-weight:500}
+.login-welcome-copy{position:relative;z-index:1;max-width:360px;margin:52px 0}
+.login-welcome-copy p,.login-form-heading p{margin:0;color:#9db9ff;font-size:9px;font-weight:800;letter-spacing:.18em}
+.login-welcome-copy h1{max-width:340px;margin:15px 0;font-family:Georgia,serif;font-size:clamp(34px,4vw,48px);font-weight:400;letter-spacing:-.045em;line-height:1.08}
+.login-welcome-copy>span{display:block;max-width:310px;color:#d0dcf5;font-size:12px;line-height:1.8}
+.login-orbit{position:absolute;z-index:0;right:45px;bottom:160px;width:205px;height:205px;border:1px solid #ffffff2e;border-radius:50%}
+.login-orbit-one{transform:rotate(35deg) scaleX(.55)}.login-orbit-two{transform:rotate(-36deg) scaleX(.55)}
+.login-welcome-foot{position:relative;z-index:1;color:#c2d2f1;font-size:10px}
+.login-status-dot{display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:#74dcba;box-shadow:0 0 0 4px #74dcba22}
+.login-form-panel{display:flex;flex-direction:column;justify-content:center;padding:clamp(30px,5vw,62px)}
+.login-form-heading{margin-bottom:29px}.login-form-heading p{color:#1454f5}.login-form-heading h2{margin:10px 0 7px;font-size:25px;font-weight:750;letter-spacing:-.045em}.login-form-heading span{color:#7a879b;font-size:11px}
+.login-form-panel form{display:grid;gap:18px}.login-form-panel label{display:grid;gap:8px;color:#394860;font-size:11px;font-weight:700}
+.login-form-panel input{width:100%;min-height:47px;padding:0 14px;border:1px solid #dfe5ef;border-radius:8px;background:#fff;color:#142139;font:inherit;font-size:12px;font-weight:500;outline:0;transition:border .15s,box-shadow .15s}
+.login-form-panel input::placeholder{color:#a5afbd}.login-form-panel input:focus{border-color:#7ca0ff;box-shadow:0 0 0 3px #3979ff1c}.login-form-panel input:disabled{background:#f5f7fb}
+.login-form-panel button{display:flex;min-height:48px;align-items:center;justify-content:center;gap:12px;margin-top:5px;border:0;border-radius:8px;background:#1454f5;color:#fff;font:inherit;font-size:11px;font-weight:750;transition:background .15s,transform .15s;cursor:pointer}
+.login-form-panel button:hover{transform:translateY(-1px);background:#0d46dc}.login-form-panel button:disabled{opacity:.6;cursor:wait}.login-form-panel button span{font-size:15px}
+.login-error,.login-setup{padding:12px;border:1px solid #f3c7c7;border-radius:8px;background:#fff5f5;color:#9f3434;font-size:11px;line-height:1.6}.login-setup{margin-bottom:20px;border-color:#f2d89b;background:#fff8e8;color:#70551d}.login-setup p{margin:4px 0 0}.login-setup code{padding:1px 4px;border-radius:3px;background:#f5ebcf}
+.login-security-note{margin:20px 0 0;color:#8490a3;font-size:9px;line-height:1.6}.login-security-note span{margin-right:5px;color:#1454f5}
+.login-back-link{align-self:flex-start;margin-top:30px;color:#66758d;font-size:10px;font-weight:700;text-decoration:none}.login-back-link:hover{color:#1454f5}
+@media(max-width:700px){.eventnova-login{padding:16px}.login-card{max-width:480px;grid-template-columns:1fr}.login-welcome{min-height:230px;padding:21px 24px}.login-welcome-copy{margin:24px 0 8px}.login-welcome-copy h1{max-width:310px;margin:8px 0;font-size:30px}.login-welcome-copy>span{max-width:350px;font-size:10px}.login-welcome-foot,.login-orbit{display:none}.login-form-panel{padding:28px 24px 30px}.login-form-heading{margin-bottom:22px}}
