@@ -1,0 +1,15 @@
+.git
+.env
+.env.*
+!.env.example
+.npmrc
+node_modules
+vendor
+tests
+database/database.sqlite
+storage/logs/*
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+public/hot
+public/build

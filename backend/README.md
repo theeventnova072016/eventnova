@@ -56,3 +56,13 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Deploy Laravel on Vercel
+
+The Laravel app uses the FrankenPHP container setup in `Dockerfile`, `Caddyfile`, and `vercel.json`. Create a **separate Vercel project** for Laravel and set its Root Directory to `backend`. Keep the storefront project rooted at `frontend`.
+
+The local SQLite file is not durable on Vercel. Configure an external MySQL or PostgreSQL database in the Laravel project's Vercel environment before using checkout or admin. Set `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, and `DB_PASSWORD` to the provider's values, plus a stable `APP_KEY`. Then run `php artisan migrate --force` against that database as a release step.
+
+Set `LARAVEL_API_URL` in the frontend project to the deployed Laravel URL followed by `/api`. Set `FRONTEND_URL` in the Laravel project to the deployed storefront origin so generated invitation links point to the frontend.
+
+The Docker build could not be run in this workspace because access to the Docker daemon is denied. Verify the container build and deploy in Vercel after providing the environment variables and database.
