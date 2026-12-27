@@ -1,0 +1,25 @@
+'use client';
+
+import Script from 'next/script';
+import { useCallback, useEffect, useRef, useState } from 'react';
+
+export default function RecaptchaWidget({ onToken }) {
+  const siteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
+  const containerRef = useRef(null);
+  const widgetIdRef = useRef(null);
+  const [scriptReady, setScriptReady] = useState(false);
+  const handleToken = useCallback((token) => onToken(token), [onToken]);
+
+  useEffect(() => {
+    if (!siteKey || !scriptReady || !containerRef.current || !window.grecaptcha || widgetIdRef.current !== null) return;
+    widgetIdRef.current = window.grecaptcha.render(containerRef.current, {
+      sitekey: siteKey,
+      callback: handleToken,
+      'expired-callback': () => handleToken(''),
+      'error-callback': () => handleToken(''),
+    });
+  }, [handleToken, scriptReady, siteKey]);
+
+  if (!siteKey) return null;
+  return <div className="nova-recaptcha"><Script src="https://www.google.com/recaptcha/api.js?render=explicit" strategy="afterInteractive" onReady={() => setScriptReady(true)} /><div ref={containerRef} aria-label="reCAPTCHA verification" /></div>;
+}

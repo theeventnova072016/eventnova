@@ -1,68 +1,69 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# EventNova Laravel backend
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Laravel owns the admin panel, order creation, plan and payment settings, and published invitation records. The Next.js app handles the public website, customer dashboard, invitation preview, guest and RSVP flows.
 
-## About Laravel
+## Local setup
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+From `backend/`:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+cp .env.example .env
+php8.4 /usr/local/bin/composer install
+php8.4 artisan key:generate
+touch database/database.sqlite
+php8.4 artisan migrate --seed
+npm install --ignore-scripts
+npm run build
+php8.4 artisan serve --host=127.0.0.1 --port=8000
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Set a unique `ADMIN_PASSWORD` in `.env` before `migrate --seed`. The seeder creates or updates the configured `ADMIN_EMAIL` admin and adds plans, invitation catalogue entries, and demo payment details. Change the demo payment details in the admin panel before accepting real payments.
 
-## Contributing
+In `frontend/.env.local`, set `LARAVEL_API_URL=http://127.0.0.1:8000/api` and `LARAVEL_APP_URL=http://127.0.0.1:8000`.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Render deployment
 
-## Code of Conduct
+Create three Render services from this repository, all in the same region:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+1. **Frontend web service:** Root Directory `frontend`, Build Command `npm ci && npm run build`, Start Command `npm start`.
+2. **Laravel web service:** Root Directory `backend`, Runtime `Docker`. Render builds the included `Dockerfile` and starts FrankenPHP using `Caddyfile`.
+3. **PostgreSQL:** Create a persistent Render Postgres database. Connect Laravel to its internal URL using `DB_CONNECTION=pgsql` and `DB_URL`.
 
-## Security Vulnerabilities
+Configure these backend environment variables:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+- `APP_KEY`: generate once with `php artisan key:generate --show`; keep it stable across deploys.
+- `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL` set to the Laravel service’s HTTPS URL.
+- `DB_CONNECTION=pgsql`, `DB_URL` set to the Render database’s internal URL.
+- `SESSION_DRIVER=database`, `CACHE_STORE=database`, `QUEUE_CONNECTION=database`, and `SESSION_SECURE_COOKIE=true`.
+- `FRONTEND_URL` set to the frontend service’s HTTPS URL.
+- `ADMIN_EMAIL` and a strong `ADMIN_PASSWORD` for the first admin seed.
+- `RECAPTCHA_SECRET_KEY` for server-side Google reCAPTCHA verification.
+- SMTP settings for order emails: `MAIL_MAILER=smtp`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_ENCRYPTION`, `MAIL_FROM_ADDRESS`, and `MAIL_FROM_NAME`.
 
-## License
+Run migrations and seed the first admin against the Render database as a release step:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+php artisan migrate --force
+php artisan db:seed --force
+```
 
-## Deploy Laravel on Vercel
+Configure these frontend environment variables:
 
-The Laravel app uses the FrankenPHP container setup in `Dockerfile`, `Caddyfile`, and `vercel.json`. Create a **separate Vercel project** for Laravel and set its Root Directory to `backend`. Keep the storefront project rooted at `frontend`.
+- `LARAVEL_API_URL=https://<laravel-service>.onrender.com/api`
+- `LARAVEL_APP_URL=https://<laravel-service>.onrender.com`
+- Supabase URL and publishable key for customer sign-in/dashboard and RSVP features; server-only `SUPABASE_SERVICE_ROLE_KEY` for published invitation lookup.
+- `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` and `RECAPTCHA_SECRET_KEY` for reCAPTCHA. Set the same secret on the Laravel service. The integration stays off until keys are supplied.
+- `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, and `CONTACT_EMAIL` for contact form delivery.
 
-The local SQLite file is not durable on Vercel. Configure an external MySQL or PostgreSQL database in the Laravel project's Vercel environment before using checkout or admin. Set `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, and `DB_PASSWORD` to the provider's values, plus a stable `APP_KEY`. Then run `php artisan migrate --force` against that database as a release step.
+After deploy, use the frontend service URL as the client test link. Orders submitted there are sent to Laravel and stored in Postgres. The admin panel is at the Laravel service URL plus `/admin/login`.
 
-Set `LARAVEL_API_URL` in the frontend project to the deployed Laravel URL followed by `/api`. Set `FRONTEND_URL` in the Laravel project to the deployed storefront origin so generated invitation links point to the frontend.
+## Admin pages
 
-The Docker build could not be run in this workspace because access to the Docker daemon is denied. Verify the container build and deploy in Vercel after providing the environment variables and database.
+- `/admin` dashboard
+- `/admin/orders` order list and detail
+- `/admin/invitations` invitation catalogue and published links
+- `/admin/plans` plans and pricing
+- `/admin/settings` site and payment settings
+- `/admin/profile` administrator profile
+- `/admin/administrators` administrator account management
+- `/admin/login` administrator sign-in

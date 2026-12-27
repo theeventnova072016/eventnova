@@ -1,4 +1,5 @@
 import { getWebsiteSettings } from '@/lib/site-settings';
+import { verifyRecaptcha } from '@/lib/recaptcha-server';
 
 const MAX_LENGTH = { name: 120, email: 254, subject: 180, message: 10000 };
 
@@ -15,6 +16,8 @@ export async function POST(request) {
     return Response.json({ error: 'Please complete every field with a valid email address.' }, { status: 400 });
   }
   if (String(input?.website || '').trim()) return Response.json({ ok: true });
+  const captcha = await verifyRecaptcha(input?.captcha_token, request.headers.get('x-forwarded-for')?.split(',')[0]?.trim());
+  if (!captcha.ok) return Response.json({ error: captcha.message }, { status: 400 });
 
   const apiKey = process.env.RESEND_API_KEY;
   const settings = await getWebsiteSettings();

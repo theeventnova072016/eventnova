@@ -11,6 +11,7 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Http;
 
 class OrderController extends Controller
 {
@@ -27,6 +28,7 @@ class OrderController extends Controller
             'occasion' => ['required', 'string', 'max:120'],
             'payment_method' => ['required', Rule::in(['jazzcash', 'easypaisa', 'bank_transfer'])],
             'consent' => ['required', 'accepted'],
+            'captcha_token' => ['nullable', 'string', 'max:4096'],
             'events' => ['nullable', 'array', 'max:20'],
             'events.*.type' => ['nullable', 'string', 'max:100'],
             'events.*.date' => ['nullable', 'string', 'max:30'],
@@ -37,6 +39,21 @@ class OrderController extends Controller
             'events.*.dress' => ['nullable', 'string', 'max:180'],
             'invitation_details' => ['nullable', 'array'],
         ]);
+
+        if (config('services.recaptcha.secret_key')) {
+            try {
+                $captchaResponse = Http::asForm()->timeout(8)->post('https://www.google.com/recaptcha/api/siteverify', [
+                    'secret' => config('services.recaptcha.secret_key'),
+                    'response' => $data['captcha_token'] ?? '',
+                    'remoteip' => $request->ip(),
+                ]);
+                if (! $captchaResponse->successful() || $captchaResponse->json('success') !== true) {
+                    return response()->json(['message' => 'Please complete the reCAPTCHA check.'], 422);
+                }
+            } catch (\Throwable) {
+                return response()->json(['message' => 'We could not verify reCAPTCHA right now. Please try again.'], 503);
+            }
+        }
 
         $existing = Order::where('request_key', $data['request_key'])->first();
         if ($existing) return response()->json(['ok' => true, 'orderNumber' => $existing->order_number], 200);

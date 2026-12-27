@@ -1,24 +1,26 @@
 # EventNova frontend
 
-This directory contains a standalone Next.js application. Its pages, invitation
-designs, components, assets, styles, configuration, and package lockfile live
-inside this directory; it does not import source files from the repository root.
+Standalone Next.js 16 application for the public website, invitation templates, customer dashboard, guest management and RSVP experience. Commerce orders, plan/payment/site settings and admin operations are handled by the Laravel app in `../backend`.
 
-## Run it
+## Local
 
-1. Copy `.env.example` to `.env.local` and fill in the required values.
-2. Run `npm ci` from this directory.
-3. Run `npm run dev` from this directory.
+```bash
+cp .env.example .env.local
+npm ci
+npm run dev
+```
 
-## Laravel integration status
+Run Laravel separately from `../backend` and set these values in `.env.local`:
 
-This is an isolated copy of the current working Next.js app. It still contains
-the existing Next.js API routes, server actions, and Supabase integrations so
-that its current flows remain intact. Those backend calls have not yet been
-replaced by Laravel REST APIs. Before Laravel can own checkout, administration,
-invitations, authentication, settings, and email, those calls need to be moved
-behind Laravel endpoints and configured with `NEXT_PUBLIC_API_BASE_URL`.
+```env
+LARAVEL_API_URL=http://127.0.0.1:8000/api
+LARAVEL_APP_URL=http://127.0.0.1:8000
+```
 
-Do not copy `.env.local` into another project. In particular,
-`SUPABASE_SERVICE_ROLE_KEY` is a server-only secret and must never use a
-`NEXT_PUBLIC_` prefix.
+## Render deployment
+
+Deploy `frontend/` as a Render **Web Service** with Root Directory `frontend`, Build Command `npm ci && npm run build`, and Start Command `npm start`. This must be a web service because the app uses server rendering and API routes.
+
+Set `LARAVEL_API_URL` and `LARAVEL_APP_URL` to the Laravel web service URL. Configure the Supabase URL and publishable key for customer authentication, dashboard, and guest flows. Keep `SUPABASE_SERVICE_ROLE_KEY` server-only; published invitation lookup still uses it.
+
+Contact email delivery needs `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, and `CONTACT_EMAIL`. reCAPTCHA needs the public `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` and server-only `RECAPTCHA_SECRET_KEY`; use the same secret on the Laravel service. See `../backend/README.md` for the full Render setup.

@@ -24,7 +24,7 @@ Route::middleware('guest')->group(function () {
             return back()->withErrors(['email' => 'This account does not have admin access.']);
         }
         return redirect()->intended(route('admin.dashboard'));
-    })->name('admin.login.submit');
+    })->middleware('throttle:5,1')->name('admin.login.submit');
 });
 
 Route::post('/admin/logout', function (Request $request) {
@@ -36,6 +36,12 @@ Route::post('/admin/logout', function (Request $request) {
 
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
     Route::get('/', [AdminController::class, 'dashboard'])->name('dashboard');
+    Route::get('/profile', [AdminController::class, 'editProfile'])->name('profile.edit');
+    Route::put('/profile', [AdminController::class, 'updateProfile'])->name('profile.update');
+    Route::get('/administrators', [AdminController::class, 'administrators'])->name('administrators');
+    Route::post('/administrators', [AdminController::class, 'createAdministrator'])->name('administrators.create');
+    Route::patch('/administrators/{user}', [AdminController::class, 'updateAdministrator'])->name('administrators.update');
+    Route::delete('/administrators/{user}', [AdminController::class, 'deleteAdministrator'])->name('administrators.delete');
     Route::get('/orders', [AdminController::class, 'orders'])->name('orders');
     Route::get('/orders/create', [AdminController::class, 'newOrder'])->name('orders.new');
     Route::get('/orders/{order}/invitation', [AdminController::class, 'editOrderInvitation'])->name('orders.invitation');

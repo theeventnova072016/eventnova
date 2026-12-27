@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import RecaptchaWidget from '../eventnova/recaptcha-widget';
 
 const occasions = ['Full wedding', 'Birthday', 'Engagement', 'Corporate event', 'Other celebration'];
 const invitationSections = ['Bismillah and Quran verse', 'Events and schedule', 'Countdown', 'Venue and maps', 'RSVP', 'Our story', 'Photo gallery', 'Dress code', 'Dua for the couple', 'Gift note'];
@@ -28,10 +29,13 @@ export default function OrderCheckout({ templates, initialDesign, initialPlan = 
   const [events, setEvents] = useState([{ type: '', date: '', time: '', city: '', venue: '', map: '', dress: '' }]);
   const [sections, setSections] = useState(['Bismillah and Quran verse', 'Events and schedule', 'Countdown', 'Venue and maps', 'RSVP']);
   const [submitting, setSubmitting] = useState(false);
+  const [consent, setConsent] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState('');
   const [orderResult, setOrderResult] = useState(null);
   const [requestKey, setRequestKey] = useState('');
   const selected = useMemo(() => templates.find((item) => item.name === design) || null, [templates, design]);
   const category = occasionCategory(form.occasion);
+  const availableTemplates = category ? templates.filter((template) => template.category === category) : templates;
   const eventTypes = category === 'Wedding' ? weddingEvents : category === 'Birthday' ? birthdayEvents : otherEvents;
   const update = (event) => setForm((current) => ({ ...current, [event.target.name]: event.target.value }));
   function changeOccasion(occasion) {
@@ -51,6 +55,10 @@ export default function OrderCheckout({ templates, initialDesign, initialPlan = 
 
   async function submitOrder(event) {
     event.preventDefault();
+    if (process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY && !captchaToken) {
+      setOrderResult({ ok: false, message: 'Please complete the reCAPTCHA check.' });
+      return;
+    }
     setSubmitting(true);
     setOrderResult(null);
     const activeRequestKey = requestKey || window.crypto.randomUUID();
@@ -70,7 +78,8 @@ export default function OrderCheckout({ templates, initialDesign, initialPlan = 
           contact_preference: form.reachBy,
           occasion: form.occasion,
           payment_method: form.paymentMethod === 'Bank transfer' ? 'bank_transfer' : form.paymentMethod.toLowerCase(),
-          consent: true,
+          consent,
+          captcha_token: captchaToken,
           events,
           invitation_details: {
             ...(category === 'Wedding' ? { groom: form.groom, bride: form.bride, groomParents: form.groomParents, brideParents: form.brideParents } :
@@ -119,7 +128,7 @@ export default function OrderCheckout({ templates, initialDesign, initialPlan = 
 
         {plan === 'Signature' ? <section className="order-block">
           <h2>Your template</h2><p className="order-help">Pick the design you love. You can preview it before ordering.</p>
-          <div className="order-template-row"><Field label="TEMPLATE" required><select value={design} onChange={(event) => changeDesign(event.target.value)} required><option value="">Select a template</option>{templates.map((template) => <option key={template.name} value={template.name}>{template.name}</option>)}</select></Field><a className={`order-text-link${selected ? '' : ' is-disabled'}`} href={selected?.href || '/invitations'} target={selected ? '_blank' : undefined} rel={selected ? 'noreferrer' : undefined}>{selected ? 'Preview' : 'Choose a template'} </a></div>
+          <div className="order-template-row"><Field label="TEMPLATE" required><select value={design} onChange={(event) => changeDesign(event.target.value)} required><option value="">Select a template</option>{availableTemplates.map((template) => <option key={template.name} value={template.name}>{template.name}</option>)}</select></Field><a className={`order-text-link${selected ? '' : ' is-disabled'}`} href={selected?.href || '/invitations'} target={selected ? '_blank' : undefined} rel={selected ? 'noreferrer' : undefined}>{selected ? 'Preview' : 'Choose a template'} </a></div>
         </section> : <section className="order-block">
           <h2>Your design brief</h2><p className="order-help">Tell us about the invitation you imagine. Our designer will create it from scratch and share the first version with you.</p>
           <Field label="STYLE YOU LIKE" required><select name="style" value={form.style} onChange={update} required><option value="">Select a style</option>{['Classic and elegant', 'Floral and romantic', 'Modern and minimal', 'Traditional', 'I have my own idea'].map((item) => <option key={item}>{item}</option>)}</select></Field>
@@ -182,7 +191,8 @@ export default function OrderCheckout({ templates, initialDesign, initialPlan = 
           <div className="order-payment-note" aria-label={`${form.paymentMethod} payment details`}><div><h3>{form.paymentMethod} details</h3><dl className="order-payment-details"><div><dt>Account title</dt><dd>{paymentMethods[form.paymentMethod].accountTitle}</dd></div><div><dt>{form.paymentMethod === 'Bank transfer' ? 'Account / IBAN' : 'Number'}</dt><dd>{paymentMethods[form.paymentMethod].number}</dd></div></dl><p>Please confirm payment details with EventNova before sending a transfer.</p></div></div>
           <Field label="TRANSACTION ID" optional><input name="transactionId" value={form.transactionId} onChange={update} placeholder="Add a reference if payment was already arranged" /></Field>
         </section>
-        <label className="order-consent"><input type="checkbox" required /><span>I confirm these details are correct and agree to be contacted about my order.</span></label>
+        <RecaptchaWidget onToken={setCaptchaToken} />
+        <label className="order-consent"><input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} required /><span>I confirm these details are correct and agree to be contacted about my order.</span></label>
         <button className="order-submit" type="submit" disabled={submitting || orderResult?.ok}>{submitting ? 'Submitting…' : orderResult?.ok ? 'Order received' : 'Place order'} <span aria-hidden="true">↗</span></button>
         {orderResult && <p className={`order-sent-message${orderResult.ok ? '' : ' is-error'}`} role="status">{orderResult.message}</p>}
       </form>

@@ -1,22 +1,28 @@
 'use client';
 
 import { useState } from 'react';
+import RecaptchaWidget from './recaptcha-widget';
 
 export default function ContactForm() {
   const [status, setStatus] = useState('');
   const [sending, setSending] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState('');
 
   async function handleSubmit(event) {
     event.preventDefault();
     const form = event.currentTarget;
     const formData = new FormData(form);
+    if (process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY && !captchaToken) {
+      setStatus('Please complete the reCAPTCHA check.');
+      return;
+    }
     setSending(true);
     setStatus('Sending your message…');
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(Object.fromEntries(formData)),
+        body: JSON.stringify({ ...Object.fromEntries(formData), captcha_token: captchaToken }),
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || 'Message could not be sent.');
@@ -40,6 +46,7 @@ export default function ContactForm() {
         <label className="nova-contact-form-wide">Subject<input name="subject" required /></label>
         <label className="nova-contact-form-wide">Message<textarea name="message" rows="5" required /></label>
       </div>
+      <RecaptchaWidget onToken={setCaptchaToken} />
       <button className="button" type="submit" disabled={sending}>{sending ? 'Sending…' : 'Send message'} <span aria-hidden="true">↗</span></button>
       <p className="nova-contact-form-status" role="status" aria-live="polite">{status}</p>
     </form>

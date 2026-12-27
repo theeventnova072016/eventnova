@@ -7,12 +7,78 @@ use App\Models\InvitationDraft;
 use App\Models\AdminNotification;
 use App\Models\Order;
 use App\Models\Plan;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 
 class AdminController extends Controller
 {
+    public function editProfile()
+    {
+        return view('admin.profile');
+    }
+
+    public function updateProfile(Request $request): RedirectResponse
+    {
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:120'],
+            'email' => ['required', 'email', 'max:254', Rule::unique('users', 'email')->ignore($request->user()->id)],
+        ]);
+
+        $request->user()->update($data);
+
+        return back()->with('success', 'Your profile has been updated.');
+    }
+
+    public function administrators()
+    {
+        return view('admin.administrators', [
+            'administrators' => User::where('is_admin', true)->orderBy('name')->get(),
+        ]);
+    }
+
+    public function createAdministrator(Request $request): RedirectResponse
+    {
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:120'],
+            'email' => ['required', 'email', 'max:254', 'unique:users,email'],
+            'password' => ['required', 'string', 'min:12', 'confirmed'],
+        ]);
+        User::create([...$data, 'is_admin' => true]);
+
+        return back()->with('success', 'Administrator account created.');
+    }
+
+    public function updateAdministrator(Request $request, User $user): RedirectResponse
+    {
+        abort_unless($user->is_admin, 404);
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:120'],
+            'email' => ['required', 'email', 'max:254', Rule::unique('users', 'email')->ignore($user->id)],
+            'password' => ['nullable', 'string', 'min:12', 'confirmed'],
+        ]);
+        if (blank($data['password'] ?? null)) unset($data['password']);
+        $user->update($data);
+
+        return back()->with('success', 'Administrator account updated.');
+    }
+
+    public function deleteAdministrator(Request $request, User $user): RedirectResponse
+    {
+        abort_unless($user->is_admin, 404);
+        if ($user->is($request->user())) {
+            return back()->withErrors(['administrator' => 'You cannot remove the account you are currently using.']);
+        }
+        if (User::where('is_admin', true)->count() <= 1) {
+            return back()->withErrors(['administrator' => 'Keep at least one administrator account.']);
+        }
+        $user->delete();
+
+        return back()->with('success', 'Administrator account removed.');
+    }
+
     public function dashboard()
     {
         return view('admin.dashboard', [

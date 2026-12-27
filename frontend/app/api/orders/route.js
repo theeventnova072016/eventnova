@@ -42,7 +42,11 @@ export async function POST(request) {
   }
 
   try {
-    const apiBase = process.env.LARAVEL_API_URL || 'http://127.0.0.1:8000/api';
+    const configuredApiBase = process.env.LARAVEL_API_URL;
+    if (!configuredApiBase && process.env.NODE_ENV === 'production') {
+      return Response.json({ error: 'Order service is not configured. Set LARAVEL_API_URL for the frontend deployment.' }, { status: 503 });
+    }
+    const apiBase = configuredApiBase || 'http://127.0.0.1:8000/api';
     const response = await fetch(`${apiBase.replace(/\/$/, '')}/orders`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },

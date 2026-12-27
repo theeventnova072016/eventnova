@@ -16,7 +16,9 @@ type GeneratedInvitation = {
 export default async function CustomerInvitationPage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;
   if (!/^[a-f0-9]{64}$/.test(token)) notFound();
-  const apiBase = process.env.LARAVEL_API_URL || 'http://127.0.0.1:8000/api';
+  const configuredApiBase = process.env.LARAVEL_API_URL;
+  if (!configuredApiBase && process.env.NODE_ENV === 'production') notFound();
+  const apiBase = configuredApiBase || 'http://127.0.0.1:8000/api';
   let invitation: GeneratedInvitation;
   try {
     const response = await fetch(`${apiBase.replace(/\/$/, '')}/public-invitations/${token}`, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
