@@ -1621,48 +1621,44 @@
 #eventnova .nova-info-details-contact .nova-contact-form-grid input[aria-invalid="true"],#eventnova .nova-info-details-contact .nova-contact-form-grid textarea[aria-invalid="true"]{border-color:#ff8a7a;box-shadow:0 0 0 3px #ff8a7a33}
 
 /* ============================================================
-   Header icon actions: desktop Login/Register/Personalize and
-   account/logout are icon-only 44px buttons (aria-label + title
-   in site-header.js); Request keeps its text label and takes
-   the invitations "Order Now" gradient
-   (var(--nova-action-gradient), defined above). Mobile header
-   carries login/account + register + personalize + menu icons.
+   Header actions: desktop account icon opens a Login/Register
+   dropdown (logged-in: name/email, Personalize, Logout);
+   Personalize and Request are full buttons with the invitations
+   "Order Now" gradient (var(--nova-action-gradient)). Mobile
+   header is logo + menu toggle only; links live in the drawer.
    ============================================================ */
 #eventnova .header-actions{gap:8px}
 #eventnova .header-icon-link{display:grid;width:44px;height:44px;min-width:44px;min-height:44px;flex:0 0 44px;place-items:center;padding:0;border:1px solid var(--line);border-radius:50%;color:var(--midnight);background:#fff;cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}
 #eventnova .header-icon-link:hover{border-color:#b9ccff;color:var(--nova);background:var(--ice);transform:translateY(-1px)}
 #eventnova .header-icon-link:focus-visible{outline:3px solid #82aaff;outline-offset:2px}
-#eventnova .header-icon-link svg,#eventnova .mobile-icon-link svg,#eventnova .drawer-personalize svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#eventnova .header-icon-link svg,#eventnova .header-account-item svg,#eventnova .drawer-personalize svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #eventnova .header-icon-link svg{width:22px;height:22px}
-#eventnova .header-account-icon.is-account{position:relative;color:var(--nova);border-color:#b9ccff;background:var(--ice)}
-#eventnova .header-account-icon.is-account:after{content:"";position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#22a35a;box-shadow:0 0 0 2px #fff}
+#eventnova .header-account-toggle.is-account{position:relative;color:var(--nova);border-color:#b9ccff;background:var(--ice)}
+#eventnova .header-account-toggle.is-account:after{content:"";position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#22a35a;box-shadow:0 0 0 2px #fff}
 #eventnova .header-logout:disabled{opacity:.6;cursor:wait;transform:none}
-#eventnova .header-personalize-icon{border-color:transparent;color:#fff;background:var(--nova);box-shadow:0 10px 22px rgba(20,84,245,.35)}
-#eventnova .header-personalize-icon:hover{border-color:transparent;color:#fff;background:#0d46dc}
 /* Request invitation: same gradient as invitations Order Now. */
-#eventnova .header-request,#eventnova .drawer-request{border-color:transparent;color:#fff;background:var(--nova-action-gradient);box-shadow:0 9px 22px #102f6328}
-#eventnova .header-request:hover,#eventnova .drawer-request:hover{color:#fff;background:var(--nova-action-gradient);filter:brightness(1.07)}
+#eventnova .header-request,#eventnova .drawer-request,#eventnova .header-personalize{border-color:transparent;color:#fff;background:var(--nova-action-gradient);box-shadow:0 9px 22px #102f6328}
+#eventnova .header-request:hover,#eventnova .drawer-request:hover,#eventnova .header-personalize:hover{color:#fff;background:var(--nova-action-gradient);filter:brightness(1.07)}
 #eventnova .drawer-personalize svg{width:18px;height:18px}
+/* Account dropdown (desktop): Login/Register live here. */
+#eventnova .header-account-menu{position:relative;flex:0 0 auto}
+#eventnova .header-account-dropdown{position:absolute;top:calc(100% + 10px);right:0;z-index:80;display:grid;min-width:220px;padding:8px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 24px 55px rgba(16,32,64,.22)}
+#eventnova .header-account-dropdown:before{content:"";position:absolute;top:-11px;left:0;right:0;height:11px}
+#eventnova .header-account-summary{display:grid;gap:2px;padding:10px 12px;border-bottom:1px solid var(--line);margin-bottom:6px}
+#eventnova .header-account-name{font-size:13px;font-weight:800;color:var(--midnight);overflow-wrap:anywhere}
+#eventnova .header-account-email{font-size:11px;color:var(--slate);overflow-wrap:anywhere}
+#eventnova .header-account-item{display:flex;min-height:44px;align-items:center;gap:10px;padding:0 12px;border:0;border-radius:10px;color:var(--midnight);background:none;font-size:13px;font-weight:700;text-align:left;cursor:pointer;width:100%}
+#eventnova .header-account-item:hover,#eventnova .header-account-item:focus-visible{background:var(--ice);color:var(--nova);outline:none}
+#eventnova .header-account-item svg{width:19px;height:19px;flex:0 0 19px}
+#eventnova .header-account-logout:disabled{opacity:.6;cursor:wait}
+#eventnova .header-personalize{white-space:nowrap}
 @media(max-width:1180px){
-  /* Mobile header icons share the existing login/menu 44px box. */
-  #eventnova .mobile-icon-link{display:grid;width:44px;height:44px;min-width:44px;min-height:44px;flex:0 0 44px;place-items:center;border:1px solid var(--line);border-radius:12px;color:var(--midnight);background:#fff}
-  #eventnova .mobile-icon-link svg{width:22px;height:22px}
-  #eventnova .mobile-icon-link:focus-visible{outline:3px solid #82aaff;outline-offset:2px}
-  #eventnova .mobile-personalize-link{border-color:transparent;color:#fff;background:var(--nova);box-shadow:0 10px 22px rgba(20,84,245,.35)}
+  /* Mobile header: logo + menu toggle only. Login/Register/
+     Personalize/Request live inside the nav drawer. */
   #eventnova .mobile-header-actions{gap:6px}
 }
-@media(max-width:480px){
-  /* Logo + 4x44px icons: shrink the logo so 360px fits with slack
-     (360 - 32 padding - 12 gap - 18 icon gaps - 176 icons = 122px
-     available; logo is 108px at 360px). */
-  #eventnova .site-header .brand-logo{width:clamp(96px,30vw,128px)}
-}
 @media(max-width:380px){
-  /* 360px: 20 padding + 6 gap + 108 logo + 176 icons + 15 gaps = 325px.
-     320px: 20 + 6 + 96 + 176 + 15 = 313px. Both fit. */
-  #eventnova .site-header{padding-inline:10px;gap:6px}
-  #eventnova .site-header .brand-logo{width:clamp(84px,30vw,112px)}
-  #eventnova .mobile-header-actions{gap:5px}
+  #eventnova .site-header{padding-inline:12px;gap:8px}
 }
 @media(prefers-reduced-motion:reduce){
   #eventnova .header-icon-link{transition:none}

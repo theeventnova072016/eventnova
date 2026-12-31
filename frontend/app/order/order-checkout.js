@@ -395,7 +395,7 @@ export default function OrderCheckout({ templates, initialDesign, initialPlan = 
             <PhoneField label="PHONE / WHATSAPP" required id="order-phone" value={form.phone} countryCode={phoneCountryCode} onCountryCodeChange={setPhoneCountryCode} onChange={updatePhone('phone')} onBlur={() => validateField('phone')} error={errors.phone} />
             <Field label="EMAIL" required>{input('email', 'email', '', true, 'email')}</Field>
           </div>
-          <ChoicePills label="REACH ME ON" items={['WhatsApp', 'Email', 'Phone call']} value={form.reachBy} onChange={(value) => setForm((current) => ({ ...current, reachBy: value }))} />
+          <ChoicePills label={<>REACH ME ON <small className="order-choice-label-note">(Anywhere)</small></>} items={['WhatsApp', 'Email', 'Phone call']} value={form.reachBy} onChange={(value) => setForm((current) => ({ ...current, reachBy: value }))} />
         </section>
 
         <section className="order-block">
