@@ -1,4 +1,5 @@
 'use client';
+import { useAutoPauseAudio } from '@/lib/use-auto-pause-audio';
 import { useGeneratedInvitation, invitationTarget, invitationDate } from '../use-generated-invitation';
 
 import { useEffect, useRef, useState } from 'react';
@@ -37,6 +38,7 @@ export default function ZareenInvitation() {
 
   const [opened,setOpened]=useState(false),[musicOn,setMusicOn]=useState(false),[revealed,setRevealed]=useState(false),[guests,setGuests]=useState(2),[accepts,setAccepts]=useState(true),[sent,setSent]=useState(false);
   const [clock,setClock]=useState({days:'00',hours:'00',minutes:'00',seconds:'00'}); const coverRef=useRef(null),heroRef=useRef(null),audioRef=useRef(null),scratchRef=useRef(null),drawing=useRef(false),scratches=useRef(0);
+ useAutoPauseAudio(audioRef, () => setMusicOn(false));
   useEffect(()=>{
     const tick=()=>{const d=invitationTarget(personal, new Date('2026-10-18T19:00:00+05:00').getTime())-Date.now();if(d<=0)return setClock({days:'00',hours:'00',minutes:'00',seconds:'00'});setClock({days:String(Math.floor(d/86400000)).padStart(2,'0'),hours:String(Math.floor(d%86400000/3600000)).padStart(2,'0'),minutes:String(Math.floor(d%3600000/60000)).padStart(2,'0'),seconds:String(Math.floor(d%60000/1000)).padStart(2,'0')});};tick();const timer=setInterval(tick,1000);
     const observer=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');observer.unobserve(e.target);}}),{threshold:.12});document.querySelectorAll('.zareen-root [data-m]').forEach(el=>observer.observe(el));coverRef.current?.play().catch(()=>{});const c=scratchRef.current;if(c){const r=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1;c.width=Math.round(r.width*dpr);c.height=Math.round(r.height*dpr);const x=c.getContext('2d');x.scale(dpr,dpr);const g=x.createLinearGradient(0,0,r.width,r.height);g.addColorStop(0,'#dbc8a8');g.addColorStop(.5,'#b89b70');g.addColorStop(1,'#e6d8bf');x.fillStyle=g;x.fillRect(0,0,r.width,r.height);x.fillStyle='rgba(255,255,255,.9)';x.font='12px Georgia';x.textAlign='center';x.fillText('SCRATCH TO REVEAL',r.width/2,r.height/2);}return()=>{clearInterval(timer);observer.disconnect();};

@@ -1,4 +1,5 @@
 'use client';
+import { useAutoPauseAudio } from '@/lib/use-auto-pause-audio';
 import { useGeneratedInvitation, invitationTarget, invitationDate } from '../use-generated-invitation';
 
 import { useEffect, useRef, useState } from 'react';
@@ -49,6 +50,7 @@ export default function RubyInvitation() {
   const [count, setCount] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
   const heroVideoRef = useRef(null);
   const musicRef = useRef(null);
+  useAutoPauseAudio(musicRef, () => setMusicOn(false));
   
   useEffect(() => {
     const root = document.querySelector('.ruby-root');

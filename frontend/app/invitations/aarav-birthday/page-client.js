@@ -1,4 +1,5 @@
 'use client';
+import { usePauseOnPageHidden } from '@/lib/use-auto-pause-audio';
 
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import './birthday.css';
@@ -265,6 +266,7 @@ function useCelebrationAudio() {
   };
 
   const toggle = () => (playing ? stop() : start());
+  usePauseOnPageHidden(stop);
 
   useEffect(() => {
     return () => {
@@ -1796,12 +1798,30 @@ export default function AaravBirthdayInvitation({ initialData = DEFAULT_BOY_INVI
     const receivePersonalization = (event) => {
       if (event.origin !== window.location.origin || event.data?.type !== 'eventnova:personalize-preview') return;
       const details = event.data.details || {};
-      const fullName = String(details.celebrantFullName || '').trim();
+      const fullName = String(details.celebrantFullName || details.celebrant || '').trim();
+      const age = String(details.age || '').trim();
+      const story = String(details.story || details.description || '').trim();
+      const hostName = String(details.hostName || details.host || details.invitationFrom || '').trim();
+      const parsedDate = /^\d{4}-\d{2}-\d{2}$/.test(String(details.date || '')) ? new Date(`${details.date}T12:00:00+05:00`) : null;
       setInviteData((current) => ({
         ...current,
         ...(fullName ? { celebrantFullName: fullName, celebrantFirstName: fullName.split(/\s+/)[0] } : {}),
-        ...(details.date ? { eventDateFormatted: String(details.date) } : {}),
-        ...(details.venue ? { venueName: String(details.venue) } : {}),
+        ...(age ? {
+          milestoneNumber: age,
+          milestoneBadge: `LEVEL ${age.padStart(2, '0')} · TURNING ${age}`,
+          heroLead: `You are invited to the Birthday Celebration of`,
+        } : {}),
+        ...(parsedDate && !Number.isNaN(parsedDate.getTime()) ? {
+          eventDateFormatted: parsedDate.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'Asia/Karachi' }),
+          eventDayOfWeek: parsedDate.toLocaleDateString('en-US', { weekday: 'long', timeZone: 'Asia/Karachi' }),
+          eventDateISO: `${details.date}T${/^\d{1,2}:\d{2}$/.test(String(details.time || '')) ? details.time : '16:00'}:00`,
+        } : details.date ? { eventDateFormatted: String(details.date) } : {}),
+        ...(details.time ? { eventTimeFormatted: String(details.time) } : {}),
+        ...(details.venueName || details.venue ? { venueName: String(details.venueName || details.venue) } : {}),
+        ...(details.venueAddress ? { venueAddress: String(details.venueAddress) } : {}),
+        ...(details.venueMapUrl || details.mapUrl ? { venueMapUrl: String(details.venueMapUrl || details.mapUrl) } : {}),
+        ...(story ? { welcomeBody: story } : {}),
+        ...(hostName ? { hosts: [{ label: 'HOSTED BY', name: hostName, note: '' }] } : {}),
       }));
     };
     window.addEventListener('message', receivePersonalization);

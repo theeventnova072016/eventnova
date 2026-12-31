@@ -15,6 +15,11 @@ return [
 
     'default' => env('FILESYSTEM_DISK', 'local'),
 
+    // Private disk for customer payment receipts (never publicly served;
+    // admins stream them through the admin panel). Use "s3" in production
+    // once the Flysystem S3 adapter is installed and AWS_* vars are set.
+    'receipt_disk' => env('RECEIPT_DISK', 'local'),
+
     /*
     |--------------------------------------------------------------------------
     | Filesystem Disks

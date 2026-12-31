@@ -1,4 +1,5 @@
 'use client';
+import { useAutoPauseAudio } from '@/lib/use-auto-pause-audio';
 import { useGeneratedInvitation, invitationTarget, invitationDate } from '../use-generated-invitation';
 
 import { asset } from './asset-map';
@@ -17,19 +18,39 @@ function ScratchDate(){
   return <div className={`wisteria-scratch-card ${done?'is-revealed':''}`}><div className="wisteria-scratch-copy"><span>The Baat Pakki of Zara &amp; Hamza</span><strong>6 November 2027</strong><small>Saturday · 12 PM · The Courtyard</small></div>{!done&&<canvas ref={canvas} role="button" tabIndex={0} aria-label="Scratch to reveal the celebration date. Press Enter to reveal." onPointerDown={e=>{drawing.current=true;e.currentTarget.setPointerCapture(e.pointerId);scratch(e)}} onPointerMove={scratch} onPointerUp={()=>{drawing.current=false;check()}} onPointerCancel={()=>{drawing.current=false;check()}} onKeyDown={e=>e.key==='Enter'&&reveal()}/>} {!done&&<button type="button" onClick={reveal}>Tap to reveal the date</button>}</div>;
 }
 
+const RING_PETALS = [
+  { dx: '-4.2rem', dy: '-3.4rem', rot: '-120deg', delay: '0s', size: '1.5rem' },
+  { dx: '-2.4rem', dy: '-4.6rem', rot: '-60deg', delay: '.06s', size: '1.1rem' },
+  { dx: '.4rem', dy: '-5rem', rot: '20deg', delay: '.02s', size: '1.6rem' },
+  { dx: '3rem', dy: '-4.2rem', rot: '80deg', delay: '.09s', size: '1.2rem' },
+  { dx: '4.6rem', dy: '-2.2rem', rot: '140deg', delay: '.04s', size: '1.5rem' },
+  { dx: '4.8rem', dy: '.8rem', rot: '190deg', delay: '.12s', size: '1rem' },
+  { dx: '-4.8rem', dy: '-.6rem', rot: '-170deg', delay: '.1s', size: '1.2rem' },
+  { dx: '-3.4rem', dy: '2.2rem', rot: '-210deg', delay: '.15s', size: '1rem' },
+  { dx: '3.6rem', dy: '2.6rem', rot: '230deg', delay: '.14s', size: '1.3rem' },
+  { dx: '.8rem', dy: '3.4rem', rot: '280deg', delay: '.18s', size: '1.1rem' },
+];
+const RING_SPARKLES = [
+  { dx: '-3rem', dy: '-2.6rem', delay: '.03s' }, { dx: '2.2rem', dy: '-3.6rem', delay: '.08s' },
+  { dx: '4rem', dy: '-.4rem', delay: '.05s' }, { dx: '-4rem', dy: '1.2rem', delay: '.13s' },
+  { dx: '1.6rem', dy: '2.8rem', delay: '.16s' },
+];
+
 export default function WisteriaEngagement() {
   const personal = useGeneratedInvitation();
 
   const [open, setOpen] = useState(false);
   const [guest, setGuest] = useState('Dear family and friends');
   const [count, setCount] = useState([0, 0, 0, 0]);
-  const [ring, setRing] = useState(false);
+  const [ringState, setRingState] = useState('idle'); // idle | placing | placed
+  const ringTimer = useRef(null);
   const [stars, setStars] = useState([]);
   const [playing, setPlaying] = useState(false);
   const [dua, setDua] = useState('');
   const [duaSent, setDuaSent] = useState(false);
   const [rsvpSent, setRsvpSent] = useState(false);
   const audio = useRef(null);
+  useAutoPauseAudio(audio);
 
   useEffect(() => {
     const query = new URLSearchParams(window.location.search);
@@ -41,7 +62,7 @@ export default function WisteriaEngagement() {
     tick(); const interval = window.setInterval(tick, 1000);
     const observer = new IntersectionObserver((entries) => entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('in'); observer.unobserve(entry.target); } }), { threshold: .12 });
     document.querySelectorAll('.wisteria-root .rv').forEach((el) => observer.observe(el));
-    return () => { window.clearInterval(interval); observer.disconnect(); };
+    return () => { window.clearInterval(interval); observer.disconnect(); window.clearTimeout(ringTimer.current); };
   }, [personal]);
 
   const enter = () => {
@@ -54,6 +75,13 @@ export default function WisteriaEngagement() {
     if (audio.current.paused) audio.current.play().then(() => setPlaying(true)).catch(() => {});
     else { audio.current.pause(); setPlaying(false); }
   };
+  const placeRing = () => {
+    if (ringState !== 'idle') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setRingState('placed'); return; }
+    setRingState('placing');
+    ringTimer.current = window.setTimeout(() => setRingState('placed'), 1350);
+  };
+  const resetRing = () => { window.clearTimeout(ringTimer.current); setRingState('idle'); };
   const calendar = () => {
     const blob = new Blob(['BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTART;TZID=Asia/Karachi:20271106T120000\r\nDTEND;TZID=Asia/Karachi:20271106T160000\r\nSUMMARY:Zara & Hamza Engagement\r\nLOCATION:The Courtyard\r\nEND:VEVENT\r\nEND:VCALENDAR'], { type: 'text/calendar' });
     const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = 'zara-hamza-engagement.ics'; link.click(); URL.revokeObjectURL(link.href);
@@ -78,7 +106,19 @@ export default function WisteriaEngagement() {
       <section className="sec rv promise-letter"><p className="eyebrow">With the blessings of our families</p><h2 className="h2">A promise beneath the wisteria</h2><p className="lede">With grateful hearts, Zara Ahmed and Hamza Malik invite you to celebrate their Baat Pakki, surrounded by the people they love.</p><img className="divider" src={asset(`${A}/img/petal-1.webp`)} alt="" /></section>
       <section className="sec family-chapter rv"><p className="eyebrow">A gathering of two families</p><h2 className="h2">One promise, held by many</h2><div className="family-pair"><article><span>With love from</span><strong>Zara’s family</strong></article><i aria-hidden="true">✦</i><article><span>With love from</span><strong>Hamza’s family</strong></article></div><p className="family-note">Together, we look forward to welcoming you beneath the wisteria.</p></section>
       <section className="sec date-chapter rv"><div className="wisteria-date-copy"><p className="eyebrow">A little date to keep</p><h2 className="h2">Save the Date</h2><img src={asset(`${A}/img/petal-1.webp`)} alt=""/><p>Keep this evening close. We would be delighted to celebrate the beginning of our next chapter with you.</p><span className="wisteria-date-caption">A day shared with family, wrapped in love and duas.</span></div><div className="wisteria-date-frame"><div className="wisteria-date-topline"><span>THE BAAT PAKKI OF</span><i>✧</i><span>ZARA · HAMZA</span></div><ScratchDate/><p className="wisteria-scratch-prompt">Scratch gently to reveal your invitation date</p></div></section>
-      <section className="sec promise rv"><p className="eyebrow">A little promise</p><h2 className="h2">Place the ring on her hand</h2><div className={`hand ${ring ? 'is-ringed' : ''}`} onClick={() => setRing(true)} role="button" tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && setRing(true)}><img className="bare" src={asset(`${A}/img/hand-bare.webp`)} alt="A hand awaiting a ring" /><img className="ringed" src={asset(`${A}/img/hand-ring.webp`)} alt="A hand wearing a ring" /><button type="button" className={`float-ring ${ring ? 'is-going' : ''}`} aria-label="Place the ring" onClick={(e) => { e.stopPropagation(); setRing(true); }}><img src={asset(`${A}/img/ring.webp`)} alt="" /></button></div><p className="hint-ring">Tap the ring to place it</p>{ring && <p className="promise-done">A promise, held close</p>}</section>
+      <section className="sec promise rv"><p className="eyebrow">A little promise</p><h2 className="h2">Place the ring on her hand</h2>
+        <div className={`hand is-${ringState}`}>
+          <img className="bare" src={asset(`${A}/img/hand-bare.webp`)} alt="A hand awaiting a ring" />
+          <img className="ringed" src={asset(`${A}/img/hand-ring.webp`)} alt="" aria-hidden="true" />
+          {ringState !== 'idle' && <div className="ring-petals" aria-hidden="true">
+            {RING_PETALS.map((petal, i) => <img key={`petal-${i}`} className="ring-petal" src={asset(`${A}/img/petal-1.webp`)} alt="" style={{ '--dx': petal.dx, '--dy': petal.dy, '--rot': petal.rot, '--delay': petal.delay, width: petal.size }} />)}
+            {RING_SPARKLES.map((sparkle, i) => <span key={`sparkle-${i}`} className="ring-sparkle" style={{ '--dx': sparkle.dx, '--dy': sparkle.dy, '--delay': sparkle.delay }}>✦</span>)}
+          </div>}
+          <button type="button" className={`float-ring is-${ringState}`} aria-label="Tap to place the ring on her finger" disabled={ringState !== 'idle'} onClick={placeRing}><img src={asset(`${A}/img/ring-alone.webp`)} alt="" /></button>
+        </div>
+        <p className="hint-ring">{ringState === 'idle' ? 'Tap the ring to place it' : ringState === 'placing' ? 'Placing the ring…' : ' '}</p>
+        <div aria-live="polite">{ringState === 'placed' && <><p className="promise-done">Mubarak! A promise, held close ✦</p><button type="button" className="pill ring-replay" onClick={resetRing}>Replay</button></>}</div>
+      </section>
       <section className="sec moon-sec rv"><p className="eyebrow">Until we celebrate together</p><h2 className="h2">Counting every heartbeat</h2><div className="count">{count.map((n, i) => <div key={i}><b>{String(n).padStart(i ? 2 : 1, '0')}</b><span>{['Days','Hours','Minutes','Seconds'][i]}</span></div>)}</div><div className="moonwrap" aria-hidden="true"><svg viewBox="0 0 100 100"><circle className="track" cx="50" cy="50" r="46" /><circle className="prog" cx="50" cy="50" r="46" strokeDasharray="289" strokeDashoffset="120" /></svg><img style={{ position: 'absolute', inset: '14%', width: '72%', height: '72%', objectFit: 'contain', borderRadius: '50%' }} src={asset(`${A}/img/moon.webp`)} alt="" /></div><p className="moon-note">Saturday, 6 November 2027 · 12 PM onwards</p><button type="button" className="pill" onClick={calendar}>Add to calendar</button></section>
       <section className="sec moments rv"><p className="eyebrow">Our story</p><h2 className="h2">Little moments, softly held</h2><div className="duo"><button className="frame a" type="button"><img src={asset(`${A}/img/bangles.webp`)} alt="Bangles chosen for the celebration" /></button><button className="frame b" type="button"><img src={asset(`${A}/img/alcove.webp`)} alt="A quiet courtyard alcove" /></button><img className="bangles" src={asset(`${A}/img/bangles.webp`)} alt="" /></div><p className="quote">A new chapter, beneath a familiar sky.</p></section>
       <section className="sec venue rv"><p className="eyebrow">A moonlit gathering</p><h2 className="venue-name">The Courtyard</h2><p className="venue-when">Saturday · 6 November · 12 PM onwards</p><div className="venue-art"><img src={asset(`${A}/img/venue.webp`)} alt="The courtyard dressed for an evening celebration" /></div><p className="venue-addr">A quiet garden, made warm by family and friends.</p><a className="pill solid" href="https://maps.google.com/?q=The+Courtyard" target="_blank" rel="noreferrer">View the venue</a></section>

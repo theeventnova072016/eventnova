@@ -1,4 +1,5 @@
 'use client';
+import { useAutoPauseAudio } from '@/lib/use-auto-pause-audio';
 import { useGeneratedInvitation, invitationTarget, invitationDate } from '../use-generated-invitation';
 import { useEffect, useRef, useState } from 'react';
 import './assets/css/fonts.css';
@@ -24,6 +25,7 @@ export default function MithrilInvitation(){
 
  const [opened,setOpened]=useState(false),[musicOn,setMusicOn]=useState(false),[revealed,setRevealed]=useState(false),[rsvp,setRsvp]=useState(false),[clock,setClock]=useState('');
  const heroRef=useRef(null),coverRef=useRef(null),audioRef=useRef(null),canvasRef=useRef(null),drawing=useRef(false),count=useRef(0);
+ useAutoPauseAudio(audioRef, () => setMusicOn(false));
  useEffect(()=>{const tick=()=>{const d=invitationTarget(personal, new Date('2026-10-18T19:00:00+05:00').getTime())-Date.now();if(d<=0)return setClock('The celebration is here');const days=Math.floor(d/86400000),hours=Math.floor(d%86400000/3600000),mins=Math.floor(d%3600000/60000),secs=Math.floor(d%60000/1000);setClock(`${days} days · ${hours} hours · ${mins} minutes · ${secs} seconds`)};tick();const timer=setInterval(tick,1000);const observer=new IntersectionObserver(items=>items.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');observer.unobserve(x.target)}}),{threshold:.1});document.querySelectorAll('.mithril-root [data-v]').forEach(x=>observer.observe(x));coverRef.current?.play().catch(()=>{});const c=canvasRef.current;if(c){const r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;const x=c.getContext('2d');x.scale(d,d);const g=x.createLinearGradient(0,0,r.width,r.height);g.addColorStop(0,'#c9b58f');g.addColorStop(.5,'#f4ead7');g.addColorStop(1,'#b49a70');x.fillStyle=g;x.fillRect(0,0,r.width,r.height);x.fillStyle='#745e42';x.font='12px Georgia';x.textAlign='center';x.fillText('SCRATCH TO REVEAL',r.width/2,r.height/2)}return()=>{clearInterval(timer);observer.disconnect()}},[personal]);
  const open=async()=>{setOpened(true);heroRef.current?.play().catch(()=>{});try{await audioRef.current?.play();setMusicOn(true)}catch{}};
  const scratch=e=>{if(!drawing.current||revealed)return;const c=canvasRef.current,x=c?.getContext('2d');if(!c||!x)return;const r=c.getBoundingClientRect(),s=c.width/r.width;x.globalCompositeOperation='destination-out';x.beginPath();x.arc((e.clientX-r.left)*s,(e.clientY-r.top)*s,20*s,0,Math.PI*2);x.fill();if(++count.current>32){setRevealed(true);x.clearRect(0,0,c.width,c.height)}};

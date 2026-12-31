@@ -1,3 +1,6 @@
 import RoshniInvitation from './page-client';
-export const metadata = { title: 'Roshni — Wedding Invitation', description: 'A garden wedding invitation beneath a canopy of lights.' };
+import { templateMetadata } from '@/lib/template-metadata';
+
+export const metadata = templateMetadata('/invitations/roshni', { title: 'Roshni — Wedding Invitation', description: 'A garden wedding invitation beneath a canopy of lights.' });
+
 export default function Page() { return <RoshniInvitation />; }

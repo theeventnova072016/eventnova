@@ -42,7 +42,7 @@ const pageContent = {
     title: 'Let’s make your invitation personal.',
     intro: 'Share your occasion, date, and the feeling you want your invitation to capture. We’re here to help you find a lovely place to begin.',
     sections: [
-      ['Get in touch', 'For invitation help, custom requests, or general questions, send our team a message using the form below.'],
+      ['Reach me', 'For invitation help, custom requests, or general questions, send our team a message using the form below, or use the WhatsApp and email options at the end of this page.'],
       ['Planning a celebration?', 'Tell us the occasion, date, and style you have in mind. We will help you find an invitation that suits the moment.'],
     ],
   },
@@ -143,7 +143,7 @@ export default async function EventNovaInfoPage({ page }) {
           )}
         </section>
       </main>
-      <SiteFooter showEmailLink={page !== 'contact'} />
+      <SiteFooter />
       <WhatsAppButton phoneNumber={settings.whatsappNumber} />
     </div>
   );

@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\AdminEnquiryController;
 
 Route::get('/', function () {
     return redirect()->route('admin.dashboard');
@@ -42,10 +43,17 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::post('/administrators', [AdminController::class, 'createAdministrator'])->name('administrators.create');
     Route::patch('/administrators/{user}', [AdminController::class, 'updateAdministrator'])->name('administrators.update');
     Route::delete('/administrators/{user}', [AdminController::class, 'deleteAdministrator'])->name('administrators.delete');
+    Route::get('/customers', [AdminController::class, 'customers'])->name('customers');
+    Route::get('/enquiries', [AdminEnquiryController::class, 'index'])->name('enquiries');
+    Route::get('/enquiries/{enquiry}', [AdminEnquiryController::class, 'show'])->name('enquiries.show');
+    Route::patch('/enquiries/{enquiry}', [AdminEnquiryController::class, 'update'])->name('enquiries.update');
+    Route::post('/enquiries/{enquiry}/retry-sync', [AdminEnquiryController::class, 'retrySync'])->name('enquiries.retry-sync');
     Route::get('/orders', [AdminController::class, 'orders'])->name('orders');
     Route::get('/orders/create', [AdminController::class, 'newOrder'])->name('orders.new');
     Route::get('/orders/{order}/invitation', [AdminController::class, 'editOrderInvitation'])->name('orders.invitation');
     Route::put('/orders/{order}/invitation', [AdminController::class, 'saveOrderInvitation'])->name('orders.invitation.save');
+    Route::post('/orders/{order}/invitation/publish-toggle', [AdminController::class, 'toggleOrderInvitationPublish'])->name('orders.invitation.publish-toggle');
+    Route::get('/orders/{order}/receipt', [AdminController::class, 'orderReceipt'])->name('orders.receipt');
     Route::get('/orders/{order}', [AdminController::class, 'showOrder'])->name('orders.show');
     Route::post('/orders', [AdminController::class, 'createOrder'])->name('orders.create');
     Route::patch('/orders/{order}', [AdminController::class, 'updateOrder'])->name('orders.update');
