@@ -25,3 +25,54 @@
 .bli-scratch canvas:active{cursor:grabbing}
 .bli-scratch-button{position:absolute;right:.55rem;bottom:.45rem;z-index:3;border:0;border-radius:99px;padding:.35rem .65rem;background:rgba(252,248,240,.9);color:#983648;font:600 .55rem/1 BloomSectionSerif,Georgia,serif;letter-spacing:.08em;cursor:pointer}
 .bli-scratch.is-revealed canvas,.bli-scratch.is-revealed .bli-scratch-button{display:none}
+
+/* Swan feather opening: idle sway over ripples, tap to fall, crossfade to hero. */
+.swan-root:not(.swan-opened) .hero-in{opacity:0;animation:none}
+.swan-cover{opacity:1;transition:opacity 1.2s ease}
+.swan-cover.is-open{opacity:0}
+.swan-cover-bg{transform:scale(1);transition:transform 4.6s ease-out;will-change:transform}
+.swan-cover.is-falling .swan-cover-bg{transform:scale(1.08)}
+.swan-cover-wash{background:radial-gradient(ellipse 90% 55% at 50% 38%,rgba(247,250,253,0) 0%,rgba(198,216,234,.28) 100%),linear-gradient(180deg,rgba(247,250,253,.35) 0%,rgba(247,250,253,0) 30%,rgba(198,216,234,.18) 78%,rgba(159,184,208,.32) 100%)}
+.swan-cover-chrome{opacity:1;transition:opacity .7s ease}
+.swan-cover.is-falling .swan-cover-chrome,.swan-cover.is-open .swan-cover-chrome{opacity:0}
+.swan-cover-open{background:transparent;border:0}
+.swan-cover-open:focus-visible{outline:2px solid rgba(51,81,122,.55);outline-offset:-10px}
+.swan-cover-skip{animation:swan-cover-skip-in .6s ease both;cursor:pointer}
+@keyframes swan-cover-skip-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.swan-cover-feather{position:absolute;left:50%;top:40%;width:min(80vw,54svh,34rem);transform:translate(-50%,-50%);animation:swan-cover-feather-in 1.4s ease both;will-change:transform}
+@keyframes swan-cover-feather-in{from{opacity:0}to{opacity:1}}
+.swan-cover-feather-sway{animation:swan-cover-idle 3.6s ease-in-out infinite;will-change:transform}
+@keyframes swan-cover-idle{0%,100%{transform:translate(0,0) rotate(-3deg)}25%{transform:translate(6px,-9px) rotate(1.5deg)}50%{transform:translate(0,-13px) rotate(3.5deg)}75%{transform:translate(-6px,-5px) rotate(-.5deg)}}
+.swan-cover-feather-img{transform:rotate(-4deg);transition:transform 1.4s cubic-bezier(.22,1,.36,1);filter:drop-shadow(0 18px 28px rgba(51,81,122,.30)) drop-shadow(0 3px 8px rgba(51,81,122,.18))}
+.swan-cover.is-falling .swan-cover-feather{animation:swan-cover-fall 4.6s linear forwards}
+.swan-cover.is-falling .swan-cover-feather-sway{animation:none}
+.swan-cover.is-falling .swan-cover-feather-img{transform:rotate(-36deg)}
+@keyframes swan-cover-fall{
+0%{transform:translate(-50%,-50%) translate(0,0) rotate(0deg) scale(1)}
+18%{transform:translate(-50%,-50%) translate(-3.5vw,3svh) rotate(7deg) scale(.97)}
+38%{transform:translate(-50%,-50%) translate(3vw,9svh) rotate(-6deg) scale(.93)}
+58%{transform:translate(-50%,-50%) translate(-2vw,15.5svh) rotate(4.5deg) scale(.89)}
+78%{transform:translate(-50%,-50%) translate(1.2vw,21.5svh) rotate(-2.5deg) scale(.86)}
+92%{transform:translate(-50%,-50%) translate(-.4vw,26.2svh) rotate(1deg) scale(.84)}
+100%{transform:translate(-50%,-50%) translate(0,27svh) rotate(0deg) scale(.84)}
+}
+.swan-cover-ripples{position:absolute;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.swan-cover-ripples span{position:absolute;inset:0;border:1.5px solid rgba(122,152,186,.55);border-radius:50%;opacity:0}
+.swan-cover-ripples-idle{top:68svh;width:min(68vw,26rem);height:min(13vw,4.6rem);transition:opacity .7s ease}
+.swan-cover-ripples-idle span{animation:swan-cover-ripple 3.6s ease-out infinite}
+.swan-cover-ripples-idle span:nth-child(2){animation-delay:1.2s}
+.swan-cover-ripples-idle span:nth-child(3){animation-delay:2.4s}
+.swan-cover.is-falling .swan-cover-ripples-idle,.swan-cover.is-open .swan-cover-ripples-idle{opacity:0}
+.swan-cover-ripples-landing{top:85svh;width:min(84vw,32rem);height:min(16vw,5.6rem)}
+.swan-cover.is-falling .swan-cover-ripples-landing span{animation:swan-cover-ripple 1.5s ease-out forwards}
+.swan-cover.is-falling .swan-cover-ripples-landing span:nth-child(1){animation-delay:3.85s}
+.swan-cover.is-falling .swan-cover-ripples-landing span:nth-child(2){animation-delay:4.05s}
+.swan-cover.is-falling .swan-cover-ripples-landing span:nth-child(3){animation-delay:4.25s}
+@keyframes swan-cover-ripple{0%{transform:scale(.32);opacity:.55}70%{opacity:.18}100%{transform:scale(1);opacity:0}}
+@media (prefers-reduced-motion: reduce){
+.swan-cover{transition-duration:.35s}
+.swan-cover-bg{transition:none}
+.swan-cover-feather,.swan-cover-feather-sway,.swan-cover-ripples span,.swan-cover-skip{animation:none}
+.swan-cover-feather-img{transition:none}
+.swan-root.swan-opened .hero-in{opacity:1;animation:none}
+}

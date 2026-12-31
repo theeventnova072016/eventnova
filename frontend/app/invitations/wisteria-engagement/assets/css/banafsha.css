@@ -33,34 +33,51 @@ background-size: 250% 100%; background-position: 130% 0; animation: wisteria-pea
 .wisteria-root .rv { opacity: 0; transform: translateY(22px); transition: opacity 1.1s ease, transform 1.1s cubic-bezier(.2,.8,.2,1); }
 .wisteria-root .rv.in { opacity: 1; transform: none; }
 .wisteria-root .rv.d1 { transition-delay: .15s; } .wisteria-root .rv.d2 { transition-delay: .3s; } .wisteria-root .rv.d3 { transition-delay: .45s; } .wisteria-root .rv.d4 { transition-delay: .6s; }
-.wisteria-root #gate { position: fixed; inset: 0; z-index: 50; display: flex; justify-content: center; background: var(--night); }
-.wisteria-root #gate .stage { position: relative; width: var(--w); height: 100%; overflow: hidden; }
+.wisteria-root #gate { position: fixed; inset: 0; z-index: 50; display: flex; justify-content: center; background: var(--night); transition: opacity 1.4s ease; }
+.wisteria-root #gate .stage { position: relative; width: var(--w); height: 100%; overflow: hidden; transition: transform 1.4s ease, filter 1.4s ease; will-change: transform, filter; }
+/* Light bloom that washes over the scene as the gate cross-dissolves. */
+.wisteria-root #gate .stage::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity 1.4s ease;
+background: radial-gradient(ellipse at 50% 62%, rgba(255,255,255,.95), rgba(243,227,255,.55) 45%, rgba(243,227,255,0) 75%); }
+.wisteria-root #gate.is-gone .stage::after { opacity: .9; }
+.wisteria-root #gate.is-gone .stage { transform: scale(1.08); filter: brightness(1.3) saturate(1.08); }
 .wisteria-root #openVideo, .wisteria-root #gate .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .wisteria-root #gate .poster { transition: opacity .6s; }
 .wisteria-root #gate.is-playing .poster { opacity: 0; }
 .wisteria-root .gate-ui { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: max(12svh, 4.5rem) 1.5rem max(9svh, 3rem);
-text-align: center; color: #fff; background: radial-gradient(ellipse at 50% 45%, rgba(29,21,52,.08), rgba(29,21,52,.5)); transition: opacity 1s, filter 1s; }
-.wisteria-root #gate.is-playing .gate-ui { opacity: 0; filter: blur(6px); pointer-events: none; }
+text-align: center; color: #fff; background: radial-gradient(ellipse at 50% 45%, rgba(29,21,52,.08), rgba(29,21,52,.5)); transition: opacity 1.2s ease, filter 1.2s ease, transform 1.4s ease; }
+.wisteria-root #gate.is-playing .gate-ui, .wisteria-root #gate.is-gone .gate-ui { opacity: 0; filter: blur(6px); transform: scale(1.04); pointer-events: none; }
 .wisteria-root .gate-dear { margin: 0 0 .6rem; font-family: var(--script); font-size: clamp(1.7rem, 8vw, 2.2rem); text-shadow: 0 2px 14px rgba(29,21,52,.7); overflow-wrap: anywhere; }
 .wisteria-root .gate-eyebrow { margin: 0; font-family: var(--caps); font-size: .68rem; letter-spacing: .4em; text-transform: uppercase; text-shadow: 0 1px 10px rgba(29,21,52,.8); }
 .wisteria-root .gate-names { margin: .7rem 0 0; font-family: var(--script); font-weight: 400; font-size: clamp(2.9rem, 14vw, 3.8rem); line-height: 1.05; text-shadow: 0 3px 24px rgba(29,21,52,.75); }
 .wisteria-root .gate-names span { display: block; font-size: .55em; margin: .1em 0; }
 .wisteria-root .gate-ui > div { display: flex; flex-direction: column; align-items: center; width: 100%; }
-.wisteria-root .hold { position: relative; display: block; margin: 0 auto; flex: none; width: 6.6rem; height: 6.6rem; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.12); cursor: pointer;
--webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 0 0 1px rgba(255,255,255,.35), 0 0 40px rgba(200,162,216,.5);
+/* Press-and-hold orb: --hold-progress (0..1, set from React) drives the
+   arc (stroke-dashoffset), the core glow/scale, and the halo strength. */
+.wisteria-root .hold { --hold-progress: 0; position: relative; display: block; margin: 0 auto; flex: none; width: 6.6rem; height: 6.6rem; padding: 0; border: 0; border-radius: 50%;
+background: rgba(255,255,255,calc(.12 + var(--hold-progress) * .22)); cursor: pointer;
+-webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+box-shadow: 0 0 0 1px rgba(255,255,255,calc(.35 + var(--hold-progress) * .45)), 0 0 calc(40px + var(--hold-progress) * 55px) rgba(200,162,216,calc(.5 + var(--hold-progress) * .5));
 touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; animation: wisteria-breathe 3s ease-in-out infinite; }
+.wisteria-root .hold:focus-visible { outline: 3px solid #f3e3ff; outline-offset: 8px; }
+/* Pulsing halo while idle; while holding it tightens and brightens instead. */
+.wisteria-root .hold::before { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 1px solid rgba(255,255,255,.55); pointer-events: none;
+opacity: calc(.35 + var(--hold-progress) * .65); transform: scale(calc(1 + var(--hold-progress) * .12)); }
+.wisteria-root .hold:not(.is-down)::before { animation: wisteria-halo 2.6s ease-out infinite; }
+@keyframes wisteria-halo { 0% { transform: scale(1); opacity: .55; } 70%, 100% { transform: scale(1.38); opacity: 0; } }
 .wisteria-root .hold svg { position: absolute; inset: -6px; width: calc(100% + 12px); height: calc(100% + 12px); transform: rotate(-90deg); }
-.wisteria-root .hold circle { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; filter: drop-shadow(0 0 6px #fff); }
-.wisteria-root .hold .core { position: absolute; inset: 1.9rem; border-radius: 50%; background: radial-gradient(circle, #fff, rgba(255,255,255,.2) 60%, transparent 70%); transition: transform .3s; }
+.wisteria-root .hold circle { fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; filter: drop-shadow(0 0 6px #fff); }
+.wisteria-root .hold circle.hold-track { stroke: rgba(255,255,255,.28); filter: none; }
+.wisteria-root .hold .core { position: absolute; inset: 1.9rem; border-radius: 50%; background: radial-gradient(circle, #fff, rgba(255,255,255,.2) 60%, transparent 70%);
+opacity: calc(.75 + var(--hold-progress) * .25); transform: scale(calc(1 + var(--hold-progress) * .55));
+filter: brightness(calc(1 + var(--hold-progress) * .6)) drop-shadow(0 0 calc(6px + var(--hold-progress) * 26px) rgba(255,255,255,.9)); }
 .wisteria-root .hold.is-down { animation: none; }
-.wisteria-root .hold.is-down .core { transform: scale(1.5); }
 @keyframes wisteria-breathe { 50% { box-shadow: 0 0 0 1px rgba(255,255,255,.5), 0 0 60px rgba(200,162,216,.8); transform: scale(1.04); } }
 .wisteria-root .hold-label { margin: 1rem 0 0; font-family: var(--caps); font-size: .64rem; letter-spacing: .3em; text-transform: uppercase; text-shadow: 0 1px 10px rgba(29,21,52,.9); }
 .wisteria-root .hold-sub { margin: .3rem 0 0; font-style: italic; font-size: 1rem; opacity: .9; text-shadow: 0 1px 10px rgba(29,21,52,.9); }
 .wisteria-root .skip { position: absolute; right: 1rem; top: max(1rem, env(safe-area-inset-top)); z-index: 3; padding: .5rem 1rem; border: 1px solid rgba(255,255,255,.5); border-radius: 999px;
 background: rgba(29,21,52,.25); color: #fff; font-family: var(--caps); font-size: .58rem; letter-spacing: .26em; text-transform: uppercase; opacity: 0; pointer-events: none; transition: opacity .6s; }
 .wisteria-root #gate.is-playing .skip.on { opacity: 1; pointer-events: auto; }
-.wisteria-root #gate.is-gone { opacity: 0; transition: opacity 1.4s ease; pointer-events: none; }
+.wisteria-root #gate.is-gone { opacity: 0; pointer-events: none; }
 .wisteria-root #hero { position: relative; height: 100svh; overflow: hidden; color: #fff; }
 .wisteria-root #hero .bg { position: absolute; inset: 0; background: center / cover; will-change: transform; }
 .wisteria-root #hero.has-bg .bg { background-image: url(../img/hero.webp); }
@@ -278,6 +295,12 @@ box-shadow: 0 0 0 4px rgba(255,255,255,.18), 0 0 18px rgba(200,162,216,.8); opac
 @media (prefers-reduced-motion: reduce) {
 .wisteria-root .rv { transition: none; opacity: 1; filter: none; transform: none; }
 .wisteria-root .corner, .wisteria-root .card .bangles, .wisteria-root .ring-art img, .wisteria-root .lan, .wisteria-root #hero .mist { animation: none; }
+/* Hold gate still works; no breathe/halo pulse and no zoom/bloom dissolve. */
+.wisteria-root .hold, .wisteria-root .hold:not(.is-down)::before { animation: none; }
+.wisteria-root #gate, .wisteria-root #gate .stage, .wisteria-root #gate .stage::after, .wisteria-root .gate-ui { transition: none; }
+.wisteria-root #gate.is-gone .stage { transform: none; filter: none; }
+.wisteria-root #gate.is-gone .stage::after { opacity: 0; }
+.wisteria-root #gate.is-gone .gate-ui { transform: none; filter: none; }
 }
 .wisteria-root .gate-names.names { margin-top: .5rem; }
 .wisteria-root .constel { padding-top: 5.5rem; background: linear-gradient(var(--mist), var(--night-2) 9%, var(--night)); color: #f3ecfb; overflow: hidden; }
