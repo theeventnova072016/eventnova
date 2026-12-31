@@ -1,15 +1,22 @@
 'use client';
 import { useAutoPauseAudio } from '@/lib/use-auto-pause-audio';
-import { useGeneratedInvitation, invitationTarget, invitationDate } from '../use-generated-invitation';
+import { useGeneratedInvitation, invitationTarget } from '../use-generated-invitation';
 
 import { asset } from './asset-map';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import './assets/css/banafsha.css';
 import './wisteria-redesign.css';
 
 const A = '/invitations/wisteria-engagement/assets';
 const dateAt = new Date('2027-11-06T12:00:00+05:00').getTime();
+const HOLD_MS = 1500; // press-and-hold duration that opens the gate
+const GATE_EXIT_MS = 1450; // is-gone cross-dissolve before the gate unmounts
+// ?customize=1 personalization preview: read once from the URL on the
+// client (server snapshot false, so hydration matches the gated markup).
+const subscribeNever = () => () => {};
+const isCustomizePreview = () => new URLSearchParams(window.location.search).get('customize') === '1';
+const isCustomizePreviewServer = () => false;
 
 function ScratchDate(){
   const canvas=useRef(null),drawing=useRef(false),moves=useRef(0);const[done,setDone]=useState(false);
@@ -38,19 +45,83 @@ const RING_SPARKLES = [
 
 export default function WisteriaEngagement() {
   const personal = useGeneratedInvitation();
+  const customize = useSyncExternalStore(subscribeNever, isCustomizePreview, isCustomizePreviewServer);
 
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(false); // gate fully gone (unmounted)
+  const [leaving, setLeaving] = useState(false); // gate is-gone cross-dissolve
+  const [holding, setHolding] = useState(false);
+  const [holdProgress, setHoldProgress] = useState(0);
   const [guest, setGuest] = useState('Dear family and friends');
   const [count, setCount] = useState([0, 0, 0, 0]);
   const [ringState, setRingState] = useState('idle'); // idle | placing | placed
   const ringTimer = useRef(null);
-  const [stars, setStars] = useState([]);
+  const [stars] = useState([]);
   const [playing, setPlaying] = useState(false);
   const [dua, setDua] = useState('');
   const [duaSent, setDuaSent] = useState(false);
   const [rsvpSent, setRsvpSent] = useState(false);
   const audio = useRef(null);
   useAutoPauseAudio(audio);
+  const enteredRef = useRef(false);
+  const holdFrame = useRef(null);
+  const holdSource = useRef(null); // { type: 'pointer', id } | { type: 'key' }
+  const exitTimer = useRef(null);
+  const awakeTimer = useRef(null);
+
+  const stopHoldFrame = useCallback(() => {
+    if (holdFrame.current !== null) window.cancelAnimationFrame(holdFrame.current);
+    holdFrame.current = null;
+    holdSource.current = null;
+    setHolding(false);
+  }, []);
+
+  // Early release / leave / cancel: progress snaps back to 0, gate stays shut.
+  const cancelHold = useCallback((source) => {
+    if (enteredRef.current || !holdSource.current) return;
+    if (source && (source.type !== holdSource.current.type || source.id !== holdSource.current.id)) return;
+    stopHoldFrame();
+    setHoldProgress(0);
+  }, [stopHoldFrame]);
+
+  const enter = useCallback(() => {
+    if (enteredRef.current) return;
+    enteredRef.current = true;
+    stopHoldFrame();
+    audio.current?.play().then(() => setPlaying(true)).catch(() => {});
+    awakeTimer.current = window.setTimeout(() => document.querySelector('#hero')?.classList.add('is-awake'), 250);
+    setLeaving(true);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    exitTimer.current = window.setTimeout(() => setOpen(true), reduced ? 80 : GATE_EXIT_MS);
+  }, [stopHoldFrame]);
+
+  const startHold = useCallback((source) => {
+    if (enteredRef.current || holdSource.current) return;
+    holdSource.current = source;
+    setHolding(true);
+    const startedAt = performance.now();
+    const tick = (now) => {
+      const progress = Math.min(1, (now - startedAt) / HOLD_MS);
+      setHoldProgress(progress);
+      if (progress >= 1) { enter(); return; }
+      holdFrame.current = window.requestAnimationFrame(tick);
+    };
+    holdFrame.current = window.requestAnimationFrame(tick);
+  }, [enter]);
+
+  // Personalization preview: gate is not rendered (see below), music is
+  // not autoplayed, hero just wakes. generated=1 guests get the gate.
+  useEffect(() => {
+    if (!customize) return undefined;
+    enteredRef.current = true;
+    awakeTimer.current = window.setTimeout(() => document.querySelector('#hero')?.classList.add('is-awake'), 250);
+    return () => window.clearTimeout(awakeTimer.current);
+  }, [customize]);
+
+  useEffect(() => () => {
+    if (holdFrame.current !== null) window.cancelAnimationFrame(holdFrame.current);
+    window.clearTimeout(exitTimer.current);
+    window.clearTimeout(awakeTimer.current);
+  }, []);
 
   useEffect(() => {
     const query = new URLSearchParams(window.location.search);
@@ -65,11 +136,6 @@ export default function WisteriaEngagement() {
     return () => { window.clearInterval(interval); observer.disconnect(); window.clearTimeout(ringTimer.current); };
   }, [personal]);
 
-  const enter = () => {
-    setOpen(true);
-    audio.current?.play().then(() => setPlaying(true)).catch(() => {});
-    setTimeout(() => document.querySelector('#hero')?.classList.add('is-awake'), 250);
-  };
   const toggleMusic = () => {
     if (!audio.current) return;
     if (audio.current.paused) audio.current.play().then(() => setPlaying(true)).catch(() => {});
@@ -91,11 +157,21 @@ export default function WisteriaEngagement() {
 
   return <div className="wisteria-root">
     <audio ref={audio} src={asset(`${A}/audio/music.mp3`)} loop preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
-    {!open && <div id="gate"><div className="stage" style={{ background: `#302247 url(${asset(`${A}/img/veil.webp`)}) center/cover` }}>
+    {!open && !customize && <div id="gate" className={leaving ? 'is-gone' : undefined} aria-hidden={leaving || undefined}><div className="stage" style={{ background: `#302247 url(${asset(`${A}/img/veil.webp`)}) center/cover` }}>
       <img className="poster" src={asset(`${A}/img/veil.webp`)} alt="Moonlit wisteria courtyard" />
       <video suppressHydrationWarning id="openVideo" src={asset(`${A}/video/opener.mp4`)} poster={asset(`${A}/img/veil.webp`)} muted playsInline preload="metadata" />
-      <div className="gate-ui"><div><p className="gate-dear">{guest}</p><p className="gate-eyebrow">You are invited</p><h1 className="gate-names">Zara <span>&amp;</span> Hamza</h1></div><div><button className="hold" aria-label="Open the invitation" onClick={enter}><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" pathLength="1" strokeDasharray="1" strokeDashoffset="0" /></svg><span className="core" /></button><p className="hold-label">Hold for a moment</p><p className="hold-sub">and make a dua</p></div></div>
-      <button type="button" className="skip on" onClick={enter}>Skip ›</button>
+      <div className="gate-ui"><div><p className="gate-dear">{guest}</p><p className="gate-eyebrow">You are invited</p><h1 className="gate-names">Zara <span>&amp;</span> Hamza</h1></div><div><button type="button" className={`hold ${holding ? 'is-down' : ''}`} style={{ '--hold-progress': holdProgress }} aria-label="Press and hold for a moment to open the invitation" tabIndex={leaving ? -1 : undefined}
+        onPointerDown={(e) => { if (e.button > 0) return; e.preventDefault(); startHold({ type: 'pointer', id: e.pointerId }); }}
+        onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(), m = 10; if (e.clientX < r.left - m || e.clientX > r.right + m || e.clientY < r.top - m || e.clientY > r.bottom + m) cancelHold({ type: 'pointer', id: e.pointerId }); }}
+        onPointerUp={(e) => cancelHold({ type: 'pointer', id: e.pointerId })}
+        onPointerLeave={(e) => cancelHold({ type: 'pointer', id: e.pointerId })}
+        onPointerCancel={(e) => cancelHold({ type: 'pointer', id: e.pointerId })}
+        onContextMenu={(e) => e.preventDefault()}
+        onKeyDown={(e) => { if (e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); if (!e.repeat) startHold({ type: 'key' }); }}
+        onKeyUp={(e) => { if (e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); cancelHold({ type: 'key' }); }}
+        onBlur={() => cancelHold()}
+      ><svg viewBox="0 0 100 100" aria-hidden="true"><circle className="hold-track" cx="50" cy="50" r="48" pathLength="1" /><circle cx="50" cy="50" r="48" pathLength="1" strokeDasharray="1" strokeDashoffset={1 - holdProgress} /></svg><span className="core" /></button><p className="hold-label">Hold for a moment</p><p className="hold-sub">and make a dua</p></div></div>
+      <button type="button" className="skip on" tabIndex={leaving ? -1 : undefined} onClick={() => enter()}>Skip ›</button>
     </div></div>}
     <main className="page" id="app">
       <button className={`music on ${playing ? 'is-playing' : ''}`} type="button" onClick={toggleMusic} aria-label={playing ? 'Pause music' : 'Play music'} />
@@ -116,8 +192,8 @@ export default function WisteriaEngagement() {
           </div>}
           <button type="button" className={`float-ring is-${ringState}`} aria-label="Tap to place the ring on her finger" disabled={ringState !== 'idle'} onClick={placeRing}><img src={asset(`${A}/img/ring-alone.webp`)} alt="" /></button>
         </div>
-        <p className="hint-ring">{ringState === 'idle' ? 'Tap the ring to place it' : ringState === 'placing' ? 'Placing the ring…' : ' '}</p>
-        <div aria-live="polite">{ringState === 'placed' && <><p className="promise-done">Mubarak! A promise, held close ✦</p><button type="button" className="pill ring-replay" onClick={resetRing}>Replay</button></>}</div>
+        <p className="hint-ring">{ringState === 'idle' ? 'Touch the ring to place it on her hand' : ringState === 'placing' ? 'Placing the ring…' : ' '}</p>
+        <div aria-live="polite">{ringState === 'placed' && <><p className="promise-done">Mubarak ho! A promise, held close ✦</p><button type="button" className="pill ring-replay" onClick={resetRing}>Replay</button></>}</div>
       </section>
       <section className="sec moon-sec rv"><p className="eyebrow">Until we celebrate together</p><h2 className="h2">Counting every heartbeat</h2><div className="count">{count.map((n, i) => <div key={i}><b>{String(n).padStart(i ? 2 : 1, '0')}</b><span>{['Days','Hours','Minutes','Seconds'][i]}</span></div>)}</div><div className="moonwrap" aria-hidden="true"><svg viewBox="0 0 100 100"><circle className="track" cx="50" cy="50" r="46" /><circle className="prog" cx="50" cy="50" r="46" strokeDasharray="289" strokeDashoffset="120" /></svg><img style={{ position: 'absolute', inset: '14%', width: '72%', height: '72%', objectFit: 'contain', borderRadius: '50%' }} src={asset(`${A}/img/moon.webp`)} alt="" /></div><p className="moon-note">Saturday, 6 November 2027 · 12 PM onwards</p><button type="button" className="pill" onClick={calendar}>Add to calendar</button></section>
       <section className="sec moments rv"><p className="eyebrow">Our story</p><h2 className="h2">Little moments, softly held</h2><div className="duo"><button className="frame a" type="button"><img src={asset(`${A}/img/bangles.webp`)} alt="Bangles chosen for the celebration" /></button><button className="frame b" type="button"><img src={asset(`${A}/img/alcove.webp`)} alt="A quiet courtyard alcove" /></button><img className="bangles" src={asset(`${A}/img/bangles.webp`)} alt="" /></div><p className="quote">A new chapter, beneath a familiar sky.</p></section>

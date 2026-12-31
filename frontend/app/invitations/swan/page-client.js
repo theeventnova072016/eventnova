@@ -2,7 +2,7 @@
 import { useAutoPauseAudio } from '@/lib/use-auto-pause-audio';
 import { useGeneratedInvitation, invitationTarget, invitationDate } from '../use-generated-invitation';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import './assets/css/fonts.css';
 import './assets/css/tailwind.css';
 import './assets/css/swan.css';
@@ -68,7 +68,12 @@ function CalendarButton({ label = 'Add all dates to the Calendar' }) {
 export default function SwanInvitation() {
   const personal = useGeneratedInvitation();
 
-  const [opened, setOpened] = useState(false);
+  const customize = useSyncExternalStore(() => () => {}, () => new URLSearchParams(window.location.search).get('customize') === '1', () => false);
+  const [openedState, setOpened] = useState(false);
+  const opened = openedState || customize;
+  const [falling, setFalling] = useState(false);
+  const [coverMountedState, setCoverMounted] = useState(true);
+  const coverMounted = coverMountedState && !customize;
   const [musicOn, setMusicOn] = useState(false);
   const [response, setResponse] = useState('');
   const [sent, setSent] = useState(false);
@@ -77,6 +82,39 @@ export default function SwanInvitation() {
   useAutoPauseAudio(musicRef, () => setMusicOn(false));
   const coverRef = useRef(null);
   const heroRef = useRef(null);
+  const timersRef = useRef([]);
+  const finishedRef = useRef(false);
+
+  const later = (fn, ms) => { timersRef.current.push(window.setTimeout(fn, ms)); };
+
+  // Crossfade from the cover to the hero; runs once, however we get here
+  // (feather lands, SKIP, reduced motion, or customize mode).
+  const finishOpening = (fadeMs = 1300) => {
+    if (finishedRef.current) return;
+    finishedRef.current = true;
+    // Keep `falling` set so the landed feather/background hold their final
+    // pose while the cover crossfades out (it unmounts right after).
+    setOpened(true);
+    if (coverRef.current) coverRef.current.pause();
+    if (heroRef.current) heroRef.current.play().catch(() => {});
+    later(() => setCoverMounted(false), fadeMs);
+  };
+
+  // Customize/preview mode skips the cover entirely (derived above): hero
+  // straight away, no music.
+  useEffect(() => {
+    if (customize) { finishedRef.current = true; if (heroRef.current) heroRef.current.play().catch(() => {}); }
+    const timers = timersRef.current;
+    return () => { timers.forEach((timer) => window.clearTimeout(timer)); };
+  }, [customize]);
+
+  // Hold the page still behind the cover; always restored on open/unmount.
+  useEffect(() => {
+    if (!coverMounted || opened) return undefined;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = previous; };
+  }, [coverMounted, opened]);
 
   useEffect(() => {
     const update = () => {
@@ -93,11 +131,17 @@ export default function SwanInvitation() {
   }, [personal]);
 
   const openInvitation = async () => {
-    if (opened) return;
-    setOpened(true);
+    if (opened || falling || finishedRef.current) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      finishOpening(450);
+    } else {
+      setFalling(true);
+      later(() => finishOpening(), 4600);
+    }
+    // Music starts on the tap, while the feather falls.
     if (musicRef.current) { try { await musicRef.current.play(); setMusicOn(true); } catch {} }
-    if (heroRef.current) heroRef.current.play().catch(() => {});
   };
+  const skipOpening = () => finishOpening();
   const toggleMusic = async () => {
     if (!musicRef.current) return;
     if (musicOn) { musicRef.current.pause(); setMusicOn(false); }
@@ -105,7 +149,7 @@ export default function SwanInvitation() {
   };
   const submitRsvp = (event) => { event.preventDefault(); const form = new FormData(event.currentTarget); if (!String(form.get('name') || '').trim() || !response) return; setSent(true); };
 
-  return <div className="swan-root font-free-serif relative w-full overflow-x-hidden" style={{ backgroundColor: '#F7FAFD' }}>
+  return <div className={`swan-root font-free-serif relative w-full overflow-x-hidden ${opened ? 'swan-opened' : ''}`} style={{ backgroundColor: '#F7FAFD' }}>
     <main>
       <section className="relative h-[100svh] w-full overflow-hidden">
         <video suppressHydrationWarning ref={heroRef} className="absolute inset-0 h-full w-full object-cover" poster={asset(heroImage)} muted loop playsInline preload="auto" aria-hidden="true"><source src={asset(heroVideo)} type="video/webm" /></video>
@@ -172,13 +216,26 @@ export default function SwanInvitation() {
     </main>
     <button type="button" onClick={toggleMusic} className="fixed right-5 top-5 z-[900] flex h-11 w-11 items-center justify-center rounded-full backdrop-blur transition-colors" style={{ backgroundColor: 'rgba(247,250,253,0.7)', border: '1px solid rgba(122, 152, 186, 0.38)', color: '#33517A' }} aria-label={musicOn ? 'Pause music' : 'Play music'}>{musicOn ? '♫' : '♪'}</button>
     <audio ref={musicRef} src={asset(swanLakeAudio)} loop preload="none" />
-    <div className={`fixed inset-x-0 top-0 z-[1000] h-[100svh] overflow-hidden transition-opacity duration-[1400ms] ${opened ? 'pointer-events-none opacity-0' : 'opacity-100'}`} style={{ backgroundColor: '#F7FAFD', touchAction: 'none', overscrollBehavior: 'none' }} aria-hidden={opened}>
-      <video suppressHydrationWarning ref={coverRef} className="absolute inset-0 h-full w-full object-cover" poster={asset(posterImage)} muted playsInline loop preload="auto"><source src={asset(coverVideo)} type="video/webm" /></video>
-      <button type="button" onClick={openInvitation} aria-label="Open the invitation" className="absolute inset-0 flex w-full cursor-pointer flex-col items-center justify-between px-6 pb-[10vh] pt-[7vh]" style={{ transition: 'opacity .8s ease', color: '#33517A' }}>
-        <div className="flex flex-col items-center gap-6"><span className="text-xs uppercase tracking-[0.48em]" style={{ color: 'rgba(51, 81, 122, 0.72)' }}>Wedding Invitation</span><span className="flex items-center gap-4 sm:gap-5"><span className="font-playfair text-4xl leading-none tracking-[0.12em] opacity-80 sm:text-6xl">A</span><span className="font-citadel text-4xl leading-none opacity-80 sm:text-6xl">&amp;</span><span className="font-playfair text-4xl leading-none tracking-[0.12em] opacity-80 sm:text-6xl">F</span></span></div>
-        <span className="cover-hint whitespace-pre-line text-xs uppercase tracking-[0.34em] sm:text-sm" style={{ color: 'rgba(51, 81, 122, 0.72)' }}>Touch the feather{'\n'}to open</span>
-      </button>
-    </div>
+    {coverMounted && <div className={`swan-cover fixed inset-x-0 top-0 z-[1000] h-[100svh] overflow-hidden ${falling ? 'is-falling' : ''} ${opened ? 'is-open pointer-events-none' : ''}`} style={{ backgroundColor: '#F7FAFD', touchAction: 'none', overscrollBehavior: 'none' }} aria-hidden={opened}>
+      <div className="swan-cover-bg absolute inset-0" aria-hidden="true">
+        <video suppressHydrationWarning ref={coverRef} className="absolute inset-0 h-full w-full object-cover" poster={asset(posterImage)} muted playsInline loop preload="auto"><source src={asset(coverVideo)} type="video/webm" /></video>
+      </div>
+      <div className="swan-cover-wash pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="swan-cover-ripples swan-cover-ripples-idle" aria-hidden="true"><span /><span /><span /></div>
+      <div className="swan-cover-ripples swan-cover-ripples-landing" aria-hidden="true"><span /><span /><span /></div>
+      <div className="swan-cover-feather pointer-events-none" aria-hidden="true">
+        <div className="swan-cover-feather-sway"><img src={asset(featherImage)} alt="" className="swan-cover-feather-img h-auto w-full select-none" /></div>
+      </div>
+      <div className="swan-cover-chrome pointer-events-none absolute inset-x-0 top-0 flex flex-col items-center gap-3 px-6 pt-[6svh] text-center" style={{ color: '#33517A' }} aria-hidden="true">
+        <span className="text-[0.65rem] uppercase tracking-[0.48em]" style={{ color: 'rgba(51, 81, 122, 0.72)' }}>Wedding Invitation</span>
+        <span className="flex items-center gap-3 sm:gap-4"><span className="font-playfair text-3xl leading-none tracking-[0.12em] opacity-80 sm:text-4xl">A</span><span className="font-citadel text-3xl leading-none opacity-80 sm:text-4xl">&amp;</span><span className="font-playfair text-3xl leading-none tracking-[0.12em] opacity-80 sm:text-4xl">F</span></span>
+      </div>
+      <div className="swan-cover-chrome pointer-events-none absolute inset-x-0 bottom-0 px-6 pb-[8svh] text-center" aria-hidden="true">
+        <span className="cover-hint text-xs uppercase tracking-[0.34em] sm:text-sm" style={{ color: 'rgba(51, 81, 122, 0.72)' }}>Touch the feather to open</span>
+      </div>
+      {!falling && !opened && <button type="button" onClick={openInvitation} aria-label="Touch the feather to open the invitation" className="swan-cover-open absolute inset-0 h-full w-full cursor-pointer" />}
+      {falling && !opened && <button type="button" onClick={skipOpening} className="swan-cover-skip absolute right-5 top-5 z-10 rounded-full px-5 py-2 text-[0.65rem] uppercase tracking-[0.28em] backdrop-blur" style={{ backgroundColor: 'rgba(247,250,253,0.7)', border: '1px solid rgba(122, 152, 186, 0.38)', color: '#33517A' }}>Skip</button>}
+    </div>}
 
   </div>;
 }

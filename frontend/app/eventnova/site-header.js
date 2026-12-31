@@ -38,6 +38,34 @@ function LoginIcon() {
   );
 }
 
+function RegisterIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <circle cx="10" cy="8" r="4" />
+      <path d="M2.5 21c0-3.9 3.4-6.5 7.5-6.5 1.6 0 3 .4 4.2 1.1" />
+      <path d="M18 15v6M15 18h6" />
+    </svg>
+  );
+}
+
+function PersonalizeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M11 3l1.7 5.3L18 10l-5.3 1.7L11 17l-1.7-5.3L4 10l5.3-1.7L11 3z" />
+      <path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z" />
+    </svg>
+  );
+}
+
+function LogoutIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3" />
+      <path d="M16 17l5-5-5-5M21 12H9" />
+    </svg>
+  );
+}
+
 // Shared header for the home page and info/marketing pages.
 // Preserves the old props: actionLabel/actionHref override the secondary
 // "Request your invitation" action, and includePersonalizeInMenu is still
@@ -213,7 +241,7 @@ export default function SiteHeader({
                 {customer.email && <span className="drawer-account-email">{customer.email}</span>}
               </div>
               <button type="button" className="drawer-auth-link drawer-logout" onClick={handleLogout} disabled={loggingOut}>
-                {loggingOut ? 'Logging out…' : 'Logout'}
+                <LogoutIcon /> {loggingOut ? 'Logging out…' : 'Logout'}
               </button>
             </>
           ) : (
@@ -222,7 +250,7 @@ export default function SiteHeader({
                 <LoginIcon /> Login
               </Link>
               <Link className="drawer-auth-link" href={REGISTER_HREF} onClick={closeMenu}>
-                Register
+                <RegisterIcon /> Register
               </Link>
             </>
           )}
@@ -232,7 +260,7 @@ export default function SiteHeader({
           {requestAction('button button-secondary drawer-request')}
           {personalizeInMenu && (
             <Link className="button button-primary drawer-personalize" href={PERSONALIZE_HREF} onClick={closeMenu}>
-              Personalize <span aria-hidden="true">↗</span>
+              <PersonalizeIcon /> Personalize
             </Link>
           )}
         </div>
@@ -241,33 +269,77 @@ export default function SiteHeader({
       <div className="header-actions">
         {customer ? (
           <>
-            <span className="header-account" title={customer.email || undefined}>
-              Hi, {customerFirstName}
-            </span>
-            <button type="button" className="header-auth-link header-logout" onClick={handleLogout} disabled={loggingOut}>
-              {loggingOut ? 'Logging out…' : 'Logout'}
+            <Link
+              className="header-icon-link header-account-icon is-account"
+              href={PERSONALIZE_HREF}
+              aria-label={`Your account, ${customer.name || customerFirstName} — go to personalize`}
+              title={customer.name || customer.email || customerFirstName}
+              onClick={closeMenu}
+            >
+              <LoginIcon />
+            </Link>
+            <button
+              type="button"
+              className="header-icon-link header-logout"
+              aria-label={loggingOut ? 'Logging out…' : 'Logout'}
+              title={loggingOut ? 'Logging out…' : 'Logout'}
+              onClick={handleLogout}
+              disabled={loggingOut}
+            >
+              <LogoutIcon />
             </button>
           </>
         ) : (
           <>
-            <Link className="header-auth-link" href={LOGIN_HREF}>Login</Link>
-            <Link className="header-auth-link" href={REGISTER_HREF}>Register</Link>
+            <Link className="header-icon-link" href={LOGIN_HREF} aria-label="Login" title="Login">
+              <LoginIcon />
+            </Link>
+            <Link className="header-icon-link" href={REGISTER_HREF} aria-label="Register" title="Register">
+              <RegisterIcon />
+            </Link>
           </>
         )}
         {requestAction('button button-small button-secondary header-request')}
-        <Link className="button button-small button-primary header-personalize" href={PERSONALIZE_HREF} onClick={closeMenu}>
-          Personalize <span aria-hidden="true">↗</span>
+        <Link
+          className="header-icon-link header-personalize-icon"
+          href={PERSONALIZE_HREF}
+          aria-label="Personalize"
+          title="Personalize"
+          onClick={closeMenu}
+        >
+          <PersonalizeIcon />
         </Link>
       </div>
 
       <div className="mobile-header-actions">
         <Link
-          className={`mobile-login-link${customer ? ' is-account' : ''}`}
+          className={`mobile-icon-link mobile-login-link${customer ? ' is-account' : ''}`}
           href={customer ? PERSONALIZE_HREF : LOGIN_HREF}
-          aria-label={customer ? `Your account, ${customer.name || customerFirstName} — go to personalize` : 'Login to your account'}
+          aria-label={customer ? `Your account, ${customer.name || customerFirstName} — go to personalize` : 'Login'}
+          title={customer ? (customer.name || customer.email || customerFirstName) : 'Login'}
           onClick={closeMenu}
         >
           <LoginIcon />
+        </Link>
+        {!customer && (
+          <Link
+            className="mobile-icon-link"
+            href={REGISTER_HREF}
+            aria-label="Register"
+            title="Register"
+            onClick={closeMenu}
+          >
+            <RegisterIcon />
+          </Link>
+        )}
+        <Link
+          className="mobile-icon-link mobile-personalize-link"
+          href={PERSONALIZE_HREF}
+          aria-label="Personalize"
+          title="Personalize"
+          onClick={closeMenu}
+        >
+          <PersonalizeIcon />
         </Link>
         <button
           ref={toggleRef}
