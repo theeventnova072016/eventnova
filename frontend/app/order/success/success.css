@@ -15,12 +15,14 @@
 @media(max-width:560px){#eventnova.nova-order-success-page .order-success-wrap{min-height:500px;padding:52px 14px}#eventnova .order-success-actions{flex-direction:column;gap:14px}}
 
 #eventnova.nova-order-success-page{width:100%;min-width:0;overflow:clip}
+@media(min-width:1181px){
 #eventnova.nova-order-success-page .site-header{height:78px;gap:clamp(10px,1.5vw,24px);padding-inline:clamp(18px,4vw,64px)}
 #eventnova.nova-order-success-page .site-header .brand{flex-shrink:0;margin:0}
 #eventnova.nova-order-success-page .site-header .brand-logo{display:block;width:clamp(120px,13vw,190px);height:auto;max-height:46px;object-fit:contain}
 #eventnova.nova-order-success-page .site-header .main-nav{flex:1;justify-content:center;gap:clamp(10px,1.7vw,30px);margin:0;min-width:0}
 #eventnova.nova-order-success-page .site-header .main-nav a{white-space:nowrap}
 #eventnova.nova-order-success-page .site-header .header-actions{flex-shrink:0;gap:8px}
+}
 #eventnova.nova-order-success-page .mobile-personalize-link{display:none}
 #eventnova.nova-order-success-page .digital-footer{display:block;width:100%;margin:0;padding:48px clamp(20px,6vw,100px) 20px}
 #eventnova.nova-order-success-page .digital-footer-main{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,48px)}
@@ -31,15 +33,11 @@
   #eventnova.nova-order-success-page .site-header{height:66px;min-height:66px;padding:0 14px;gap:10px;flex-wrap:nowrap}
   #eventnova.nova-order-success-page .site-header .menu-toggle{display:inline-flex;flex-shrink:0}
   #eventnova.nova-order-success-page .site-header .brand{margin-right:auto}
-  #eventnova.nova-order-success-page .site-header .main-nav{position:absolute;top:100%;left:12px;right:12px;display:none;height:auto;flex:none;flex-direction:column;align-items:stretch;gap:2px;padding:9px;background:#fff;border:1px solid #e5eaf3;border-radius:14px;box-shadow:0 14px 30px #14213924}
-  #eventnova.nova-order-success-page .site-header .main-nav.open{display:flex}
-  #eventnova.nova-order-success-page .site-header .main-nav a{height:auto;padding:12px}
   #eventnova.nova-order-success-page .site-header .header-actions .button{padding:10px 12px;font-size:11px;gap:5px}
   #eventnova.nova-order-success-page .digital-footer-main{grid-template-columns:repeat(2,minmax(0,1fr))}
   #eventnova.nova-order-success-page .digital-footer-brand{grid-column:1 / -1}
 }
 @media(max-width:540px){
-  #eventnova.nova-order-success-page .site-header .main-nav.open .mobile-personalize-link{display:flex}
   #eventnova.nova-order-success-page .site-header .header-actions .button:first-child{display:none}
   #eventnova.nova-order-success-page .site-header .brand-logo{width:clamp(95px,28vw,145px)}
   #eventnova.nova-order-success-page .site-header .header-actions .button{font-size:10px;padding:9px 10px}
