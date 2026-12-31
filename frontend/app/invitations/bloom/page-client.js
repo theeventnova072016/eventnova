@@ -1,4 +1,5 @@
 'use client';
+import { useAutoPauseAudio } from '@/lib/use-auto-pause-audio';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 
@@ -47,6 +48,14 @@ const families = [
   { side: "Groom's family", name: 'Ali Khan', parents: 'Mr. & Mrs. Tariq Khan' },
   { side: "Bride's family", name: 'Fatima Khan', parents: 'Mr. & Mrs. Ahmed Khan' },
 ];
+
+// Generated invitations carry ISO dates (2026-12-16); show them in words.
+function formatInvitationDate(value) {
+  const text = String(value || '').trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) return text;
+  const date = new Date(`${text}T12:00:00+05:00`);
+  return Number.isNaN(date.getTime()) ? text : date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Karachi' });
+}
 
 function Ornament({ src = 'sprig.webp', className = '', alt = '' }) {
   return <div className={`flora ${className}`} data-r aria-hidden="true"><span className="rs"><img src={asset(`images/${src}`)} alt={alt} /></span></div>;
@@ -187,11 +196,12 @@ export default function BloomInvitation({ generatedInvitation = null }) {
     groom: generatedDetails.groom || 'Ali', bride: generatedDetails.bride || 'Fatima',
     groomFamily: generatedDetails.groomParents || 'Mr. & Mrs. Tariq Khan',
     brideFamily: generatedDetails.brideParents || 'Mr. & Mrs. Ahmed Khan',
-    date: generatedInvitation?.events?.[0]?.date || '16 December 2026',
+    date: formatInvitationDate(generatedInvitation?.events?.[0]?.date) || '16 December 2026',
     time: generatedInvitation?.events?.[0]?.time || '7:00 PM',
     venue: [generatedInvitation?.events?.[0]?.venue, generatedInvitation?.events?.[0]?.city].filter(Boolean).join(', ') || 'Dera Dari, Lahore',
-    replyBy: generatedDetails.replyBy || '',
+    replyBy: formatInvitationDate(generatedDetails.replyBy),
     music: generatedDetails.music || 'The template’s music',
+    story: generatedDetails.story || '',
   });
   const couple = `${previewDetails.groom} & ${previewDetails.bride}`;
   const previewEvents = generatedEvents?.length
@@ -200,7 +210,7 @@ export default function BloomInvitation({ generatedInvitation = null }) {
     ? generatedInvitation.events.map((event, index) => ({
       ...events[index % events.length],
       title: event.type || `Celebration ${index + 1}`,
-      date: event.date || '',
+      date: formatInvitationDate(event.date),
       start: '20261216T190000',
       end: '20261216T230000',
       time: event.time || '',
@@ -222,6 +232,7 @@ export default function BloomInvitation({ generatedInvitation = null }) {
   const [attendanceChoice, setAttendanceChoice] = useState('');
   const musicEnabled = previewDetails.music !== 'No music';
   const musicRef = useRef(null);
+  useAutoPauseAudio(musicRef);
   const videoRef = useRef(null);
   const finishRef = useRef(null);
 
@@ -254,9 +265,12 @@ export default function BloomInvitation({ generatedInvitation = null }) {
     const receivePersonalization = (event) => {
       if (event.origin !== window.location.origin || event.data?.type !== 'eventnova:personalize-preview') return;
       const next = event.data.details || {};
-      setPreviewDetails((current) => Object.fromEntries(Object.keys(current).map((key) => [key, String(next[key] ?? current[key]).slice(0, key === 'venue' ? 100 : 48)])));
+      setPreviewDetails((current) => Object.fromEntries(Object.keys(current).map((key) => {
+        const value = String(next[key] ?? current[key]);
+        return [key, (key === 'date' || key === 'replyBy' ? formatInvitationDate(value) : value).slice(0, key === 'story' ? 500 : key === 'venue' ? 100 : 48)];
+      })));
       if (next.music === 'No music') { musicRef.current?.pause(); setPlaying(false); }
-      if (Array.isArray(next.events)) setGeneratedEvents(next.events.map((item) => ({ ...item, title: String(item.title || 'Celebration'), date: String(item.date || ''), time: String(item.time || ''), venue: String(item.venue || ''), note: String(item.note || ''), url: String(item.url || '#') })));
+      if (Array.isArray(next.events)) setGeneratedEvents(next.events.map((item) => ({ ...item, title: String(item.title || 'Celebration'), date: formatInvitationDate(item.date), time: String(item.time || ''), venue: String(item.venue || ''), note: String(item.note || ''), url: String(item.url || '#') })));
     };
     window.addEventListener('message', receivePersonalization);
     const preventContextMenu = (event) => {
@@ -356,7 +370,7 @@ export default function BloomInvitation({ generatedInvitation = null }) {
         <Reveal className="inv-in">
           <p className="script">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p><p className="label">{previewDetails.groomFamily}</p>
           <p className="body">request the pleasure of your company<br />at the wedding of their son</p><p className="nm">{previewDetails.groom}</p><p className="body">&amp;</p><p className="nm">{previewDetails.bride}</p>
-          <p className="body">daughter of<br />{previewDetails.brideFamily}</p><p className="body">Your presence and prayers would make<br />our celebration complete.</p>
+          <p className="body">daughter of<br />{previewDetails.brideFamily}</p><p className="body">Your presence and prayers would make<br />our celebration complete.</p>{previewDetails.story ? <p className="body">{previewDetails.story}</p> : null}
         </Reveal>
         <Reveal className="swag"><img src={asset('images/garland-band.webp')} alt="" /></Reveal>
       </section>

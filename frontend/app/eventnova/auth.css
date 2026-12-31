@@ -1,0 +1,65 @@
+/* Phase 3 customer auth pages (/login, /register, /forgot-password,
+   /reset-password). Imported only by the auth page shell so existing
+   pages are unaffected. Scoped to #eventnova like eventnova.css. */
+
+#eventnova .auth-main{display:grid;place-items:start center;padding:56px 20px 84px;background:radial-gradient(ellipse at 50% 0%,#eef3ff 0%,transparent 55%)}
+#eventnova .auth-wrap{width:min(100%,440px)}
+#eventnova .auth-card{width:100%;padding:clamp(26px,5vw,40px);border:1px solid #e1e7f1;border-radius:22px;background:#fff;box-shadow:0 22px 55px #172b4d14}
+#eventnova .auth-eyebrow{color:#1454f5;font-size:9px;font-weight:900;letter-spacing:.22em}
+#eventnova .auth-card h1{margin:12px 0 8px;color:#142139;font-family:Georgia,serif;font-size:clamp(30px,6vw,38px);font-weight:500;line-height:1.12;letter-spacing:-.02em}
+#eventnova .auth-intro{margin:0 0 24px;color:#64738b;font-size:13px;line-height:1.7}
+
+#eventnova .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:22px;padding:6px;border:1px solid #e1e7f1;border-radius:999px;background:#f4f7fd}
+#eventnova .auth-tabs button{min-height:44px;border:0;border-radius:999px;color:#536583;background:transparent;font-size:13px;font-weight:800;cursor:pointer;transition:background .2s,color .2s}
+#eventnova .auth-tabs button.is-active{color:#fff;background:#1454f5;box-shadow:0 8px 20px #1454f53d}
+#eventnova .auth-tabs button:focus-visible{outline:3px solid #82aaff;outline-offset:2px}
+
+#eventnova .auth-form{display:grid;gap:16px}
+#eventnova .auth-field{display:grid;gap:7px}
+#eventnova .auth-field label{color:#42536f;font-size:11px;font-weight:700}
+#eventnova .auth-field input{width:100%;min-width:0;min-height:48px;padding:11px 13px;border:1px solid #dce4f1;border-radius:12px;outline:none;color:#172744;background:#fbfcff;font:inherit;font-size:14px}
+#eventnova .auth-field input:focus{border-color:#7096e7;box-shadow:0 0 0 3px #1454f51a}
+#eventnova .auth-field input[aria-invalid="true"]{border-color:#d9534f}
+#eventnova .auth-field input[readonly]{color:#64738b;background:#f1f4fa}
+#eventnova .auth-password-wrap{position:relative}
+#eventnova .auth-password-wrap input{padding-right:72px}
+#eventnova .auth-password-toggle{position:absolute;top:50%;right:8px;transform:translateY(-50%);min-height:36px;padding:0 12px;border:0;border-radius:999px;color:#35517d;background:#edf3ff;font-size:11px;font-weight:800;cursor:pointer}
+#eventnova .auth-password-toggle:focus-visible{outline:3px solid #82aaff;outline-offset:2px}
+#eventnova .auth-field-error{margin:0;color:#b3261e;font-size:11px;line-height:1.5}
+
+#eventnova .auth-form-error{margin:0 0 18px;padding:12px 14px;border:1px solid #f3c2bf;border-radius:12px;color:#8c1d18;background:#fdf0ef;font-size:12px;line-height:1.6}
+#eventnova .auth-success{margin:0 0 20px;padding:14px;border:1px solid #bfe6cf;border-radius:12px;color:#14532d;background:#edf9f1;font-size:13px;line-height:1.7}
+
+#eventnova .auth-forgot{margin:-4px 0 0;text-align:right;font-size:12px}
+#eventnova .auth-forgot a{color:#1454f5;font-weight:700}
+#eventnova .auth-submit{display:flex;width:100%;min-height:52px;align-items:center;justify-content:center;border:0;border-radius:999px;color:#fff;background:#1454f5;box-shadow:0 12px 26px #1454f538;font-size:13px;font-weight:800;cursor:pointer;transition:transform .2s,background .2s,opacity .2s}
+#eventnova .auth-submit:hover:not(:disabled){transform:translateY(-2px)}
+#eventnova .auth-submit:disabled{opacity:.65;cursor:wait}
+#eventnova .auth-submit:focus-visible{outline:3px solid #82aaff;outline-offset:3px}
+#eventnova .auth-submit-link{text-decoration:none}
+#eventnova .auth-switch{margin:22px 0 0;color:#64738b;font-size:12px;text-align:center}
+#eventnova .auth-switch a,#eventnova .auth-switch button{padding:0;border:0;color:#1454f5;background:none;font:inherit;font-weight:800;cursor:pointer}
+#eventnova .auth-back{display:inline-flex;min-height:44px;align-items:center;margin-bottom:18px;color:#45628f;font-size:12px;font-weight:700}
+
+@media(max-width:560px){
+  #eventnova .auth-main{padding:34px 16px 64px}
+  #eventnova .auth-card{border-radius:18px}
+}
+
+/* Dark mode, scoped to #eventnova[data-theme="dark"] like the rest. */
+#eventnova[data-theme="dark"] .auth-main{background:radial-gradient(ellipse at 50% 0%,#16263f 0%,transparent 55%)}
+#eventnova[data-theme="dark"] .auth-card{background:#13223c;border-color:#263a5e;box-shadow:0 22px 55px rgba(0,0,0,.45)}
+#eventnova[data-theme="dark"] .auth-card h1{color:#f2f6ff}
+#eventnova[data-theme="dark"] .auth-intro,#eventnova[data-theme="dark"] .auth-switch{color:#b9c7de}
+#eventnova[data-theme="dark"] .auth-tabs{background:#0f1d33;border-color:#2c4066}
+#eventnova[data-theme="dark"] .auth-tabs button{color:#b9c7de}
+#eventnova[data-theme="dark"] .auth-tabs button.is-active{color:#fff;background:#1454f5}
+#eventnova[data-theme="dark"] .auth-field label{color:#c7d4ea}
+#eventnova[data-theme="dark"] .auth-field input{background:#0f1d33;border-color:#2c4066;color:#f2f6ff}
+#eventnova[data-theme="dark"] .auth-field input[readonly]{color:#93a6c4;background:#13223c}
+#eventnova[data-theme="dark"] .auth-password-toggle{background:#1b2a47;color:#c7d4ea}
+#eventnova[data-theme="dark"] .auth-field-error{color:#ff9d94}
+#eventnova[data-theme="dark"] .auth-form-error{background:#3a1d22;border-color:#6e2b33;color:#ffc9c4}
+#eventnova[data-theme="dark"] .auth-success{background:#123324;border-color:#1f5c3d;color:#b9ecd0}
+#eventnova[data-theme="dark"] .auth-back{color:#8db0ff}
+#eventnova[data-theme="dark"] .auth-forgot a,#eventnova[data-theme="dark"] .auth-switch a,#eventnova[data-theme="dark"] .auth-switch button{color:#8db0ff}

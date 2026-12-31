@@ -1,4 +1,5 @@
 'use client';
+import { useAutoPauseAudio } from '@/lib/use-auto-pause-audio';
 import { useGeneratedInvitation, invitationTarget, invitationDate } from '../use-generated-invitation';
 
 import { useEffect, useRef, useState } from 'react';
@@ -42,6 +43,7 @@ export default function BahaarInvitation() {
   const [opened, setOpened] = useState(false); const [musicOn, setMusicOn] = useState(false); const [imageIndex, setImageIndex] = useState(0); const [revealed, setRevealed] = useState(false);
   const [clock, setClock] = useState({ days: '00', hours: '00', minutes: '00', seconds: '00' });
   const audio = useRef(null); const video = useRef(null); const canvas = useRef(null); const scratchCount = useRef(0); const drawing = useRef(false);
+  useAutoPauseAudio(audio, () => setMusicOn(false));
   useEffect(() => {
     const tick = () => { const diff = invitationTarget(personal, new Date('2026-10-16T19:00:00+05:00').getTime()) - Date.now(); if (diff <= 0) return setClock({ days: '00', hours: '00', minutes: '00', seconds: '00' }); const d = Math.floor(diff / 86400000), h = Math.floor(diff % 86400000 / 3600000), m = Math.floor(diff % 3600000 / 60000), s = Math.floor(diff % 60000 / 1000); setClock({ days: `${d}`.padStart(2, '0'), hours: `${h}`.padStart(2, '0'), minutes: `${m}`.padStart(2, '0'), seconds: `${s}`.padStart(2, '0') }); };
     tick(); const timer = setInterval(tick, 1000);

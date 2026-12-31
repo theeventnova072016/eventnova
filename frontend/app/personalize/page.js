@@ -20,7 +20,7 @@ export default async function PersonalizePage() {
     <AnnouncementBar />
     <InfoPageHeader />
     <main className="personalize-main">
-      <header className="personalize-heading"><span>MAKE IT YOURS</span><h1>Choose your <em>invitation.</em></h1><p>Select a design to open its personalization form and live preview.</p></header>
+      <header className="personalize-heading"><span>MAKE IT YOURS</span><h1>Choose your <em>invitation.</em></h1><p>Select a design to open its personalization form and live preview. Guests get 2 free previews — create a free account for unlimited personalization.</p></header>
       <div className="personalize-grid">{selectedTemplates.map((template) => <article className="personalize-card" key={template.href}>
         <a className="personalize-card-image" href={`/customize/${template.href.replace(/^\/invitations\//, '')}`}><img src={typeof template.image === 'string' ? template.image : template.image.src} alt={`${template.name} invitation`} /><span>PERSONALIZE ↗</span></a>
         <div><small>{template.category}</small><h2>{template.name}</h2><p>{template.style}</p><a href={`/customize/${template.href.replace(/^\/invitations\//, '')}`}>Choose this invitation <span aria-hidden="true">↗</span></a></div>

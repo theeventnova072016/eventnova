@@ -6,6 +6,17 @@ return [
         'secret_key' => env('RECAPTCHA_SECRET_KEY'),
     ],
 
+    'admin_email' => env('ADMIN_EMAIL'),
+
+    'google_sheets' => [
+        'spreadsheet_id' => env('GOOGLE_SHEETS_SPREADSHEET_ID'),
+        'sheet_name' => env('GOOGLE_SHEETS_SHEET_NAME', 'Enquiries'),
+        // Provide ONE of: base64-encoded service account JSON (preferred on
+        // hosts without persistent files) or a path to the JSON key file.
+        'service_account_json_base64' => env('GOOGLE_SERVICE_ACCOUNT_JSON_BASE64'),
+        'service_account_json_path' => env('GOOGLE_SERVICE_ACCOUNT_JSON_PATH'),
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Third Party Services

@@ -385,3 +385,114 @@
   .wisteria-root .wisteria-date-frame .wisteria-scratch-copy strong { font-size: clamp(2rem, 10vw, 3.1rem); }
   .wisteria-root .wisteria-date-frame .wisteria-scratch-copy small { font-size: .75rem; }
 }
+
+/* Phase 2: clickable Skip, raised hero copy, large tappable ring that
+   travels onto the ring finger. Loaded after banafsha.css, so these
+   same-specificity rules win. */
+/* Skip was opacity:0/pointer-events:none until #gate.is-playing, a class
+   the React gate never adds, so it could never be tapped. */
+.wisteria-root .skip.on {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 5;
+  min-height: 2.75rem;
+  padding: .65rem 1.15rem;
+  background: rgba(29, 21, 52, .45);
+  cursor: pointer;
+}
+.wisteria-root .skip:focus-visible,
+.wisteria-root .float-ring:focus-visible,
+.wisteria-root .ring-replay:focus-visible {
+  outline: 3px solid #f3e3ff;
+  outline-offset: 3px;
+}
+/* Hero names/date sat at bottom:6.5%, crowded against the lower edge. */
+.wisteria-root .hero-text {
+  bottom: max(15svh, 6rem);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Ring stage: hand 440x974, ring-alone 300x399. All ring geometry is in
+   % of the hand box, so it tracks the finger on mobile and desktop.
+   Worn ring centre in hand-ring.webp is ~72% across, ~34.5% down. */
+.wisteria-root .hand {
+  width: min(16rem, 68vw);
+  margin-top: clamp(10rem, 52vw, 12.5rem);
+  cursor: default;
+}
+.wisteria-root .float-ring {
+  left: 50%;
+  top: -32%;
+  width: 62%;
+  margin-left: 0;
+  transform: translateX(-50%);
+  animation: wisteria-ringHover 3.2s ease-in-out infinite;
+}
+@keyframes wisteria-ringHover {
+  50% {
+    transform: translateX(-50%) translateY(-10px) rotate(4deg);
+    filter: drop-shadow(0 0 22px rgba(255, 236, 190, 1)) drop-shadow(0 6px 10px rgba(74, 53, 87, .25));
+  }
+}
+/* Travel + shrink onto the ring finger over ~1.3s, fading as the
+   wearing-hand image crossfades in underneath. */
+.wisteria-root .float-ring.is-placing {
+  animation: wisteria-ringPlace 1.3s cubic-bezier(.45, .05, .25, 1) forwards;
+  pointer-events: none;
+}
+@keyframes wisteria-ringPlace {
+  0% { transform: translate(-50%, 0) scale(1) rotate(0deg); opacity: 1; }
+  55% { transform: translate(calc(-50% + 18%), 62%) scale(.55) rotate(-6deg); opacity: 1; }
+  82% { transform: translate(calc(-50% + 35%), 118%) scale(.3) rotate(-10deg); opacity: 1; }
+  100% { transform: translate(calc(-50% + 36%), 128%) scale(.24) rotate(-10deg); opacity: 0; }
+}
+.wisteria-root .float-ring.is-placed {
+  animation: none;
+  opacity: 0;
+  pointer-events: none;
+}
+.wisteria-root .hand.is-placing img.ringed {
+  opacity: 1;
+  transition: opacity .45s ease .85s;
+}
+.wisteria-root .hand.is-placed img.ringed { opacity: 1; }
+
+/* Petal + sparkle burst from the ring finger as the ring lands. */
+.wisteria-root .ring-petals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+.wisteria-root .ring-petal,
+.wisteria-root .ring-sparkle {
+  position: absolute;
+  left: 72%;
+  top: 34.5%;
+  opacity: 0;
+  animation: wisteria-petalBurst 1.7s ease-out forwards;
+  animation-delay: calc(.95s + var(--delay, 0s));
+}
+.wisteria-root .ring-sparkle {
+  color: var(--gold);
+  font-size: 1.1rem;
+  text-shadow: 0 0 10px rgba(255, 236, 190, .95);
+}
+@keyframes wisteria-petalBurst {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.4) rotate(0deg); }
+  18% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1) rotate(var(--rot, 160deg));
+  }
+}
+.wisteria-root .ring-replay { margin-top: .9rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wisteria-root .float-ring,
+  .wisteria-root .float-ring.is-placing { animation: none; }
+  .wisteria-root .float-ring.is-placed { opacity: 0; }
+  .wisteria-root .hand img.ringed { transition: none; }
+  .wisteria-root .ring-petals { display: none; }
+  .wisteria-root .skip { transition: none; }
+}

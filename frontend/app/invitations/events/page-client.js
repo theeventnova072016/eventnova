@@ -1,4 +1,5 @@
 'use client';
+import { usePauseOnPageHidden } from '@/lib/use-auto-pause-audio';
 
 import { useEffect, useRef, useState } from 'react';
 import './events.css';
@@ -63,6 +64,7 @@ function CampusMusicControl() {
     setPlaying(false);
   };
   useEffect(() => () => { window.clearInterval(timerRef.current); contextRef.current?.close(); }, []);
+usePauseOnPageHidden(stop);
   const toggle = async () => {
     if (playing) { stop(); return; }
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;

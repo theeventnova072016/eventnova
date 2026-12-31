@@ -35,7 +35,7 @@ Configure these backend environment variables:
 - `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL` set to the Laravel service’s HTTPS URL.
 - `DB_CONNECTION=pgsql`, `DB_URL` set to the Render database’s internal URL.
 - `SESSION_DRIVER=database`, `CACHE_STORE=database`, `QUEUE_CONNECTION=database`, and `SESSION_SECURE_COOKIE=true`.
-- `FRONTEND_URL` set to the frontend service’s HTTPS URL.
+- `FRONTEND_URL` set to the frontend service’s HTTPS URL (used for customer password-reset links, `{FRONTEND_URL}/reset-password`).
 - `ADMIN_EMAIL` and a strong `ADMIN_PASSWORD` for the first admin seed.
 - `RECAPTCHA_SECRET_KEY` for server-side Google reCAPTCHA verification.
 - SMTP settings for order emails: `MAIL_MAILER=smtp`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_ENCRYPTION`, `MAIL_FROM_ADDRESS`, and `MAIL_FROM_NAME`.
@@ -66,4 +66,5 @@ After deploy, use the frontend service URL as the client test link. Orders submi
 - `/admin/settings` site and payment settings
 - `/admin/profile` administrator profile
 - `/admin/administrators` administrator account management
+- `/admin/customers` registered customer accounts (read-only)
 - `/admin/login` administrator sign-in

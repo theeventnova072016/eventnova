@@ -11,7 +11,9 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class AdminController extends Controller
 {
@@ -37,6 +39,29 @@ class AdminController extends Controller
         return view('admin.administrators', [
             'administrators' => User::where('is_admin', true)->orderBy('name')->get(),
         ]);
+    }
+
+    public function customers(Request $request)
+    {
+        $search = trim((string) $request->query('q', ''));
+
+        $customers = User::query()
+            ->where('is_admin', false)
+            ->when($search !== '', function ($query) use ($search): void {
+                $query->where(function ($query) use ($search): void {
+                    $query->whereRaw('lower(name) like lower(?)', ['%'.$search.'%'])
+                        ->orWhereRaw('lower(email) like lower(?)', ['%'.$search.'%']);
+                });
+            })
+            ->addSelect(['orders_count' => Order::query()
+                ->selectRaw('count(*)')
+                ->whereRaw('lower(orders.customer_email) = lower(users.email)'),
+            ])
+            ->latest('created_at')
+            ->paginate(20)
+            ->withQueryString();
+
+        return view('admin.customers', compact('customers', 'search'));
     }
 
     public function createAdministrator(Request $request): RedirectResponse
@@ -110,6 +135,43 @@ class AdminController extends Controller
         return view('admin.order-detail', ['order' => $order, 'invitationDraft' => InvitationDraft::where('order_id', $order->id)->first()]);
     }
 
+    public function orderReceipt(Request $request, Order $order): StreamedResponse
+    {
+        abort_if(blank($order->receipt_path), 404);
+
+        $disk = Storage::disk(config('filesystems.receipt_disk', 'local'));
+        abort_unless($disk->exists($order->receipt_path), 404);
+
+        $filename = $this->safeReceiptFilename($order);
+        $mimeType = in_array($order->receipt_mime_type, ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'], true)
+            ? $order->receipt_mime_type
+            : 'application/octet-stream';
+        $headers = ['Content-Type' => $mimeType, 'X-Content-Type-Options' => 'nosniff'];
+
+        if ($request->boolean('download')) {
+            return $disk->download($order->receipt_path, $filename, $headers);
+        }
+
+        return $disk->response($order->receipt_path, $filename, $headers);
+    }
+
+    private function safeReceiptFilename(Order $order): string
+    {
+        $storedExtension = pathinfo((string) $order->receipt_path, PATHINFO_EXTENSION);
+        $original = basename((string) ($order->receipt_original_name ?: ''));
+        $safe = trim((string) preg_replace('/[^\p{L}\p{N}._-]+/u', '-', $original), '.-_');
+
+        if ($safe === '') {
+            $safe = 'receipt-'.$order->order_number;
+        }
+        if ($storedExtension !== '' && ! str_ends_with(strtolower($safe), '.'.strtolower($storedExtension))) {
+            // Ensure the served filename carries the validated stored extension.
+            $safe = pathinfo($safe, PATHINFO_FILENAME).'.'.$storedExtension;
+        }
+
+        return $safe;
+    }
+
     public function editOrderInvitation(Order $order)
     {
         $draft = InvitationDraft::where('order_id', $order->id)->first();
@@ -130,6 +192,7 @@ class AdminController extends Controller
         }
         $data = $request->validate([
             'occasion' => ['required', 'string', 'max:120'],
+            'publish' => ['nullable', 'boolean'],
             'details' => ['required', 'array'],
             'details.*' => ['nullable', 'string', 'max:2000'],
             'events' => ['nullable', 'array', 'max:20'],
@@ -144,15 +207,35 @@ class AdminController extends Controller
         $events = array_values(array_filter($data['events'] ?? [], fn ($event) => collect($event)->filter()->isNotEmpty()));
         $template = Invitation::where('slug', $order->template_slug)->first();
         $draft = InvitationDraft::firstOrNew(['order_id' => $order->id]);
+        // The editor sends publish=0 (hidden field) when the Publish checkbox
+        // is unchecked and publish=1 when checked. Callers that omit the field
+        // entirely keep the previous behaviour of publishing on save.
+        $publish = $request->has('publish') ? $request->boolean('publish') : true;
         $draft->fill([
             'content' => ['details' => $data['details'], 'events' => $events],
             'public_token' => $draft->public_token ?: bin2hex(random_bytes(32)),
             'template_slug' => $order->template_slug,
             'template_snapshot' => $template ? $template->only(['slug', 'name', 'category', 'image_path']) : ['slug' => null, 'name' => 'Bespoke custom design', 'category' => 'custom'],
-            'published_at' => now(),
+            'published_at' => $publish ? ($draft->published_at ?: now()) : null,
         ])->save();
         $order->update(['occasion' => $data['occasion']]);
-        return redirect()->route('admin.orders.show', $order)->with('success', 'Invitation saved and customer link generated.');
+
+        return redirect()->route('admin.orders.show', $order)->with('success', $publish
+            ? 'Invitation saved, published and customer link generated.'
+            : 'Invitation saved as unpublished. The customer link will not open until you publish it.');
+    }
+
+    public function toggleOrderInvitationPublish(Order $order): RedirectResponse
+    {
+        $draft = InvitationDraft::where('order_id', $order->id)->first();
+        if (! $draft) {
+            return back()->withErrors(['invitation' => 'Create the invitation before publishing or unpublishing it.']);
+        }
+        $draft->update(['published_at' => $draft->published_at ? null : now()]);
+
+        return back()->with('success', $draft->published_at
+            ? 'Invitation published. The customer link is now live.'
+            : 'Invitation unpublished. The customer link will no longer open.');
     }
 
     public function createOrder(Request $request): RedirectResponse

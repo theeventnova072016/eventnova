@@ -46,3 +46,24 @@
   #eventnova.nova-order-success-page .digital-footer{padding:32px 18px 18px}
   #eventnova.nova-order-success-page .digital-footer-bottom{align-items:flex-start;flex-direction:column}
 }
+
+/* Phase 4: order total / urgent delivery rows + scoped dark mode. */
+#eventnova .order-success-amount{margin:16px auto 0;padding:6px 16px;background:#f5f7fb;border:1px solid #e5eaf4;border-radius:12px;text-align:left}
+#eventnova .order-success-amount>div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid #e5eaf4}
+#eventnova .order-success-amount>div:last-child{border-bottom:0}
+#eventnova .order-success-amount dt{color:#687386;font-size:13px}
+#eventnova .order-success-amount dd{margin:0;color:#202738;font-size:13px;font-weight:700;white-space:nowrap}
+#eventnova .order-success-amount>div.order-success-total dt{color:#202738;font-weight:800}
+#eventnova .order-success-amount>div.order-success-total dd{color:#1454f5;font-family:Georgia,serif;font-size:19px;font-weight:400}
+#eventnova[data-theme="dark"].nova-order-success-page .order-success-wrap{background:#0d1626}
+#eventnova[data-theme="dark"] .order-success-card{background:#13223c;border-color:#263a5e;color:#eef3ff}
+#eventnova[data-theme="dark"] .order-success-card h1{color:#f2f6ff}
+#eventnova[data-theme="dark"] .order-success-card>p{color:#b9c7de}
+#eventnova[data-theme="dark"] .order-success-reference,#eventnova[data-theme="dark"] .order-success-amount{background:#0f1d33;border-color:#263a5e}
+#eventnova[data-theme="dark"] .order-success-reference strong,#eventnova[data-theme="dark"] .order-success-amount dd,#eventnova[data-theme="dark"] .order-success-amount>div.order-success-total dt{color:#f2f6ff}
+#eventnova[data-theme="dark"] .order-success-amount>div{border-bottom-color:#263a5e}
+#eventnova[data-theme="dark"] .order-success-amount dt{color:#93a6c4}
+#eventnova[data-theme="dark"] .order-success-amount>div.order-success-total dd{color:#8db0ff}
+#eventnova[data-theme="dark"] .order-success-next{background:#101c31;color:#b9c7de}
+#eventnova[data-theme="dark"] .order-success-next strong{color:#f2f6ff}
+#eventnova[data-theme="dark"] .order-success-link{color:#b9c7de}

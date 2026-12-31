@@ -1,4 +1,5 @@
 'use client';
+import { useAutoPauseAudio } from '@/lib/use-auto-pause-audio';
 import { useGeneratedInvitation, invitationTarget, invitationDate } from '../use-generated-invitation';
 
 import {asset} from './asset-map';
@@ -99,6 +100,7 @@ export default function BlackVelvetMehndi() {
     const [rsvp, setRsvp] = useState(false);
     const [lights, setLights] = useState([]);
     const audio = useRef(null);
+    useAutoPauseAudio(audio);
     useEffect(() => {
         const q = new URLSearchParams(location.search);
         setGuest(q.get('guest')?.trim() || 'Dear family and friends');

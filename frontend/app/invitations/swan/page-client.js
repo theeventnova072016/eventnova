@@ -1,4 +1,5 @@
 'use client';
+import { useAutoPauseAudio } from '@/lib/use-auto-pause-audio';
 import { useGeneratedInvitation, invitationTarget, invitationDate } from '../use-generated-invitation';
 
 import { useEffect, useRef, useState } from 'react';
@@ -73,6 +74,7 @@ export default function SwanInvitation() {
   const [sent, setSent] = useState(false);
   const [countdown, setCountdown] = useState({ days: '00', hours: '00', minutes: '00', seconds: '00' });
   const musicRef = useRef(null);
+  useAutoPauseAudio(musicRef, () => setMusicOn(false));
   const coverRef = useRef(null);
   const heroRef = useRef(null);
 

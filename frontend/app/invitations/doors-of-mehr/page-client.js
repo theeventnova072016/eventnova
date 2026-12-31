@@ -1,4 +1,5 @@
 'use client';
+import { useAutoPauseAudio } from '@/lib/use-auto-pause-audio';
 import { useGeneratedInvitation, invitationTarget, invitationDate } from '../use-generated-invitation';
 
 import {asset} from './asset-map';
@@ -135,6 +136,7 @@ export default function DoorsOfMehr() {
 
     const [opened, setOpened] = useState(false), [guest, setGuest] = useState('Dear family and friends'), [selected, setSelected] = useState(3), [playing, setPlaying] = useState(false), [count, setCount] = useState([0, 0, 0, 0]), [rsvp, setRsvp] = useState(false);
     const audio = useRef(null);
+    useAutoPauseAudio(audio);
     const active = days[selected];
     useEffect(() => {
         const q = new URLSearchParams(location.search);

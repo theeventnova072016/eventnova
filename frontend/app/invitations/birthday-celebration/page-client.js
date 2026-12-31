@@ -1,4 +1,5 @@
 'use client';
+import { usePauseOnPageHidden } from '@/lib/use-auto-pause-audio';
 import { useGeneratedInvitation, invitationTarget, invitationDate } from '../use-generated-invitation';
 
 import React, { useState, useEffect, useRef, useMemo, useId } from 'react';
@@ -248,6 +249,7 @@ function useAmbientChime() {
     setIsPlaying(false);
   };
 
+  usePauseOnPageHidden(stopAudio);
   const toggleAudio = () => {
     if (isPlaying) {
       stopAudio();
@@ -1864,10 +1866,29 @@ export default function BirthdayInvitation() {
     if (!personal) return;
     const name = personal.celebrantFullName || personal.celebrant || personal.bride || personal.groom || '';
     const target = invitationTarget(personal, Date.now());
+    const story = personal.story || personal.description || '';
+    const hostName = personal.hostName || personal.host || personal.invitationFrom || '';
     setInviteData(current => ({
       ...current, celebrantFullName: name, celebrantFirstName: name.split(/\s+/)[0],
-      ...(personal.age ? { milestoneNumber: personal.age } : {}),
+      ...(personal.age ? {
+        milestoneNumber: personal.age,
+        milestoneLabel: `Turning ${personal.age}`,
+        monogram: `${(name.split(/\s+/)[0] || 'Z').charAt(0).toUpperCase()} · ${personal.age}`,
+      } : {}),
       eventDateISO: new Date(target).toISOString(), eventDateFormatted: invitationDate(personal.date),
+      ...(personal.date ? {
+        eventDayOfWeek: new Date(`${personal.date}T12:00:00+05:00`).toLocaleDateString('en-US', { weekday: 'long', timeZone: 'Asia/Karachi' }),
+        dateStamp: String(personal.date).split('-').reverse().join(' · ').replace(/^(\d{2}) · (\d{2}) ·/, '$2 · $1 ·'),
+      } : {}),
+      ...(personal.time ? { eventTimeFormatted: personal.time } : {}),
+      ...(personal.venueName || personal.venue ? { venueName: personal.venueName || personal.venue } : {}),
+      ...(personal.venueAddress ? { venueAddress: personal.venueAddress } : {}),
+      ...(personal.venueMapUrl || personal.mapUrl ? { venueMapUrl: personal.venueMapUrl || personal.mapUrl } : {}),
+      ...(story ? { welcomeBody: story } : {}),
+      hosts: [
+        { role: 'The Celebrant', title: name, description: story || current.hosts?.[0]?.description || '', image: current.hosts?.[0]?.image },
+        ...(hostName ? [{ role: 'The Hosts', title: hostName, description: '', image: current.hosts?.[1]?.image }] : []),
+      ],
     }));
   }, [personal]);
 

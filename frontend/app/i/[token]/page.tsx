@@ -1,7 +1,10 @@
+import { cache } from 'react';
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import '@/app/eventnova/eventnova.css';
 import GeneratedTemplateFrame from './generated-template-frame';
 import { templates } from '@/app/template-data';
+import { absoluteUrl } from '@/lib/site-url';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,21 +16,114 @@ type GeneratedInvitation = {
   events?: Array<{ type?: string; date?: string; time?: string; venue?: string; city?: string; map?: string; dress?: string }>;
 };
 
-export default async function CustomerInvitationPage({ params }: { params: Promise<{ token: string }> }) {
-  const { token } = await params;
-  if (!/^[a-f0-9]{64}$/.test(token)) notFound();
+/**
+ * Fetch the published invitation for a token, or null when the token is
+ * malformed, unpublished, unknown, or the API is unavailable. Wrapped in
+ * React cache() so generateMetadata and the page share one request.
+ */
+const fetchInvitation = cache(async (token: string): Promise<GeneratedInvitation | null> => {
+  if (!/^[a-f0-9]{64}$/.test(token)) return null;
   const configuredApiBase = process.env.LARAVEL_API_URL;
-  if (!configuredApiBase && process.env.NODE_ENV === 'production') notFound();
+  if (!configuredApiBase && process.env.NODE_ENV === 'production') return null;
   const apiBase = configuredApiBase || 'http://127.0.0.1:8000/api';
-  let invitation: GeneratedInvitation;
   try {
     const response = await fetch(`${apiBase.replace(/\/$/, '')}/public-invitations/${token}`, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
-    if (!response.ok) notFound();
-    invitation = await response.json();
-  } catch (error) {
-    if (error && typeof error === 'object' && 'digest' in error) throw error;
-    notFound();
+    if (!response.ok) return null;
+    return (await response.json()) as GeneratedInvitation;
+  } catch {
+    return null;
   }
+});
+
+function text(value: unknown): string {
+  return typeof value === 'string' ? value.trim() : '';
+}
+
+function invitationNames(invitation: GeneratedInvitation): string {
+  const details = invitation.details || {};
+  return [text(details.groom), text(details.bride)].filter(Boolean).join(' & ')
+    || text(details.celebrantFullName)
+    || text(details.celebrant)
+    || text(details.eventTitle)
+    || text(details.hostName);
+}
+
+function formatEventDate(value?: string): string {
+  if (!value) return '';
+  const date = new Date(/^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T12:00:00+05:00` : value);
+  return Number.isNaN(date.getTime())
+    ? value
+    : date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'Asia/Karachi' });
+}
+
+function coverImageUrl(invitation: GeneratedInvitation): string | undefined {
+  const slug = invitation.template?.slug || '';
+  const selected = templates.find((template) => template.href === `/invitations/${slug}`) as
+    | { name?: string; image?: unknown; fallback?: unknown }
+    | undefined;
+  const cover = selected?.image ?? selected?.fallback ?? invitation.template?.image_path;
+  const coverSrc = typeof cover === 'string' ? cover : (cover as { src?: string } | null | undefined)?.src;
+  if (!coverSrc || coverSrc.split('?')[0].endsWith('.svg')) return undefined;
+  return absoluteUrl(coverSrc);
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ token: string }> }): Promise<Metadata> {
+  const { token } = await params;
+  const invitation = await fetchInvitation(token);
+  // Private per-customer links should never be indexed, and an unpublished
+  // or invalid token must not leak any invitation details in share previews.
+  const robots = { index: false, follow: false };
+  if (!invitation) {
+    return {
+      title: 'Invitation | EventNova',
+      description: 'A digital invitation by EventNova.',
+      robots,
+      openGraph: { type: 'website', siteName: 'EventNova', title: 'Invitation | EventNova', description: 'A digital invitation by EventNova.' },
+      twitter: { card: 'summary', title: 'Invitation | EventNova', description: 'A digital invitation by EventNova.' },
+    };
+  }
+
+  const details = invitation.details || {};
+  const names = invitationNames(invitation);
+  const occasion = text(invitation.occasion);
+  const title = names ? `${names} — You're invited | EventNova` : `You're invited | EventNova`;
+  const events = invitation.events || [];
+  const mainEvent = events.find((event) => /nik|nikk|nakh|wedding/i.test(event.type || '')) || events[0] || {};
+  const age = text(details.age);
+  const descriptionParts = [
+    occasion ? `You're invited to ${/^[aeiou]/i.test(occasion) ? 'an' : 'a'} ${occasion.toLowerCase()}${names ? ` for ${names}` : ''}${age ? `, turning ${age}` : ''}` : `You're invited${names ? ` — ${names}` : ''}`,
+    formatEventDate(mainEvent.date),
+    [text(mainEvent.venue), text(mainEvent.city)].filter(Boolean).join(', '),
+  ].filter(Boolean);
+  const description = `${descriptionParts.join(' · ')}. Open your invitation to see the details.`;
+  const imageUrl = coverImageUrl(invitation);
+  const images = imageUrl ? [{ url: imageUrl, alt: names ? `Invitation for ${names}` : 'EventNova invitation' }] : undefined;
+
+  return {
+    title,
+    description,
+    robots,
+    openGraph: {
+      type: 'website',
+      siteName: 'EventNova',
+      title,
+      description,
+      url: absoluteUrl(`/i/${token}`),
+      ...(images ? { images } : {}),
+    },
+    twitter: {
+      card: images ? 'summary_large_image' : 'summary',
+      title,
+      description,
+      ...(images ? { images: images.map((image) => image.url) } : {}),
+    },
+  };
+}
+
+export default async function CustomerInvitationPage({ params }: { params: Promise<{ token: string }> }) {
+  const { token } = await params;
+  const invitation = await fetchInvitation(token);
+  if (!invitation) notFound();
 
   const details = invitation.details || {};
   const slug = invitation.template?.slug || '';
