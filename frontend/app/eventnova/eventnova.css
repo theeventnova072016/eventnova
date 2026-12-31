@@ -1664,3 +1664,20 @@
   #eventnova .header-icon-link{transition:none}
   #eventnova .header-icon-link:hover{transform:none}
 }
+
+/* ============================================================
+   Invitations mobile grid: pixel-perfect, no left clipping.
+   Root cause: the featured card's late `grid-column: span 2`
+   rule outranked the mobile reset, creating an implicit second
+   column inside the 1-column mobile grid and pushing cards
+   off the left edge. These final rules win at mobile widths.
+   ============================================================ */
+@media(max-width:600px){
+  #eventnova.nova-invitation-catalog-page{overflow-x:clip}
+  #eventnova.nova-invitation-catalog-page .invitation-catalog-page{overflow-x:clip}
+  #eventnova.nova-invitation-catalog-page .invitation-phone-grid{box-sizing:border-box;width:100%;max-width:430px;margin-inline:auto;padding:8px 16px 0;grid-template-columns:minmax(0,1fr);gap:22px}
+  #eventnova.nova-invitation-catalog-page .invitation-phone-card{box-sizing:border-box;width:100%;min-width:0;max-width:100%;margin-inline:0}
+  #eventnova.nova-invitation-catalog-page .invitation-phone-card.is-editorial-featured{grid-column:1 / -1;width:100%;min-width:0;max-width:100%}
+  #eventnova .invitation-grid:not(.invitation-phone-grid){box-sizing:border-box;width:100%;max-width:100%;padding-inline:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  #eventnova .invitation-grid:not(.invitation-phone-grid) .invitation-phone-card{box-sizing:border-box;width:100%;min-width:0;max-width:100%}
+}
