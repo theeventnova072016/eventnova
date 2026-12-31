@@ -56,12 +56,18 @@ export default function WisteriaEngagement() {
   const [ringState, setRingState] = useState('idle'); // idle | placing | placed
   const ringTimer = useRef(null);
   const [stars] = useState([]);
-  const [playing, setPlaying] = useState(false);
   const [dua, setDua] = useState('');
   const [duaSent, setDuaSent] = useState(false);
   const [rsvpSent, setRsvpSent] = useState(false);
   const audio = useRef(null);
   useAutoPauseAudio(audio);
+  // Music stops (never auto-resumes) when the window loses focus too:
+  // tab switch / app switch / inactive window. No music toggle button.
+  useEffect(() => {
+    const stopMusic = () => { if (audio.current && !audio.current.paused) audio.current.pause(); };
+    window.addEventListener('blur', stopMusic);
+    return () => window.removeEventListener('blur', stopMusic);
+  }, []);
   const enteredRef = useRef(false);
   const holdFrame = useRef(null);
   const holdSource = useRef(null); // { type: 'pointer', id } | { type: 'key' }
@@ -87,7 +93,7 @@ export default function WisteriaEngagement() {
     if (enteredRef.current) return;
     enteredRef.current = true;
     stopHoldFrame();
-    audio.current?.play().then(() => setPlaying(true)).catch(() => {});
+    audio.current?.play().catch(() => {});
     awakeTimer.current = window.setTimeout(() => document.querySelector('#hero')?.classList.add('is-awake'), 250);
     setLeaving(true);
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -136,11 +142,6 @@ export default function WisteriaEngagement() {
     return () => { window.clearInterval(interval); observer.disconnect(); window.clearTimeout(ringTimer.current); };
   }, [personal]);
 
-  const toggleMusic = () => {
-    if (!audio.current) return;
-    if (audio.current.paused) audio.current.play().then(() => setPlaying(true)).catch(() => {});
-    else { audio.current.pause(); setPlaying(false); }
-  };
   const placeRing = () => {
     if (ringState !== 'idle') return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setRingState('placed'); return; }
@@ -156,7 +157,7 @@ export default function WisteriaEngagement() {
   const submitRsvp = (e) => { e.preventDefault(); const data = Object.fromEntries(new FormData(e.currentTarget)); try { localStorage.setItem('wisteria-engagement-rsvp', JSON.stringify(data)); } catch {} setRsvpSent(true); };
 
   return <div className="wisteria-root">
-    <audio ref={audio} src={asset(`${A}/audio/music.mp3`)} loop preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
+    <audio ref={audio} src={asset(`${A}/audio/music.mp3`)} loop preload="none" />
     {!open && !customize && <div id="gate" className={leaving ? 'is-gone' : undefined} aria-hidden={leaving || undefined}><div className="stage" style={{ background: `#302247 url(${asset(`${A}/img/veil.webp`)}) center/cover` }}>
       <img className="poster" src={asset(`${A}/img/veil.webp`)} alt="Moonlit wisteria courtyard" />
       <video suppressHydrationWarning id="openVideo" src={asset(`${A}/video/opener.mp4`)} poster={asset(`${A}/img/veil.webp`)} muted playsInline preload="metadata" />
@@ -174,7 +175,6 @@ export default function WisteriaEngagement() {
       <button type="button" className="skip on" tabIndex={leaving ? -1 : undefined} onClick={() => enter()}>Skip ›</button>
     </div></div>}
     <main className="page" id="app">
-      <button className={`music on ${playing ? 'is-playing' : ''}`} type="button" onClick={toggleMusic} aria-label={playing ? 'Pause music' : 'Play music'} />
       <section id="hero" className="has-bg">
         <div className="bg" /><div className="moonglow" /><div className="mist m1" /><div className="mist m2" />
         <div className="hero-text"><p className="hero-dear">{guest}</p><p className="eyebrow">You are invited to the Baat Pakki of</p><h1 className="hero-names"><span className="ink i1">Zara</span> <span className="amp">&amp;</span> <span className="ink i2">Hamza</span></h1><p className="reflect">Zara &amp; Hamza</p><p className="eyebrow">Saturday · 6 November 2027 · The Courtyard</p></div>
