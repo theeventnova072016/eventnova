@@ -82,6 +82,10 @@ export default function SwanInvitation() {
   useAutoPauseAudio(musicRef, () => setMusicOn(false));
   const coverRef = useRef(null);
   const heroRef = useRef(null);
+  const laneRef = useRef(null);
+  const spinePathRef = useRef(null);
+  const spineProgressRef = useRef(null);
+  const pearlRef = useRef(null);
   const timersRef = useRef([]);
   const finishedRef = useRef(false);
 
@@ -129,6 +133,52 @@ export default function SwanInvitation() {
     if (coverRef.current) coverRef.current.play().catch(() => {});
     return () => { window.clearInterval(clock); observer.disconnect(); };
   }, [personal]);
+
+  // Festivities pearl bead: travels along the wavy spine with scroll,
+  // and the spine progress stroke draws behind it (reference behavior).
+  useEffect(() => {
+    const lane = laneRef.current;
+    const spine = spinePathRef.current;
+    const progressPath = spineProgressRef.current;
+    const pearl = pearlRef.current;
+    if (!lane || !spine || !pearl) return undefined;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const length = spine.getTotalLength();
+    let target = 0;
+    let current = -1;
+    let raf = 0;
+    let running = false;
+    const apply = (progress) => {
+      const point = spine.getPointAtLength(progress * length);
+      pearl.setAttribute('x', String(point.x - 12));
+      pearl.setAttribute('y', String(point.y - 12));
+      if (progressPath) progressPath.style.strokeDashoffset = String(100 * (1 - progress));
+    };
+    const measure = () => {
+      const rect = lane.getBoundingClientRect();
+      const vh = window.innerHeight || 1;
+      const travel = Math.max(rect.height - vh * 0.35, 1);
+      target = Math.min(1, Math.max(0, (vh * 0.82 - rect.top) / travel));
+      if (reduced) { current = target; apply(current); return; }
+      if (!running) { running = true; raf = window.requestAnimationFrame(tick); }
+    };
+    const tick = () => {
+      if (current < 0) current = target;
+      current += (target - current) * 0.14;
+      if (Math.abs(target - current) < 0.0005) current = target;
+      apply(current);
+      if (current !== target) { raf = window.requestAnimationFrame(tick); }
+      else { running = false; }
+    };
+    measure();
+    window.addEventListener('scroll', measure, { passive: true });
+    window.addEventListener('resize', measure);
+    return () => {
+      window.removeEventListener('scroll', measure);
+      window.removeEventListener('resize', measure);
+      if (raf) window.cancelAnimationFrame(raf);
+    };
+  }, []);
 
   const openInvitation = async () => {
     if (opened || falling || finishedRef.current) return;
@@ -182,9 +232,8 @@ export default function SwanInvitation() {
         <img src={asset(swanImage)} alt="" aria-hidden="true" className="pointer-events-none absolute -right-2 -top-4 z-30 w-36 select-none mix-blend-multiply sm:-right-6 sm:w-56" />
         <img src={asset(locationImage)} alt="" aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/2 h-full w-full max-w-3xl -translate-x-1/2 select-none object-cover opacity-70" />
         <div className="relative z-40 mx-auto max-w-2xl rv"><Heading>The Festivities</Heading>
-          <div className="relative mb-16 mt-16 sm:mb-20 sm:mt-20" id="lane">
-            <div className="pointer-events-none absolute inset-y-0 left-1/2 z-50 w-fit -translate-x-1/2" aria-hidden="true"><svg viewBox="-8 0 64 1280" fill="none" className="h-full w-auto select-none overflow-visible"><g><image href={asset(pearlImage)} x="12" y="0" width="24" height="24" /></g></svg></div>
-            <div className="pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2"><div className="relative h-full w-fit"><svg viewBox="0 0 48 1280" fill="none" aria-hidden="true" className="h-full w-auto select-none"><defs><linearGradient id="swan-spine-grad" x1="0" y1="0" x2="0" y2="1280" gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#33517A" stopOpacity="0" /><stop offset=".03125" stopColor="#33517A" stopOpacity=".42" /><stop offset=".96875" stopColor="#33517A" stopOpacity=".42" /><stop offset="1" stopColor="#33517A" stopOpacity="0" /></linearGradient></defs><path d="M 24 0 C 44 60 44 100 24 160 C 4 220 4 260 24 320 C 44 380 44 420 24 480 C 4 540 4 580 24 640 C 44 700 44 740 24 800 C 4 860 4 900 24 960 C 44 1020 44 1060 24 1120 C 4 1180 4 1220 24 1280" stroke="url(#swan-spine-grad)" strokeWidth="1.3" strokeLinecap="round" /></svg></div></div>
+          <div className="relative mb-16 mt-16 sm:mb-20 sm:mt-20" id="lane" ref={laneRef}>
+            <div className="pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2"><div className="relative h-full w-fit"><svg viewBox="0 0 48 1280" fill="none" aria-hidden="true" className="h-full w-auto select-none overflow-visible"><defs><linearGradient id="swan-spine-grad" x1="0" y1="0" x2="0" y2="1280" gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#33517A" stopOpacity="0" /><stop offset=".03125" stopColor="#33517A" stopOpacity=".42" /><stop offset=".96875" stopColor="#33517A" stopOpacity=".42" /><stop offset="1" stopColor="#33517A" stopOpacity="0" /></linearGradient></defs><path ref={spinePathRef} d="M 24 0 C 44 60 44 100 24 160 C 4 220 4 260 24 320 C 44 380 44 420 24 480 C 4 540 4 580 24 640 C 44 700 44 740 24 800 C 4 860 4 900 24 960 C 44 1020 44 1060 24 1120 C 4 1180 4 1220 24 1280" stroke="url(#swan-spine-grad)" strokeWidth="1.3" strokeLinecap="round" /><path ref={spineProgressRef} d="M 24 0 C 44 60 44 100 24 160 C 4 220 4 260 24 320 C 44 380 44 420 24 480 C 4 540 4 580 24 640 C 44 700 44 740 24 800 C 4 860 4 900 24 960 C 44 1020 44 1060 24 1120 C 4 1180 4 1220 24 1280" pathLength="100" stroke="#33517A" strokeOpacity="0.85" strokeWidth="2" strokeLinecap="round" strokeDasharray="100" strokeDashoffset="100" /><image ref={pearlRef} href={asset(pearlImage)} x="12" y="-12" width="24" height="24" /></svg></div></div>
             {events.map((event, index) => <div className="relative grid h-52 grid-cols-[1fr_auto_1fr] items-center gap-1 sm:h-60 sm:gap-3" key={event.name}>
               {index % 2 === 0 ? <div className="flex justify-center"><img src={asset(event.image)} alt="" aria-hidden="true" className="w-full max-w-[8rem] select-none sm:max-w-[13rem]" /></div> : <div className="text-center"><p className="text-sm tracking-[0.18em] sm:text-lg sm:tracking-[0.22em]" style={{ color: '#33517A' }}>{event.time}</p><img src={asset(ornamentImage)} alt="" aria-hidden="true" className="mx-auto my-1.5 w-16 select-none opacity-80 sm:my-2 sm:w-20" /><h3 className="font-free-serif text-xs uppercase leading-tight tracking-[0.32em] sm:text-2xl" style={{ color: '#33517A' }}>{event.name}</h3><div className="mt-2 sm:mt-3"><p className="text-[0.8rem] uppercase leading-[1.7] tracking-[0.14em] sm:text-xs sm:tracking-[0.18em]" style={{ color: 'rgba(51, 81, 122, 0.72)' }}>{event.venue}</p></div><p className="mt-1 text-[0.55rem] uppercase tracking-[0.12em] sm:text-[0.65rem]" style={{ color: 'rgba(51, 81, 122, 0.45)' }}>{event.date}</p><a href={event.map} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[0.55rem] uppercase tracking-[0.16em] transition-colors hover:bg-white/60 sm:mt-5 sm:px-5 sm:py-2 sm:text-[0.62rem] sm:tracking-[0.2em]" style={{ borderColor: 'rgba(122, 152, 186, 0.38)', color: '#33517A' }}>View on map</a></div>}
               <div className="w-9 sm:w-12" aria-hidden="true" />

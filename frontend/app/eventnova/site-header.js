@@ -78,6 +78,8 @@ export default function SiteHeader({
   includePersonalizeInMenu = false,
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
+  const accountRef = useRef(null);
   // Track the drawer breakpoint so the closed drawer can be made inert
   // on mobile without ever hiding the desktop nav from assistive tech.
   const isDrawerLayout = useSyncExternalStore(
@@ -127,6 +129,7 @@ export default function SiteHeader({
     } finally {
       setCustomer(null);
       setLoggingOut(false);
+      setAccountOpen(false);
       closeMenu();
       router.refresh();
     }
@@ -150,6 +153,7 @@ export default function SiteHeader({
   if (previousPathname !== pathname) {
     setPreviousPathname(pathname);
     setMenuOpen(false);
+    setAccountOpen(false);
   }
 
   // Body scroll lock, Escape to close, and focus management for the drawer.
@@ -172,6 +176,23 @@ export default function SiteHeader({
       document.removeEventListener('keydown', onKeyDown);
     };
   }, [menuOpen]);
+
+  // Account dropdown: click-outside and Escape close it.
+  useEffect(() => {
+    if (!accountOpen) return undefined;
+    const onPointerDown = (event) => {
+      if (accountRef.current && !accountRef.current.contains(event.target)) setAccountOpen(false);
+    };
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setAccountOpen(false);
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [accountOpen]);
 
   const requestAction = (className) =>
     actionHref ? (
@@ -267,80 +288,68 @@ export default function SiteHeader({
       </nav>
 
       <div className="header-actions">
-        {customer ? (
-          <>
-            <Link
-              className="header-icon-link header-account-icon is-account"
-              href={PERSONALIZE_HREF}
-              aria-label={`Your account, ${customer.name || customerFirstName} — go to personalize`}
-              title={customer.name || customer.email || customerFirstName}
-              onClick={closeMenu}
-            >
-              <LoginIcon />
-            </Link>
-            <button
-              type="button"
-              className="header-icon-link header-logout"
-              aria-label={loggingOut ? 'Logging out…' : 'Logout'}
-              title={loggingOut ? 'Logging out…' : 'Logout'}
-              onClick={handleLogout}
-              disabled={loggingOut}
-            >
-              <LogoutIcon />
-            </button>
-          </>
-        ) : (
-          <>
-            <Link className="header-icon-link" href={LOGIN_HREF} aria-label="Login" title="Login">
-              <LoginIcon />
-            </Link>
-            <Link className="header-icon-link" href={REGISTER_HREF} aria-label="Register" title="Register">
-              <RegisterIcon />
-            </Link>
-          </>
-        )}
+        <div
+          className="header-account-menu"
+          ref={accountRef}
+          onMouseEnter={() => setAccountOpen(true)}
+          onMouseLeave={() => setAccountOpen(false)}
+        >
+          <button
+            type="button"
+            className={`header-icon-link header-account-toggle${customer ? ' is-account' : ''}`}
+            aria-haspopup="menu"
+            aria-expanded={accountOpen}
+            aria-label={customer ? `Account menu for ${customer.name || customerFirstName}` : 'Account menu — login or register'}
+            title={customer ? (customer.name || customer.email || customerFirstName) : 'Login / Register'}
+            onClick={() => setAccountOpen((open) => !open)}
+          >
+            <LoginIcon />
+          </button>
+          {accountOpen && (
+            <div className="header-account-dropdown" role="menu" aria-label="Account">
+              {customer ? (
+                <>
+                  <div className="header-account-summary">
+                    <span className="header-account-name">{customer.name || 'Your account'}</span>
+                    {customer.email && <span className="header-account-email">{customer.email}</span>}
+                  </div>
+                  <Link className="header-account-item" role="menuitem" href={PERSONALIZE_HREF} onClick={() => { setAccountOpen(false); closeMenu(); }}>
+                    <PersonalizeIcon /> Personalize
+                  </Link>
+                  <button
+                    type="button"
+                    className="header-account-item header-account-logout"
+                    role="menuitem"
+                    onClick={handleLogout}
+                    disabled={loggingOut}
+                  >
+                    <LogoutIcon /> {loggingOut ? 'Logging out…' : 'Logout'}
+                  </button>
+                </>
+              ) : (
+                <>
+                  <Link className="header-account-item" role="menuitem" href={LOGIN_HREF} onClick={() => setAccountOpen(false)}>
+                    <LoginIcon /> Login
+                  </Link>
+                  <Link className="header-account-item" role="menuitem" href={REGISTER_HREF} onClick={() => setAccountOpen(false)}>
+                    <RegisterIcon /> Register
+                  </Link>
+                </>
+              )}
+            </div>
+          )}
+        </div>
         {requestAction('button button-small button-secondary header-request')}
         <Link
-          className="header-icon-link header-personalize-icon"
+          className="button button-small button-secondary header-personalize"
           href={PERSONALIZE_HREF}
-          aria-label="Personalize"
-          title="Personalize"
           onClick={closeMenu}
         >
-          <PersonalizeIcon />
+          Personalize <span aria-hidden="true">↗</span>
         </Link>
       </div>
 
       <div className="mobile-header-actions">
-        <Link
-          className={`mobile-icon-link mobile-login-link${customer ? ' is-account' : ''}`}
-          href={customer ? PERSONALIZE_HREF : LOGIN_HREF}
-          aria-label={customer ? `Your account, ${customer.name || customerFirstName} — go to personalize` : 'Login'}
-          title={customer ? (customer.name || customer.email || customerFirstName) : 'Login'}
-          onClick={closeMenu}
-        >
-          <LoginIcon />
-        </Link>
-        {!customer && (
-          <Link
-            className="mobile-icon-link"
-            href={REGISTER_HREF}
-            aria-label="Register"
-            title="Register"
-            onClick={closeMenu}
-          >
-            <RegisterIcon />
-          </Link>
-        )}
-        <Link
-          className="mobile-icon-link mobile-personalize-link"
-          href={PERSONALIZE_HREF}
-          aria-label="Personalize"
-          title="Personalize"
-          onClick={closeMenu}
-        >
-          <PersonalizeIcon />
-        </Link>
         <button
           ref={toggleRef}
           className={`menu-toggle${menuOpen ? ' is-open' : ''}`}
