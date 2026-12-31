@@ -88,7 +88,7 @@ function PhoneField({ label, required, optional, id, value, countryCode, onCount
       <span><label htmlFor={id}>{label}{required && <> <i>*</i></>}{optional && <> <small>(OPTIONAL)</small></>}</label></span>
       <div className="order-phone-group">
         <select className="order-phone-code" aria-label={`Country code for ${label.toLowerCase()}`} value={countryCode} onChange={(event) => onCountryCodeChange(event.target.value)}>
-          {COUNTRY_CODES.map(([code, short, country]) => <option key={`${code}-${short}`} value={code} title={country}>{code} {short}</option>)}
+          {COUNTRY_CODES.map(([code, short]) => <option key={`${code}-${short}`} value={code}>{code}</option>)}
         </select>
         <input id={id} type="tel" inputMode="numeric" pattern="[0-9]*" autoComplete="tel-national" value={value} placeholder={placeholder}
           onChange={(event) => onChange(digitsOnly(event.target.value))} onBlur={onBlur}

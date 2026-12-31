@@ -712,7 +712,7 @@
 
 /* Four-column editorial footer adapted to EventNova identity. */
 #eventnova .digital-footer{display:block;margin:0;padding:56px max(calc((100vw - 1110px)/2),6vw) 18px;color:#594f43;background:#f3eee5}
-#eventnova .digital-footer-main{display:grid;grid-template-columns:1.7fr .8fr .8fr 1fr;gap:clamp(25px,5vw,72px);padding-bottom:38px}
+#eventnova .digital-footer-main{display:grid;grid-template-columns:1.7fr .8fr .8fr;gap:clamp(25px,5vw,72px);padding-bottom:38px}
 #eventnova .digital-footer-brand .brand{color:#172641}
 #eventnova .digital-footer-brand p{max-width:280px;margin:16px 0 0;color:#837969;font-family:Georgia,serif;font-size:11px;line-height:1.8}
 #eventnova .digital-footer-column{display:grid;align-content:start;justify-items:start;gap:12px}
@@ -1468,9 +1468,8 @@
 #eventnova .nova-recaptcha{max-width:100%;margin:16px 0;overflow-x:auto}
 
 /* ============================================================
-   Phase 1 frontend UI: shared header + mobile drawer, even
-   invitation grid, hero contrast, floating actions, Reach me,
-   and scoped dark mode (#eventnova[data-theme="dark"] only).
+   Phase 1 frontend UI: shared header + mobile drawer,
+   hero contrast, Reach me,
    ============================================================ */
 
 /* --- Header (desktop) --- */
@@ -1478,7 +1477,7 @@
 #eventnova .site-header .brand{flex:0 1 auto;min-width:0;margin-right:0}
 #eventnova .site-header .main-nav{margin-inline:auto;gap:clamp(16px,1.7vw,30px)}
 #eventnova .site-header .main-nav-link{white-space:nowrap}
-#eventnova .drawer-head,#eventnova .drawer-auth,#eventnova .drawer-theme,#eventnova .drawer-actions{display:none}
+#eventnova .drawer-head,#eventnova .drawer-auth,#eventnova .drawer-actions{display:none}
 #eventnova .menu-backdrop{display:none}
 #eventnova .mobile-header-actions{display:none}
 #eventnova .header-actions{gap:10px;flex:0 0 auto}
@@ -1488,12 +1487,8 @@
 #eventnova .button-secondary{background:#fff;color:var(--midnight);border:1px solid #c9d6ee;box-shadow:none}
 #eventnova .button-secondary:hover{background:var(--ice);color:var(--nova)}
 #eventnova .header-request,#eventnova .header-personalize{white-space:nowrap}
-#eventnova .theme-toggle{display:grid;width:44px;height:44px;flex:0 0 44px;place-items:center;border:1px solid var(--line);border-radius:999px;color:var(--midnight);background:#fff;transition:background .2s,color .2s,border-color .2s}
-#eventnova .theme-toggle:hover{color:var(--nova);border-color:#b9ccff;background:var(--ice)}
-#eventnova .theme-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#eventnova .theme-toggle-label{display:none}
 #eventnova .mobile-login-link svg,#eventnova .drawer-close svg,#eventnova .drawer-auth-link svg,#eventnova .back-to-top svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#eventnova .theme-toggle:focus-visible,#eventnova .mobile-login-link:focus-visible,#eventnova .menu-toggle:focus-visible,#eventnova .drawer-close:focus-visible,#eventnova .back-to-top:focus-visible,#eventnova .header-auth-link:focus-visible,#eventnova .reach-me-option:focus-visible{outline:3px solid #82aaff;outline-offset:2px}
+#eventnova .mobile-login-link:focus-visible,#eventnova .menu-toggle:focus-visible,#eventnova .drawer-close:focus-visible,#eventnova .back-to-top:focus-visible,#eventnova .header-auth-link:focus-visible,#eventnova .reach-me-option:focus-visible{outline:3px solid #82aaff;outline-offset:2px}
 
 /* --- Header + slide-in drawer (tablet/mobile) --- */
 @media(max-width:1180px){
@@ -1507,9 +1502,11 @@
   #eventnova .site-header .menu-toggle{display:inline-flex;width:44px;height:44px;flex:0 0 44px;align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:10px;border:1px solid var(--line);border-radius:12px;color:var(--midnight);background:#f7f9ff}
   #eventnova .menu-backdrop{display:block;position:fixed;inset:0;z-index:65;border:0;padding:0;background:rgba(10,20,40,.48);opacity:0;visibility:hidden;transition:opacity .32s ease,visibility 0s linear .32s;cursor:pointer}
   #eventnova .menu-backdrop.is-open{opacity:1;visibility:visible;transition:opacity .32s ease}
-  #eventnova .site-header .main-nav{position:fixed;top:0;right:0;bottom:0;left:auto;z-index:70;display:flex;width:min(360px,88vw);height:100dvh;margin:0;padding:18px 20px calc(20px + env(safe-area-inset-bottom));flex-direction:column;align-items:stretch;gap:4px;overflow-y:auto;overscroll-behavior:contain;border:0;border-radius:0;background:#fff;box-shadow:-24px 0 60px rgba(16,32,64,.28);transform:translateX(105%);visibility:hidden;transition:transform .38s cubic-bezier(.2,.8,.2,1),visibility 0s linear .38s}
+  #eventnova .site-header .main-nav{position:fixed;top:0;right:0;bottom:0;left:auto;z-index:70;display:flex;width:min(380px,100vw);height:100dvh;max-height:100dvh;margin:0;padding:18px 20px calc(20px + env(safe-area-inset-bottom));flex-direction:column;align-items:stretch;justify-content:flex-start;gap:6px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;border:0;border-radius:0;background:#fff;box-shadow:-24px 0 60px rgba(16,32,64,.28);backdrop-filter:none;transform:translateX(105%);visibility:hidden;transition:transform .38s cubic-bezier(.2,.8,.2,1),visibility 0s linear .38s}
+  #eventnova .site-header .main-nav>*{flex:0 0 auto}
+  #eventnova .site-header .main-nav a{height:auto}
   #eventnova .site-header .main-nav.open{transform:translateX(0);visibility:visible;transition:transform .38s cubic-bezier(.2,.8,.2,1)}
-  #eventnova .drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  #eventnova .drawer-head{display:flex;min-height:44px;align-items:center;justify-content:space-between;margin-bottom:12px}
   #eventnova .drawer-title{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--slate)}
   #eventnova .drawer-close{display:grid;width:44px;height:44px;place-items:center;border:1px solid var(--line);border-radius:12px;color:var(--midnight);background:#f7f9ff}
   #eventnova .drawer-close svg{width:20px;height:20px}
@@ -1520,16 +1517,10 @@
   #eventnova .drawer-auth{display:flex;gap:10px;margin-top:16px}
   #eventnova .drawer-auth-link{display:inline-flex;flex:1;min-height:48px;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:12px;color:var(--midnight);background:#fff;font-size:13px;font-weight:700}
   #eventnova .drawer-auth-link svg{width:18px;height:18px}
-  #eventnova .drawer-theme{display:block;margin-top:10px}
-  #eventnova .theme-toggle-drawer{display:flex;width:100%;height:48px;flex:none;align-items:center;justify-content:center;gap:10px;border-radius:12px;font-size:13px;font-weight:700}
-  #eventnova .theme-toggle-drawer .theme-toggle-label{display:inline}
-  #eventnova .drawer-actions{display:grid;gap:10px;margin-top:auto;padding-top:20px}
+  #eventnova .drawer-actions{display:grid;gap:10px;margin-top:auto;padding-top:24px}
   #eventnova .drawer-request,#eventnova .drawer-personalize{width:100%;justify-content:center;border-radius:12px;font-size:13px}
   #eventnova .drawer-request{min-height:52px}
   #eventnova .drawer-personalize{min-height:56px;background:var(--nova);color:#fff;box-shadow:0 12px 26px rgba(20,84,245,.35)}
-  /* Staggered item entrance */
-  #eventnova .site-header .main-nav .main-nav-link,#eventnova .drawer-auth,#eventnova .drawer-theme,#eventnova .drawer-actions{opacity:0;transform:translateX(18px);transition:opacity .3s ease,transform .3s ease}
-  #eventnova .site-header .main-nav.open .main-nav-link,#eventnova .site-header .main-nav.open .drawer-auth,#eventnova .site-header .main-nav.open .drawer-theme,#eventnova .site-header .main-nav.open .drawer-actions{opacity:1;transform:translateX(0);transition-delay:calc(70ms + var(--drawer-index,0)*45ms)}
 }
 @media(max-width:380px){
   #eventnova .site-header{padding-inline:12px;gap:8px}
@@ -1543,22 +1534,22 @@
 #eventnova .floating-ticket strong{color:#142139}
 #eventnova .art-caption small{color:#e6edfb}
 
-/* --- Invitation catalog: even grid, no double-width first card --- */
-#eventnova .invitation-phone-card.is-editorial-featured{grid-column:auto}
+/* --- Invitation catalog: previous layout restored (editorial
+   featured first card spanning two columns on desktop/tablet,
+   single column on mobile as before). Only anti-overlap guards
+   were kept: minmax(0,...) tracks and min-width:0 cards so
+   nothing can collide or overflow at 360/390px. --- */
 #eventnova .invitation-grid .invitation-phone-card,#eventnova .invitation-grid .event-card{min-width:0;max-width:100%}
 #eventnova .invitation-grid img{max-width:100%}
-#eventnova .invitation-catalog .occasion-filters{flex-wrap:wrap}
-#eventnova .invitation-catalog .occasion-filter{min-height:44px}
 #eventnova .invitation-template-card .invitation-order-link{display:inline-flex;min-height:44px;align-items:center;gap:8px;margin-top:14px;padding:0 18px;border-radius:999px;color:#fff;background:var(--nova);font-size:11px;font-weight:800}
 @media(max-width:640px){
-  #eventnova .invitation-catalog{padding-inline:16px;overflow-x:hidden}
-  #eventnova .invitation-grid,#eventnova.nova-invitation-catalog-page .invitation-phone-grid{grid-template-columns:minmax(0,1fr);gap:22px;width:100%;max-width:430px;margin-inline:auto;padding-inline:0}
-  #eventnova .invitation-phone-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  #eventnova .invitation-phone-actions a{min-width:0;min-height:44px;padding-inline:10px;text-align:center;overflow-wrap:anywhere}
-  #eventnova .invitation-phone-details{padding-inline:14px}
+  /* Home catalog keeps its previous two-column mobile grid;
+     minmax(0,1fr) only stops min-content blowout/overlap. */
+  #eventnova .invitation-grid:not(.invitation-phone-grid){grid-template-columns:repeat(2,minmax(0,1fr))}
+  #eventnova.nova-invitation-catalog-page .invitation-phone-grid{grid-template-columns:minmax(0,1fr);width:100%;max-width:430px;margin-inline:auto}
+  #eventnova.nova-invitation-catalog-page .invitation-phone-card{overflow:hidden}
+  #eventnova .invitation-phone-actions a{min-width:0;overflow-wrap:anywhere}
   #eventnova .invitation-template-card .event-meta{flex-wrap:wrap;gap:6px 10px}
-  #eventnova .invitation-template-card .invitation-order-link{width:100%;justify-content:center}
-  #eventnova .invitation-collection-intro{padding-inline:18px}
 }
 
 /* --- WhatsApp pill + back-to-top (stacked, safe-area aware) --- */
@@ -1583,71 +1574,14 @@
 #eventnova .reach-me-option:hover{transform:translateY(-2px)}
 #eventnova .reach-me-whatsapp{border-color:transparent;color:#fff;background:linear-gradient(135deg,#25d366,#0da653)}
 #eventnova .reach-me-message{border-color:transparent;color:#fff;background:var(--nova)}
-#eventnova .reach-me-column .reach-me-column-intro{margin:0;color:inherit;font-size:11px}
-#eventnova .reach-me-column .reach-me-option{min-height:40px;padding:0 14px;font-size:11px;white-space:normal;overflow-wrap:anywhere;text-align:left}
 @media(max-width:700px){
   #eventnova .reach-me-strip{flex-direction:column;align-items:stretch;padding:48px 20px}
   #eventnova .reach-me-options{display:grid;grid-template-columns:minmax(0,1fr)}
   #eventnova .reach-me-strip .reach-me-option{width:100%}
 }
 
-/* --- Dark mode, scoped to #eventnova marketing pages --- */
-#eventnova[data-theme="dark"]{background:#0d1626;color:#eef3ff}
-#eventnova[data-theme="dark"] .site-header{background:#101c31f7;border-bottom-color:#24365a;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-#eventnova[data-theme="dark"] .brand-logo,#eventnova[data-theme="dark"] .footer-logo{background:#fff;border-radius:8px;padding:3px 8px}
-#eventnova[data-theme="dark"] .main-nav a{color:#b9c7de}
-#eventnova[data-theme="dark"] .main-nav a:hover,#eventnova[data-theme="dark"] .main-nav a.active{color:#fff}
-#eventnova[data-theme="dark"] .header-auth-link{color:#eef3ff}
-#eventnova[data-theme="dark"] .theme-toggle,#eventnova[data-theme="dark"] .mobile-login-link,#eventnova[data-theme="dark"] .menu-toggle,#eventnova[data-theme="dark"] .drawer-close{background:#1b2a47;border-color:#33456b;color:#eef3ff}
-#eventnova[data-theme="dark"] .theme-toggle:hover{background:#24365a;color:#fff}
-#eventnova[data-theme="dark"] .button-secondary{background:#1b2a47;color:#eef3ff;border-color:#3a4f7a}
-#eventnova[data-theme="dark"] .button-secondary:hover{background:#24365a;color:#fff}
-@media(max-width:1180px){
-  #eventnova[data-theme="dark"] .site-header .main-nav{background:#101c31;box-shadow:-24px 0 60px rgba(0,0,0,.55)}
-  #eventnova[data-theme="dark"] .site-header .main-nav .main-nav-link{color:#eef3ff}
-  #eventnova[data-theme="dark"] .site-header .main-nav .main-nav-link:hover,#eventnova[data-theme="dark"] .site-header .main-nav .main-nav-link.active{background:#1c2c4c;color:#fff}
-  #eventnova[data-theme="dark"] .drawer-auth-link{background:#1b2a47;border-color:#33456b;color:#eef3ff}
-  #eventnova[data-theme="dark"] .drawer-title{color:#93a6c4}
-}
-#eventnova[data-theme="dark"].nova-info-page,#eventnova[data-theme="dark"].nova-invitation-catalog-page{background:#0d1626;color:#eef3ff}
-#eventnova[data-theme="dark"] .events-section,#eventnova[data-theme="dark"] .invitation-catalog,#eventnova[data-theme="dark"] .invitation-catalog-page,#eventnova[data-theme="dark"] .newsletter{background:linear-gradient(180deg,#0d1626,#101c31)}
-#eventnova[data-theme="dark"] .invitation-collection-intro{background:radial-gradient(ellipse at 50% 0%,#16263f 0%,#0d1626 70%)}
-#eventnova[data-theme="dark"] .section-heading h2,#eventnova[data-theme="dark"] .newsletter h2,#eventnova[data-theme="dark"] .invitation-collection-intro h1,#eventnova[data-theme="dark"] .nova-info-hero h1,#eventnova[data-theme="dark"] .nova-info-details-heading h2,#eventnova[data-theme="dark"] .reach-me-strip h2{color:#f2f6ff}
-#eventnova[data-theme="dark"] .newsletter p,#eventnova[data-theme="dark"] .invitation-collection-intro p,#eventnova[data-theme="dark"] .nova-info-hero .nova-info-intro,#eventnova[data-theme="dark"] .reach-me-strip p{color:#b9c7de}
-#eventnova[data-theme="dark"] .event-card,#eventnova[data-theme="dark"] .invitation-phone-card,#eventnova[data-theme="dark"].nova-invitation-catalog-page .invitation-phone-card{background:#13223c;border-color:#263a5e;color:#eef3ff;box-shadow:0 12px 35px rgba(0,0,0,.35)}
-#eventnova[data-theme="dark"] .event-info h3,#eventnova[data-theme="dark"] .event-info h3 a,#eventnova[data-theme="dark"] .invitation-phone-details h2,#eventnova[data-theme="dark"] .invitation-phone-details h2 a{color:#f2f6ff}
-#eventnova[data-theme="dark"] .event-meta,#eventnova[data-theme="dark"] .invitation-phone-details>p{color:#b9c7de}
-#eventnova[data-theme="dark"] .occasion-filter{background:#16263f;border-color:#2c4066;color:#c7d4ea}
-#eventnova[data-theme="dark"] .occasion-filter:hover,#eventnova[data-theme="dark"] .occasion-filter.is-active{background:var(--nova);border-color:var(--nova);color:#fff}
-#eventnova[data-theme="dark"] .search{background:#13223c;border-color:#2c4066}
-#eventnova[data-theme="dark"] .search input{color:#f2f6ff}
-#eventnova[data-theme="dark"] .search input::placeholder{color:#93a6c4}
-#eventnova[data-theme="dark"] .newsletter-form input{background:#13223c;border-color:#2c4066;color:#f2f6ff}
-#eventnova[data-theme="dark"] .nova-info-hero{background:linear-gradient(125deg,#13223c,#101c31 60%,#16263f);border-color:#263a5e}
-#eventnova[data-theme="dark"] .nova-info-sections article{background:#13223c;border-color:#263a5e;color:#eef3ff}
-#eventnova[data-theme="dark"] .nova-info-sections h2{color:#f2f6ff}
-#eventnova[data-theme="dark"] .nova-info-sections p{color:#b9c7de}
-#eventnova[data-theme="dark"] .nova-info-sections a{color:#8db0ff}
-#eventnova[data-theme="dark"] .nova-pricing-card,#eventnova[data-theme="dark"] .personalize-card{background:#13223c;border-color:#263a5e;color:#eef3ff}
-#eventnova[data-theme="dark"] .personalize-card h2,#eventnova[data-theme="dark"].personalize-page .personalize-heading h1{color:#f2f6ff}
-#eventnova[data-theme="dark"] .personalize-card p,#eventnova[data-theme="dark"].personalize-page .personalize-heading p{color:#b9c7de}
-#eventnova[data-theme="dark"] .invitation-modal-card{background:#13223c;color:#eef3ff;border-color:#263a5e}
-#eventnova[data-theme="dark"] .invitation-modal-intro{color:#b9c7de}
-#eventnova[data-theme="dark"] .request-form-grid label{color:#c7d4ea}
-#eventnova[data-theme="dark"] .request-form-grid input,#eventnova[data-theme="dark"] .request-form-grid select,#eventnova[data-theme="dark"] .request-form-grid textarea{background:#0f1d33;border-color:#2c4066;color:#f2f6ff}
-#eventnova[data-theme="dark"] .reach-me-strip{background:linear-gradient(180deg,#101c31,#0d1626)}
-#eventnova[data-theme="dark"] .reach-me-email{background:#1b2a47;border-color:#33456b;color:#eef3ff}
-#eventnova[data-theme="dark"] .digital-footer,#eventnova[data-theme="dark"] .footer{background:#0a1424;color:#c7d4ea}
-#eventnova[data-theme="dark"] .digital-footer-brand p{color:#a9b8d0}
-#eventnova[data-theme="dark"] .digital-footer-column>span{color:#8db0ff}
-#eventnova[data-theme="dark"] .digital-footer-column a{color:#dbe6f7}
-#eventnova[data-theme="dark"] .digital-footer-column a:hover{color:#fff}
-#eventnova[data-theme="dark"] .footer-links a,#eventnova[data-theme="dark"] .copyright,#eventnova[data-theme="dark"] .footer-tagline{color:#a9b8d0}
-#eventnova[data-theme="dark"] .back-to-top{background:#1b2a47;border-color:#33456b;color:#eef3ff}
-
 @media(prefers-reduced-motion:reduce){
   #eventnova .site-header .main-nav,#eventnova .menu-backdrop,#eventnova .back-to-top,#eventnova .whatsapp-float,#eventnova .reach-me-option{transition:none!important}
-  #eventnova .site-header .main-nav .main-nav-link,#eventnova .drawer-auth,#eventnova .drawer-theme,#eventnova .drawer-actions{transition:none!important;transition-delay:0ms!important;opacity:1;transform:none}
 }
 @media(min-width:1181px) and (max-width:1400px){
   #eventnova .site-header{gap:16px;padding-inline:4vw}
@@ -1658,9 +1592,6 @@
   #eventnova .header-request,#eventnova .header-personalize{padding-inline:12px}
 }
 #eventnova #contact-form{scroll-margin-top:90px}
-@media(max-width:640px){
-  #eventnova .invitation-catalog .section-heading{flex-direction:column;align-items:flex-start;gap:8px}
-}
 
 /* ============================================================
    Phase 3 customer auth: header account state + customize
@@ -1682,13 +1613,7 @@
 /* Customize gate: Register (primary) / Login / Back to templates */
 #eventnova .customizer-auth-alert-actions a:nth-child(2){color:#1454f5;background:#fff;border:1px solid #b9ccff}
 #eventnova .customizer-auth-alert-actions a:focus-visible{outline:3px solid #82aaff;outline-offset:2px}
-#eventnova[data-theme="dark"] .header-account{color:#eef3ff}
-#eventnova[data-theme="dark"] .mobile-login-link.is-account{background:#1b2a47;border-color:#3a4f7a;color:#8db0ff}
-#eventnova[data-theme="dark"] .mobile-login-link.is-account:after{box-shadow:0 0 0 2px #101c31}
 @media(max-width:1180px){
-  #eventnova[data-theme="dark"] .drawer-account{background:#1c2c4c;border-color:#33456b}
-  #eventnova[data-theme="dark"] .drawer-account-name{color:#eef3ff}
-  #eventnova[data-theme="dark"] .drawer-account-email{color:#93a6c4}
 }
 
 /* Contact form inline field errors (Phase 5 enquiries). The contact panel
@@ -1698,4 +1623,3 @@
 #eventnova .nova-contact-form-grid input[aria-invalid="true"],#eventnova .nova-contact-form-grid textarea[aria-invalid="true"]{border-color:#d92d20;box-shadow:0 0 0 3px #d92d201f}
 #eventnova .nova-info-details-contact .nova-contact-field-error{color:#ffc9c2}
 #eventnova .nova-info-details-contact .nova-contact-form-grid input[aria-invalid="true"],#eventnova .nova-info-details-contact .nova-contact-form-grid textarea[aria-invalid="true"]{border-color:#ff8a7a;box-shadow:0 0 0 3px #ff8a7a33}
-#eventnova[data-theme="dark"] .nova-contact-field-error{color:#ffc9c2}

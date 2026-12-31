@@ -4,7 +4,6 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import RequestInvitationLink from './request-invitation-link';
-import ThemeToggle from './theme-toggle';
 import { useSiteSettings } from './use-site-settings';
 import {
   INVITATION_MENU_LABEL,
@@ -229,11 +228,7 @@ export default function SiteHeader({
           )}
         </div>
 
-        <div className="drawer-theme" style={{ '--drawer-index': navLinks.length + 1 }}>
-          <ThemeToggle className="theme-toggle-drawer" />
-        </div>
-
-        <div className="drawer-actions" style={{ '--drawer-index': navLinks.length + 2 }}>
+        <div className="drawer-actions" style={{ '--drawer-index': navLinks.length + 1 }}>
           {requestAction('button button-secondary drawer-request')}
           {personalizeInMenu && (
             <Link className="button button-primary drawer-personalize" href={PERSONALIZE_HREF} onClick={closeMenu}>
@@ -244,7 +239,6 @@ export default function SiteHeader({
       </nav>
 
       <div className="header-actions">
-        <ThemeToggle />
         {customer ? (
           <>
             <span className="header-account" title={customer.email || undefined}>

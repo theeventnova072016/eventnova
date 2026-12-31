@@ -46,20 +46,3 @@
   #eventnova .auth-card{border-radius:18px}
 }
 
-/* Dark mode, scoped to #eventnova[data-theme="dark"] like the rest. */
-#eventnova[data-theme="dark"] .auth-main{background:radial-gradient(ellipse at 50% 0%,#16263f 0%,transparent 55%)}
-#eventnova[data-theme="dark"] .auth-card{background:#13223c;border-color:#263a5e;box-shadow:0 22px 55px rgba(0,0,0,.45)}
-#eventnova[data-theme="dark"] .auth-card h1{color:#f2f6ff}
-#eventnova[data-theme="dark"] .auth-intro,#eventnova[data-theme="dark"] .auth-switch{color:#b9c7de}
-#eventnova[data-theme="dark"] .auth-tabs{background:#0f1d33;border-color:#2c4066}
-#eventnova[data-theme="dark"] .auth-tabs button{color:#b9c7de}
-#eventnova[data-theme="dark"] .auth-tabs button.is-active{color:#fff;background:#1454f5}
-#eventnova[data-theme="dark"] .auth-field label{color:#c7d4ea}
-#eventnova[data-theme="dark"] .auth-field input{background:#0f1d33;border-color:#2c4066;color:#f2f6ff}
-#eventnova[data-theme="dark"] .auth-field input[readonly]{color:#93a6c4;background:#13223c}
-#eventnova[data-theme="dark"] .auth-password-toggle{background:#1b2a47;color:#c7d4ea}
-#eventnova[data-theme="dark"] .auth-field-error{color:#ff9d94}
-#eventnova[data-theme="dark"] .auth-form-error{background:#3a1d22;border-color:#6e2b33;color:#ffc9c4}
-#eventnova[data-theme="dark"] .auth-success{background:#123324;border-color:#1f5c3d;color:#b9ecd0}
-#eventnova[data-theme="dark"] .auth-back{color:#8db0ff}
-#eventnova[data-theme="dark"] .auth-forgot a,#eventnova[data-theme="dark"] .auth-switch a,#eventnova[data-theme="dark"] .auth-switch button{color:#8db0ff}

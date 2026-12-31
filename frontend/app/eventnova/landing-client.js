@@ -4,7 +4,6 @@ import { useEffect, useMemo, useState } from 'react';
 import HomePageHeader from './home-page-header';
 import WhatsAppButton from './whatsapp-button';
 import ReachMe from './reach-me';
-import ShareTemplateButton from './share-template-button';
 import { DigitalInvitationTeaser } from './digital-invitation-components';
 import { InvitationRequestDialog } from './invitation-request-dialog';
 
@@ -69,7 +68,7 @@ export function InvitationCatalog({ templates, query = '', variant = 'home' }) {
       <div className={`event-grid invitation-grid${isCollectionPage ? ' invitation-phone-grid' : ''}`}>
         {filteredTemplates.map((template, index) => (
           isCollectionPage ? (
-            <article className="invitation-phone-card" key={template.href}>
+            <article className={`invitation-phone-card${index === 0 ? ' is-editorial-featured' : ''}`} key={template.href}>
               <a className="invitation-phone-stage" href={template.href} target="_blank" rel="noreferrer" aria-label={`Live preview of ${template.name}`}>
                 <span className="invitation-category-tag">{template.category.toUpperCase()}</span>
                 <span className="invitation-phone">
@@ -83,7 +82,6 @@ export function InvitationCatalog({ templates, query = '', variant = 'home' }) {
                 <div className="invitation-phone-actions">
                   <a className="invitation-live-preview" href={template.href} target="_blank" rel="noreferrer">Live preview <span aria-hidden="true">↗</span></a>
                   <a className="invitation-order-link" href={`/order?design=${encodeURIComponent(template.name)}`}>Order now <span aria-hidden="true">↗</span></a>
-                  <ShareTemplateButton title={template.name} url={template.href} />
                 </div>
               </div>
             </article>
@@ -185,7 +183,7 @@ export default function EventNovaLandingClient({ markup, heroImage, templates, c
       <InvitationCatalog templates={templates} query={query} />
       <DigitalInvitationTeaser templates={templates} />
       <div dangerouslySetInnerHTML={{ __html: beforeFooterHtml }} />
-      <ReachMe variant="strip" contactEmail={contactEmail} whatsappNumber={whatsappNumber} />
+      <ReachMe contactEmail={contactEmail} whatsappNumber={whatsappNumber} />
       <div dangerouslySetInnerHTML={{ __html: footerHtml }} />
       <InvitationRequestDialog open={requestOpen} onClose={() => setRequestOpen(false)} contactEmail={contactEmail} />
       <WhatsAppButton phoneNumber={whatsappNumber} />
